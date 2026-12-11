@@ -1,0 +1,1047 @@
+site_id,trial_id,site_name,site_address,city,district,state,country,site_recruitment_status,site_pi_name,data_origin
+SITE001,SYN-TR-001,Silk Cotton Terrace Medical College and Research Hospital,Not Available,Nagpur,Nagpur,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE002,SYN-TR-001,Deodar Vista Respiratory Care Centre,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE003,SYN-TR-001,Sal Forest Medical College and Research Hospital,Not Available,Bhubaneswar,Khordha,Odisha,India,Unknown,Not Available,Synthetic Generated
+SITE004,SYN-TR-001,Gokarna Cove Respiratory Care Centre,Not Available,Tirupati,Tirupati,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE005,SYN-TR-001,Indigo Fields Medical College and Research Hospital,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE006,SYN-TR-002,Tagar Springs Medical College and Research Hospital,Not Available,Kanpur,Kanpur Nagar,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE007,SYN-TR-002,Mulberry Heights Medical College and Research Hospital,Not Available,Lucknow,Lucknow,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE008,SYN-TR-002,Saffron Dale Teaching Hospital,Not Available,New Delhi,New Delhi,Delhi,India,Unknown,Not Available,Synthetic Generated
+SITE009,SYN-TR-002,Neem Orchard Respiratory Care Centre,Not Available,Jodhpur,Jodhpur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE010,SYN-TR-002,Bamboo Crest Institute of Pulmonary Medicine,Not Available,Hyderabad,Hyderabad,Telangana,India,Unknown,Not Available,Synthetic Generated
+SITE011,SYN-TR-003,Coral Jasmine Court Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE012,SYN-TR-003,Bael Orchard Medical College and Research Hospital,Not Available,Kolkata,Kolkata,West Bengal,India,Unknown,Not Available,Synthetic Generated
+SITE013,SYN-TR-003,Ber Hollow Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Unknown,Not Available,Synthetic Generated
+SITE014,SYN-TR-004,Jacaranda Heights Medical College and Research Hospital,Not Available,Thiruvananthapuram,Thiruvananthapuram,Kerala,India,Unknown,Not Available,Synthetic Generated
+SITE015,SYN-TR-004,Khejri Plains Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE016,SYN-TR-004,Bael Orchard Medical College and Research Hospital,Not Available,Kolkata,Kolkata,West Bengal,India,Unknown,Not Available,Synthetic Generated
+SITE017,SYN-TR-004,Tendu Hill Medical College and Research Hospital,Not Available,Puducherry,Puducherry,Puducherry,India,Unknown,Not Available,Synthetic Generated
+SITE018,SYN-TR-004,Tulsi Meadow Medical College and Research Hospital,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE019,SYN-TR-005,Bamboo Crest Institute of Pulmonary Medicine,Not Available,Hyderabad,Hyderabad,Telangana,India,Unknown,Not Available,Synthetic Generated
+SITE020,SYN-TR-005,Gulmohar Rise Medical College and Research Hospital,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE021,SYN-TR-005,Indigo Fields Medical College and Research Hospital,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE022,SYN-TR-006,Tendu Hill Medical College and Research Hospital,Not Available,Puducherry,Puducherry,Puducherry,India,Unknown,Not Available,Synthetic Generated
+SITE023,SYN-TR-006,Mulberry Heights Medical College and Research Hospital,Not Available,Lucknow,Lucknow,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE024,SYN-TR-006,Saptaparni Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Unknown,Not Available,Synthetic Generated
+SITE025,SYN-TR-006,Pipli Crossing Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE026,SYN-TR-007,Sandalwood Crest Respiratory Care Centre,Not Available,Mysuru,Mysuru,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE027,SYN-TR-007,Bamboo Crest Institute of Pulmonary Medicine,Not Available,Hyderabad,Hyderabad,Telangana,India,Unknown,Not Available,Synthetic Generated
+SITE028,SYN-TR-007,Bael Orchard Medical College and Research Hospital,Not Available,Kolkata,Kolkata,West Bengal,India,Unknown,Not Available,Synthetic Generated
+SITE029,SYN-TR-008,Chinar Bridge Institute of Chest Sciences,Not Available,Panaji,North Goa,Goa,India,Unknown,Not Available,Synthetic Generated
+SITE030,SYN-TR-008,Mulberry Heights Medical College and Research Hospital,Not Available,Lucknow,Lucknow,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE031,SYN-TR-008,Peepal Shade Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE032,SYN-TR-008,Bamboo Crest Institute of Pulmonary Medicine,Not Available,Hyderabad,Hyderabad,Telangana,India,Unknown,Not Available,Synthetic Generated
+SITE033,SYN-TR-009,Khejri Plains Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE034,SYN-TR-009,Mahogany Quay Medical College and Research Hospital,Not Available,Tirupati,Tirupati,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE035,SYN-TR-009,Gulmohar Rise Medical College and Research Hospital,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE036,SYN-TR-009,Gokarna Cove Respiratory Care Centre,Not Available,Tirupati,Tirupati,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE037,SYN-TR-009,Jamun Ridge Medical College and Research Hospital,Not Available,Dehradun,Dehradun,Uttarakhand,India,Unknown,Not Available,Synthetic Generated
+SITE038,SYN-TR-010,Mahogany Quay Medical College and Research Hospital,Not Available,Tirupati,Tirupati,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE039,SYN-TR-010,Henna Court Teaching Hospital,Not Available,Surat,Surat,Gujarat,India,Unknown,Not Available,Synthetic Generated
+SITE040,SYN-TR-010,Pomelo Hill Institute of Pulmonary Medicine,Not Available,Ludhiana,Ludhiana,Punjab,India,Unknown,Not Available,Synthetic Generated
+SITE041,SYN-TR-011,Sal Forest Medical College and Research Hospital,Not Available,Bhubaneswar,Khordha,Odisha,India,Unknown,Not Available,Synthetic Generated
+SITE042,SYN-TR-011,Rudraksha Meadow Teaching Hospital,Not Available,Ranchi,Ranchi,Jharkhand,India,Unknown,Not Available,Synthetic Generated
+SITE043,SYN-TR-011,Pipli Crossing Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE044,SYN-TR-012,Teak Hollow Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE045,SYN-TR-012,Kewda Marsh Medical College and Research Hospital,Not Available,Visakhapatnam,Visakhapatnam,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE046,SYN-TR-012,Coral Jasmine Court Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE047,SYN-TR-013,Kewda Marsh Medical College and Research Hospital,Not Available,Visakhapatnam,Visakhapatnam,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE048,SYN-TR-013,Jamun Ridge Medical College and Research Hospital,Not Available,Dehradun,Dehradun,Uttarakhand,India,Unknown,Not Available,Synthetic Generated
+SITE049,SYN-TR-014,Gulmohar Rise Medical College and Research Hospital,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Suspended,Not Available,Synthetic Generated
+SITE050,SYN-TR-015,Coral Jasmine Court Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Completed,Not Available,Synthetic Generated
+SITE051,SYN-TR-016,Kadamba Ridge Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Completed,Not Available,Synthetic Generated
+SITE052,SYN-TR-017,Palmyra Coast Medical College and Research Hospital,Not Available,Ahmedabad,Ahmedabad,Gujarat,India,Not Yet Recruiting,Not Available,Synthetic Generated
+SITE053,SYN-TR-018,Kokum Bay Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE054,SYN-TR-018,Bael Orchard Medical College and Research Hospital,Not Available,Kolkata,Kolkata,West Bengal,India,Unknown,Not Available,Synthetic Generated
+SITE055,SYN-TR-019,Saptaparni Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Unknown,Not Available,Synthetic Generated
+SITE056,SYN-TR-019,Pipli Crossing Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE057,SYN-TR-020,Teak Hollow Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Not Yet Recruiting,Not Available,Synthetic Generated
+SITE058,SYN-TR-021,Palmyra Coast Medical College and Research Hospital,Not Available,Ahmedabad,Ahmedabad,Gujarat,India,Unknown,Not Available,Synthetic Generated
+SITE059,SYN-TR-021,Mahogany Quay Medical College and Research Hospital,Not Available,Tirupati,Tirupati,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE060,SYN-TR-022,Jacaranda Heights Medical College and Research Hospital,Not Available,Thiruvananthapuram,Thiruvananthapuram,Kerala,India,Unknown,Not Available,Synthetic Generated
+SITE061,SYN-TR-022,Gulmohar Rise Medical College and Research Hospital,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE062,SYN-TR-023,Lotus Pavilion Medical College and Research Hospital,Not Available,Patna,Patna,Bihar,India,Unknown,Not Available,Synthetic Generated
+SITE063,SYN-TR-023,Bamboo Crest Institute of Pulmonary Medicine,Not Available,Hyderabad,Hyderabad,Telangana,India,Unknown,Not Available,Synthetic Generated
+SITE064,SYN-TR-024,Gulmohar Rise Medical College and Research Hospital,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE065,SYN-TR-024,Banyan Terrace Medical College and Research Hospital,Not Available,Madurai,Madurai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE066,SYN-TR-024,Rudraksha Meadow Teaching Hospital,Not Available,Ranchi,Ranchi,Jharkhand,India,Unknown,Not Available,Synthetic Generated
+SITE067,SYN-TR-025,Lotus Pavilion Medical College and Research Hospital,Not Available,Patna,Patna,Bihar,India,Unknown,Not Available,Synthetic Generated
+SITE068,SYN-TR-025,Tulsi Meadow Medical College and Research Hospital,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE069,SYN-TR-025,Bakul Square Institute of Chest Sciences,Not Available,Pune,Pune,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE070,SYN-TR-026,Tendu Hill Medical College and Research Hospital,Not Available,Puducherry,Puducherry,Puducherry,India,Unknown,Not Available,Synthetic Generated
+SITE071,SYN-TR-026,Teak Hollow Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE072,SYN-TR-026,Silk Cotton Terrace Medical College and Research Hospital,Not Available,Nagpur,Nagpur,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE073,SYN-TR-027,Khejri Plains Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE074,SYN-TR-027,Pipli Crossing Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE075,SYN-TR-028,Ashwagandha Grove Medical College and Research Hospital,Not Available,Raipur,Raipur,Chhattisgarh,India,Unknown,Not Available,Synthetic Generated
+SITE076,SYN-TR-028,Lotus Pavilion Medical College and Research Hospital,Not Available,Patna,Patna,Bihar,India,Unknown,Not Available,Synthetic Generated
+SITE077,SYN-TR-028,Gulmohar Rise Medical College and Research Hospital,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE078,SYN-TR-029,Silk Cotton Terrace Medical College and Research Hospital,Not Available,Nagpur,Nagpur,Maharashtra,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE079,SYN-TR-030,Kokum Bay Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE080,SYN-TR-030,Sandalwood Crest Respiratory Care Centre,Not Available,Mysuru,Mysuru,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE081,SYN-TR-031,Peepal Shade Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE082,SYN-TR-031,Tulsi Meadow Medical College and Research Hospital,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE083,SYN-TR-031,Mahua Valley Institute of Chest Sciences,Not Available,Coimbatore,Coimbatore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE084,SYN-TR-031,Banyan Terrace Medical College and Research Hospital,Not Available,Madurai,Madurai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE085,SYN-TR-032,Kewda Marsh Medical College and Research Hospital,Not Available,Visakhapatnam,Visakhapatnam,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE086,SYN-TR-032,Mahua Valley Institute of Chest Sciences,Not Available,Coimbatore,Coimbatore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE087,SYN-TR-032,Chinar Bridge Institute of Chest Sciences,Not Available,Panaji,North Goa,Goa,India,Unknown,Not Available,Synthetic Generated
+SITE088,SYN-TR-033,Sitaphal Gardens Medical College and Research Hospital,Not Available,Srinagar,Srinagar,Jammu and Kashmir,India,Unknown,Not Available,Synthetic Generated
+SITE089,SYN-TR-033,Palmyra Coast Medical College and Research Hospital,Not Available,Ahmedabad,Ahmedabad,Gujarat,India,Unknown,Not Available,Synthetic Generated
+SITE090,SYN-TR-033,Coral Jasmine Court Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE091,SYN-TR-034,Banyan Terrace Medical College and Research Hospital,Not Available,Madurai,Madurai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE092,SYN-TR-034,Sandalwood Crest Respiratory Care Centre,Not Available,Mysuru,Mysuru,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE093,SYN-TR-034,Khejri Plains Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE094,SYN-TR-034,Kewda Marsh Medical College and Research Hospital,Not Available,Visakhapatnam,Visakhapatnam,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE095,SYN-TR-034,Chinar Bridge Institute of Chest Sciences,Not Available,Panaji,North Goa,Goa,India,Unknown,Not Available,Synthetic Generated
+SITE096,SYN-TR-035,Deodar Vista Respiratory Care Centre,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE097,SYN-TR-035,Cassia Lane Respiratory Care Centre,Not Available,Guwahati,Kamrup Metropolitan,Assam,India,Unknown,Not Available,Synthetic Generated
+SITE098,SYN-TR-035,Pomelo Hill Institute of Pulmonary Medicine,Not Available,Ludhiana,Ludhiana,Punjab,India,Unknown,Not Available,Synthetic Generated
+SITE099,SYN-TR-035,Gokarna Cove Respiratory Care Centre,Not Available,Tirupati,Tirupati,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE100,SYN-TR-035,Lotus Pavilion Medical College and Research Hospital,Not Available,Patna,Patna,Bihar,India,Unknown,Not Available,Synthetic Generated
+SITE101,SYN-TR-036,Tendu Hill Medical College and Research Hospital,Not Available,Puducherry,Puducherry,Puducherry,India,Unknown,Not Available,Synthetic Generated
+SITE102,SYN-TR-036,Lotus Pavilion Medical College and Research Hospital,Not Available,Patna,Patna,Bihar,India,Unknown,Not Available,Synthetic Generated
+SITE103,SYN-TR-036,Saffron Dale Teaching Hospital,Not Available,New Delhi,New Delhi,Delhi,India,Unknown,Not Available,Synthetic Generated
+SITE104,SYN-TR-036,Mahua Valley Institute of Chest Sciences,Not Available,Coimbatore,Coimbatore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE105,SYN-TR-036,Bael Orchard Medical College and Research Hospital,Not Available,Kolkata,Kolkata,West Bengal,India,Unknown,Not Available,Synthetic Generated
+SITE106,SYN-TR-037,Tendu Hill Medical College and Research Hospital,Not Available,Puducherry,Puducherry,Puducherry,India,Unknown,Not Available,Synthetic Generated
+SITE107,SYN-TR-037,Chinar Bridge Institute of Chest Sciences,Not Available,Panaji,North Goa,Goa,India,Unknown,Not Available,Synthetic Generated
+SITE108,SYN-TR-037,Aranya Vihar Institute of Chest Sciences,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE109,SYN-TR-037,Pipli Crossing Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE110,SYN-TR-037,Arjuna Glen Institute of Pulmonary Medicine,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE111,SYN-TR-038,Sandalwood Crest Respiratory Care Centre,Not Available,Mysuru,Mysuru,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE112,SYN-TR-038,Pomelo Hill Institute of Pulmonary Medicine,Not Available,Ludhiana,Ludhiana,Punjab,India,Unknown,Not Available,Synthetic Generated
+SITE113,SYN-TR-038,Bakul Square Institute of Chest Sciences,Not Available,Pune,Pune,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE114,SYN-TR-038,Jamun Ridge Medical College and Research Hospital,Not Available,Dehradun,Dehradun,Uttarakhand,India,Unknown,Not Available,Synthetic Generated
+SITE115,SYN-TR-038,Arjuna Glen Institute of Pulmonary Medicine,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE116,SYN-TR-039,Chinar Bridge Institute of Chest Sciences,Not Available,Panaji,North Goa,Goa,India,Unknown,Not Available,Synthetic Generated
+SITE117,SYN-TR-039,Mahua Valley Institute of Chest Sciences,Not Available,Coimbatore,Coimbatore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE118,SYN-TR-039,Aranya Vihar Institute of Chest Sciences,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE119,SYN-TR-040,Rosewood Bend Medical College and Research Hospital,Not Available,Bengaluru,Bengaluru Urban,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE120,SYN-TR-040,Gokarna Cove Respiratory Care Centre,Not Available,Tirupati,Tirupati,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE121,SYN-TR-040,Neem Orchard Respiratory Care Centre,Not Available,Jodhpur,Jodhpur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE122,SYN-TR-040,Saptaparni Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Unknown,Not Available,Synthetic Generated
+SITE123,SYN-TR-041,Tagar Springs Medical College and Research Hospital,Not Available,Kanpur,Kanpur Nagar,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE124,SYN-TR-041,Mulberry Heights Medical College and Research Hospital,Not Available,Lucknow,Lucknow,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE125,SYN-TR-042,Pipli Crossing Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Completed,Not Available,Synthetic Generated
+SITE126,SYN-TR-043,Sal Forest Medical College and Research Hospital,Not Available,Bhubaneswar,Khordha,Odisha,India,Suspended,Not Available,Synthetic Generated
+SITE127,SYN-TR-044,Mahogany Quay Medical College and Research Hospital,Not Available,Tirupati,Tirupati,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE128,SYN-TR-045,Gulmohar Rise Medical College and Research Hospital,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE129,SYN-TR-046,Teak Hollow Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE130,SYN-TR-046,Ber Hollow Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Unknown,Not Available,Synthetic Generated
+SITE131,SYN-TR-047,Kewda Marsh Medical College and Research Hospital,Not Available,Visakhapatnam,Visakhapatnam,Andhra Pradesh,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE132,SYN-TR-048,Mulberry Heights Medical College and Research Hospital,Not Available,Lucknow,Lucknow,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE133,SYN-TR-048,Rosewood Bend Medical College and Research Hospital,Not Available,Bengaluru,Bengaluru Urban,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE134,SYN-TR-049,Sal Forest Medical College and Research Hospital,Not Available,Bhubaneswar,Khordha,Odisha,India,Unknown,Not Available,Synthetic Generated
+SITE135,SYN-TR-049,Mulberry Heights Medical College and Research Hospital,Not Available,Lucknow,Lucknow,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE136,SYN-TR-049,Saffron Dale Teaching Hospital,Not Available,New Delhi,New Delhi,Delhi,India,Unknown,Not Available,Synthetic Generated
+SITE137,SYN-TR-050,Kadamba Ridge Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE138,SYN-TR-050,Gulmohar Rise Medical College and Research Hospital,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE139,SYN-TR-051,Saptaparni Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Unknown,Not Available,Synthetic Generated
+SITE140,SYN-TR-051,Tendu Hill Medical College and Research Hospital,Not Available,Puducherry,Puducherry,Puducherry,India,Unknown,Not Available,Synthetic Generated
+SITE141,SYN-TR-051,Indigo Fields Medical College and Research Hospital,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE142,SYN-TR-052,Kokum Bay Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE143,SYN-TR-052,Tulsi Meadow Medical College and Research Hospital,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE144,SYN-TR-053,Indigo Fields Medical College and Research Hospital,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE145,SYN-TR-053,Saptaparni Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Unknown,Not Available,Synthetic Generated
+SITE146,SYN-TR-053,Cassia Lane Respiratory Care Centre,Not Available,Guwahati,Kamrup Metropolitan,Assam,India,Unknown,Not Available,Synthetic Generated
+SITE147,SYN-TR-054,Ashwagandha Grove Medical College and Research Hospital,Not Available,Raipur,Raipur,Chhattisgarh,India,Unknown,Not Available,Synthetic Generated
+SITE148,SYN-TR-054,Aranya Vihar Institute of Chest Sciences,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE149,SYN-TR-055,Pipli Crossing Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE150,SYN-TR-055,Tulsi Meadow Medical College and Research Hospital,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE151,SYN-TR-056,Saptaparni Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Unknown,Not Available,Synthetic Generated
+SITE152,SYN-TR-056,Ashoka Bower Medical College and Research Hospital,Not Available,Indore,Indore,Madhya Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE153,SYN-TR-056,Neem Orchard Respiratory Care Centre,Not Available,Jodhpur,Jodhpur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE154,SYN-TR-057,Jacaranda Heights Medical College and Research Hospital,Not Available,Thiruvananthapuram,Thiruvananthapuram,Kerala,India,Not Yet Recruiting,Not Available,Synthetic Generated
+SITE155,SYN-TR-058,Khejri Plains Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE156,SYN-TR-058,Teak Hollow Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE157,SYN-TR-059,Kokum Bay Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE158,SYN-TR-059,Peepal Shade Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE159,SYN-TR-060,Tulsi Meadow Medical College and Research Hospital,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE160,SYN-TR-060,Peepal Shade Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE161,SYN-TR-060,Pipli Crossing Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE162,SYN-TR-061,Ashwagandha Grove Medical College and Research Hospital,Not Available,Raipur,Raipur,Chhattisgarh,India,Other (Terminated),Not Available,Synthetic Generated
+SITE163,SYN-TR-062,Sitaphal Gardens Medical College and Research Hospital,Not Available,Srinagar,Srinagar,Jammu and Kashmir,India,Unknown,Not Available,Synthetic Generated
+SITE164,SYN-TR-062,Pipli Crossing Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE165,SYN-TR-062,Neelakurinji Respiratory Care Centre,Not Available,Gurugram,Gurugram,Haryana,India,Unknown,Not Available,Synthetic Generated
+SITE166,SYN-TR-063,Kadamba Ridge Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE167,SYN-TR-064,Pipli Crossing Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Closed to recruitment of participants,Not Available,Synthetic Generated
+SITE168,SYN-TR-065,Indigo Fields Medical College and Research Hospital,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE169,SYN-TR-066,Mahogany Quay Medical College and Research Hospital,Not Available,Tirupati,Tirupati,Andhra Pradesh,India,Closed to recruitment of participants,Not Available,Synthetic Generated
+SITE170,SYN-TR-067,Palmyra Coast Medical College and Research Hospital,Not Available,Ahmedabad,Ahmedabad,Gujarat,India,Other (Terminated),Not Available,Synthetic Generated
+SITE171,SYN-TR-068,Ashoka Bower Medical College and Research Hospital,Not Available,Indore,Indore,Madhya Pradesh,India,Completed,Not Available,Synthetic Generated
+SITE172,SYN-TR-069,Kokum Bay Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE173,SYN-TR-069,Coral Jasmine Court Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE174,SYN-TR-069,Gokarna Cove Respiratory Care Centre,Not Available,Tirupati,Tirupati,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE175,SYN-TR-070,Silk Cotton Terrace Medical College and Research Hospital,Not Available,Nagpur,Nagpur,Maharashtra,India,Other (Terminated),Not Available,Synthetic Generated
+SITE176,SYN-TR-071,Kokum Bay Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE177,SYN-TR-071,Sal Forest Medical College and Research Hospital,Not Available,Bhubaneswar,Khordha,Odisha,India,Unknown,Not Available,Synthetic Generated
+SITE178,SYN-TR-071,Mulberry Heights Medical College and Research Hospital,Not Available,Lucknow,Lucknow,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE179,SYN-TR-071,Rudraksha Meadow Teaching Hospital,Not Available,Ranchi,Ranchi,Jharkhand,India,Unknown,Not Available,Synthetic Generated
+SITE180,SYN-TR-071,Mogra Lane Respiratory Care Centre,Not Available,Shimla,Shimla,Himachal Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE181,SYN-TR-072,Pipli Crossing Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Completed,Not Available,Synthetic Generated
+SITE182,SYN-TR-073,Pomelo Hill Institute of Pulmonary Medicine,Not Available,Ludhiana,Ludhiana,Punjab,India,Unknown,Not Available,Synthetic Generated
+SITE183,SYN-TR-073,Jacaranda Heights Medical College and Research Hospital,Not Available,Thiruvananthapuram,Thiruvananthapuram,Kerala,India,Unknown,Not Available,Synthetic Generated
+SITE184,SYN-TR-073,Amaltas Hollow Institute of Pulmonary Medicine,Not Available,Bhopal,Bhopal,Madhya Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE185,SYN-TR-073,Saptaparni Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Unknown,Not Available,Synthetic Generated
+SITE186,SYN-TR-073,Ashwagandha Grove Medical College and Research Hospital,Not Available,Raipur,Raipur,Chhattisgarh,India,Unknown,Not Available,Synthetic Generated
+SITE187,SYN-TR-074,Jacaranda Heights Medical College and Research Hospital,Not Available,Thiruvananthapuram,Thiruvananthapuram,Kerala,India,Unknown,Not Available,Synthetic Generated
+SITE188,SYN-TR-074,Chinar Bridge Institute of Chest Sciences,Not Available,Panaji,North Goa,Goa,India,Unknown,Not Available,Synthetic Generated
+SITE189,SYN-TR-074,Tendu Hill Medical College and Research Hospital,Not Available,Puducherry,Puducherry,Puducherry,India,Unknown,Not Available,Synthetic Generated
+SITE190,SYN-TR-074,Mahua Valley Institute of Chest Sciences,Not Available,Coimbatore,Coimbatore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE191,SYN-TR-074,Sandalwood Crest Respiratory Care Centre,Not Available,Mysuru,Mysuru,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE192,SYN-TR-074,Bael Orchard Medical College and Research Hospital,Not Available,Kolkata,Kolkata,West Bengal,India,Unknown,Not Available,Synthetic Generated
+SITE193,SYN-TR-075,Tulsi Meadow Medical College and Research Hospital,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE194,SYN-TR-075,Amaltas Hollow Institute of Pulmonary Medicine,Not Available,Bhopal,Bhopal,Madhya Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE195,SYN-TR-075,Indigo Fields Medical College and Research Hospital,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE196,SYN-TR-075,Bakul Square Institute of Chest Sciences,Not Available,Pune,Pune,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE197,SYN-TR-076,Neelakurinji Respiratory Care Centre,Not Available,Gurugram,Gurugram,Haryana,India,Unknown,Not Available,Synthetic Generated
+SITE198,SYN-TR-076,Chinar Bridge Institute of Chest Sciences,Not Available,Panaji,North Goa,Goa,India,Unknown,Not Available,Synthetic Generated
+SITE199,SYN-TR-076,Mahua Valley Institute of Chest Sciences,Not Available,Coimbatore,Coimbatore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE200,SYN-TR-076,Tendu Hill Medical College and Research Hospital,Not Available,Puducherry,Puducherry,Puducherry,India,Unknown,Not Available,Synthetic Generated
+SITE201,SYN-TR-076,Bakul Square Institute of Chest Sciences,Not Available,Pune,Pune,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE202,SYN-TR-076,Cassia Lane Respiratory Care Centre,Not Available,Guwahati,Kamrup Metropolitan,Assam,India,Unknown,Not Available,Synthetic Generated
+SITE203,SYN-TR-077,Lotus Pavilion Medical College and Research Hospital,Not Available,Patna,Patna,Bihar,India,Unknown,Not Available,Synthetic Generated
+SITE204,SYN-TR-078,Lotus Pavilion Medical College and Research Hospital,Not Available,Patna,Patna,Bihar,India,Completed,Not Available,Synthetic Generated
+SITE205,SYN-TR-079,Sal Forest Medical College and Research Hospital,Not Available,Bhubaneswar,Khordha,Odisha,India,Unknown,Not Available,Synthetic Generated
+SITE206,SYN-TR-080,Coral Jasmine Court Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE207,SYN-TR-081,Saptaparni Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE208,SYN-TR-082,Peepal Shade Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE209,SYN-TR-083,Kadamba Ridge Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE210,SYN-TR-083,Deodar Vista Respiratory Care Centre,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE211,SYN-TR-083,Bael Orchard Medical College and Research Hospital,Not Available,Kolkata,Kolkata,West Bengal,India,Unknown,Not Available,Synthetic Generated
+SITE212,SYN-TR-084,Ber Hollow Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Closed to recruitment of participants,Not Available,Synthetic Generated
+SITE213,SYN-TR-085,Coral Jasmine Court Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Completed,Not Available,Synthetic Generated
+SITE214,SYN-TR-086,Saptaparni Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE215,SYN-TR-087,Indigo Fields Medical College and Research Hospital,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE216,SYN-TR-087,Bakul Square Institute of Chest Sciences,Not Available,Pune,Pune,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE217,SYN-TR-087,Sandalwood Crest Respiratory Care Centre,Not Available,Mysuru,Mysuru,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE218,SYN-TR-088,Peepal Shade Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE219,SYN-TR-088,Silk Cotton Terrace Medical College and Research Hospital,Not Available,Nagpur,Nagpur,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE220,SYN-TR-088,Gokarna Cove Respiratory Care Centre,Not Available,Tirupati,Tirupati,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE221,SYN-TR-089,Palmyra Coast Medical College and Research Hospital,Not Available,Ahmedabad,Ahmedabad,Gujarat,India,Unknown,Not Available,Synthetic Generated
+SITE222,SYN-TR-089,Khejri Plains Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE223,SYN-TR-089,Kokum Bay Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE224,SYN-TR-090,Mulberry Heights Medical College and Research Hospital,Not Available,Lucknow,Lucknow,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE225,SYN-TR-090,Pomelo Hill Institute of Pulmonary Medicine,Not Available,Ludhiana,Ludhiana,Punjab,India,Unknown,Not Available,Synthetic Generated
+SITE226,SYN-TR-090,Khejri Plains Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE227,SYN-TR-091,Teak Hollow Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE228,SYN-TR-091,Sal Forest Medical College and Research Hospital,Not Available,Bhubaneswar,Khordha,Odisha,India,Unknown,Not Available,Synthetic Generated
+SITE229,SYN-TR-092,Teak Hollow Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE230,SYN-TR-093,Kokum Bay Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE231,SYN-TR-093,Kadamba Ridge Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE232,SYN-TR-094,Bael Orchard Medical College and Research Hospital,Not Available,Kolkata,Kolkata,West Bengal,India,Unknown,Not Available,Synthetic Generated
+SITE233,SYN-TR-094,Jacaranda Heights Medical College and Research Hospital,Not Available,Thiruvananthapuram,Thiruvananthapuram,Kerala,India,Unknown,Not Available,Synthetic Generated
+SITE234,SYN-TR-095,Lotus Pavilion Medical College and Research Hospital,Not Available,Patna,Patna,Bihar,India,Unknown,Not Available,Synthetic Generated
+SITE235,SYN-TR-095,Champa Garden Institute of Chest Sciences,Not Available,Kolkata,Kolkata,West Bengal,India,Unknown,Not Available,Synthetic Generated
+SITE236,SYN-TR-096,Gulmohar Rise Medical College and Research Hospital,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE237,SYN-TR-096,Pomelo Hill Institute of Pulmonary Medicine,Not Available,Ludhiana,Ludhiana,Punjab,India,Unknown,Not Available,Synthetic Generated
+SITE238,SYN-TR-097,Sal Forest Medical College and Research Hospital,Not Available,Bhubaneswar,Khordha,Odisha,India,Suspended,Not Available,Synthetic Generated
+SITE239,SYN-TR-098,Kadamba Ridge Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE240,SYN-TR-098,Mogra Lane Respiratory Care Centre,Not Available,Shimla,Shimla,Himachal Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE241,SYN-TR-098,Rudraksha Meadow Teaching Hospital,Not Available,Ranchi,Ranchi,Jharkhand,India,Unknown,Not Available,Synthetic Generated
+SITE242,SYN-TR-099,Tulsi Meadow Medical College and Research Hospital,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE243,SYN-TR-099,Peepal Shade Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE244,SYN-TR-100,Mulberry Heights Medical College and Research Hospital,Not Available,Lucknow,Lucknow,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE245,SYN-TR-100,Ashwagandha Grove Medical College and Research Hospital,Not Available,Raipur,Raipur,Chhattisgarh,India,Unknown,Not Available,Synthetic Generated
+SITE246,SYN-TR-101,Tulsi Meadow Medical College and Research Hospital,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE247,SYN-TR-101,Banyan Terrace Medical College and Research Hospital,Not Available,Madurai,Madurai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE248,SYN-TR-101,Kokum Bay Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE249,SYN-TR-101,Sitaphal Gardens Medical College and Research Hospital,Not Available,Srinagar,Srinagar,Jammu and Kashmir,India,Unknown,Not Available,Synthetic Generated
+SITE250,SYN-TR-102,Khejri Plains Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE251,SYN-TR-102,Jacaranda Heights Medical College and Research Hospital,Not Available,Thiruvananthapuram,Thiruvananthapuram,Kerala,India,Unknown,Not Available,Synthetic Generated
+SITE252,SYN-TR-102,Cassia Lane Respiratory Care Centre,Not Available,Guwahati,Kamrup Metropolitan,Assam,India,Unknown,Not Available,Synthetic Generated
+SITE253,SYN-TR-103,Banyan Terrace Medical College and Research Hospital,Not Available,Madurai,Madurai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE254,SYN-TR-103,Aranya Vihar Institute of Chest Sciences,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE255,SYN-TR-103,Champa Garden Institute of Chest Sciences,Not Available,Kolkata,Kolkata,West Bengal,India,Unknown,Not Available,Synthetic Generated
+SITE256,SYN-TR-104,Tamarind Grove Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE257,SYN-TR-104,Lotus Pavilion Medical College and Research Hospital,Not Available,Patna,Patna,Bihar,India,Unknown,Not Available,Synthetic Generated
+SITE258,SYN-TR-104,Cassia Lane Respiratory Care Centre,Not Available,Guwahati,Kamrup Metropolitan,Assam,India,Unknown,Not Available,Synthetic Generated
+SITE259,SYN-TR-104,Aranya Vihar Institute of Chest Sciences,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE260,SYN-TR-104,Bakul Square Institute of Chest Sciences,Not Available,Pune,Pune,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE261,SYN-TR-105,Banyan Terrace Medical College and Research Hospital,Not Available,Madurai,Madurai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE262,SYN-TR-105,Sal Forest Medical College and Research Hospital,Not Available,Bhubaneswar,Khordha,Odisha,India,Unknown,Not Available,Synthetic Generated
+SITE263,SYN-TR-105,Neem Orchard Respiratory Care Centre,Not Available,Jodhpur,Jodhpur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE264,SYN-TR-105,Jamun Ridge Medical College and Research Hospital,Not Available,Dehradun,Dehradun,Uttarakhand,India,Unknown,Not Available,Synthetic Generated
+SITE265,SYN-TR-106,Bamboo Crest Institute of Pulmonary Medicine,Not Available,Hyderabad,Hyderabad,Telangana,India,Unknown,Not Available,Synthetic Generated
+SITE266,SYN-TR-106,Peepal Shade Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE267,SYN-TR-106,Chinar Bridge Institute of Chest Sciences,Not Available,Panaji,North Goa,Goa,India,Unknown,Not Available,Synthetic Generated
+SITE268,SYN-TR-107,Mulberry Heights Medical College and Research Hospital,Not Available,Lucknow,Lucknow,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE269,SYN-TR-107,Deodar Vista Respiratory Care Centre,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE270,SYN-TR-107,Saptaparni Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Unknown,Not Available,Synthetic Generated
+SITE271,SYN-TR-108,Chinar Bridge Institute of Chest Sciences,Not Available,Panaji,North Goa,Goa,India,Unknown,Not Available,Synthetic Generated
+SITE272,SYN-TR-108,Palmyra Coast Medical College and Research Hospital,Not Available,Ahmedabad,Ahmedabad,Gujarat,India,Unknown,Not Available,Synthetic Generated
+SITE273,SYN-TR-108,Kokum Bay Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE274,SYN-TR-108,Sal Forest Medical College and Research Hospital,Not Available,Bhubaneswar,Khordha,Odisha,India,Unknown,Not Available,Synthetic Generated
+SITE275,SYN-TR-108,Mahogany Quay Medical College and Research Hospital,Not Available,Tirupati,Tirupati,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE276,SYN-TR-109,Tulsi Meadow Medical College and Research Hospital,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE277,SYN-TR-109,Mogra Lane Respiratory Care Centre,Not Available,Shimla,Shimla,Himachal Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE278,SYN-TR-109,Kadamba Ridge Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE279,SYN-TR-110,Cassia Lane Respiratory Care Centre,Not Available,Guwahati,Kamrup Metropolitan,Assam,India,Unknown,Not Available,Synthetic Generated
+SITE280,SYN-TR-110,Tagar Springs Medical College and Research Hospital,Not Available,Kanpur,Kanpur Nagar,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE281,SYN-TR-110,Neem Orchard Respiratory Care Centre,Not Available,Jodhpur,Jodhpur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE282,SYN-TR-110,Bakul Square Institute of Chest Sciences,Not Available,Pune,Pune,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE283,SYN-TR-111,Gulmohar Rise Medical College and Research Hospital,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE284,SYN-TR-111,Bamboo Crest Institute of Pulmonary Medicine,Not Available,Hyderabad,Hyderabad,Telangana,India,Unknown,Not Available,Synthetic Generated
+SITE285,SYN-TR-111,Jamun Ridge Medical College and Research Hospital,Not Available,Dehradun,Dehradun,Uttarakhand,India,Unknown,Not Available,Synthetic Generated
+SITE286,SYN-TR-111,Ashwagandha Grove Medical College and Research Hospital,Not Available,Raipur,Raipur,Chhattisgarh,India,Unknown,Not Available,Synthetic Generated
+SITE287,SYN-TR-112,Lotus Pavilion Medical College and Research Hospital,Not Available,Patna,Patna,Bihar,India,Unknown,Not Available,Synthetic Generated
+SITE288,SYN-TR-112,Pomelo Hill Institute of Pulmonary Medicine,Not Available,Ludhiana,Ludhiana,Punjab,India,Unknown,Not Available,Synthetic Generated
+SITE289,SYN-TR-112,Champa Garden Institute of Chest Sciences,Not Available,Kolkata,Kolkata,West Bengal,India,Unknown,Not Available,Synthetic Generated
+SITE290,SYN-TR-112,Rudraksha Meadow Teaching Hospital,Not Available,Ranchi,Ranchi,Jharkhand,India,Unknown,Not Available,Synthetic Generated
+SITE291,SYN-TR-113,Deodar Vista Respiratory Care Centre,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE292,SYN-TR-113,Bakul Square Institute of Chest Sciences,Not Available,Pune,Pune,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE293,SYN-TR-113,Ashwagandha Grove Medical College and Research Hospital,Not Available,Raipur,Raipur,Chhattisgarh,India,Unknown,Not Available,Synthetic Generated
+SITE294,SYN-TR-114,Rosewood Bend Medical College and Research Hospital,Not Available,Bengaluru,Bengaluru Urban,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE295,SYN-TR-114,Banyan Terrace Medical College and Research Hospital,Not Available,Madurai,Madurai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE296,SYN-TR-114,Silk Cotton Terrace Medical College and Research Hospital,Not Available,Nagpur,Nagpur,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE297,SYN-TR-115,Sal Forest Medical College and Research Hospital,Not Available,Bhubaneswar,Khordha,Odisha,India,Unknown,Not Available,Synthetic Generated
+SITE298,SYN-TR-115,Harsingar Park Institute of Pulmonary Medicine,Not Available,Kochi,Ernakulam,Kerala,India,Unknown,Not Available,Synthetic Generated
+SITE299,SYN-TR-115,Cassia Lane Respiratory Care Centre,Not Available,Guwahati,Kamrup Metropolitan,Assam,India,Unknown,Not Available,Synthetic Generated
+SITE300,SYN-TR-115,Aranya Vihar Institute of Chest Sciences,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE301,SYN-TR-116,Sal Forest Medical College and Research Hospital,Not Available,Bhubaneswar,Khordha,Odisha,India,Unknown,Not Available,Synthetic Generated
+SITE302,SYN-TR-116,Khejri Plains Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE303,SYN-TR-116,Sandalwood Crest Respiratory Care Centre,Not Available,Mysuru,Mysuru,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE304,SYN-TR-117,Harsingar Park Institute of Pulmonary Medicine,Not Available,Kochi,Ernakulam,Kerala,India,Unknown,Not Available,Synthetic Generated
+SITE305,SYN-TR-117,Jacaranda Heights Medical College and Research Hospital,Not Available,Thiruvananthapuram,Thiruvananthapuram,Kerala,India,Unknown,Not Available,Synthetic Generated
+SITE306,SYN-TR-117,Ber Hollow Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Unknown,Not Available,Synthetic Generated
+SITE307,SYN-TR-117,Rudraksha Meadow Teaching Hospital,Not Available,Ranchi,Ranchi,Jharkhand,India,Unknown,Not Available,Synthetic Generated
+SITE308,SYN-TR-118,Sandalwood Crest Respiratory Care Centre,Not Available,Mysuru,Mysuru,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE309,SYN-TR-118,Ber Hollow Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Unknown,Not Available,Synthetic Generated
+SITE310,SYN-TR-118,Sal Forest Medical College and Research Hospital,Not Available,Bhubaneswar,Khordha,Odisha,India,Unknown,Not Available,Synthetic Generated
+SITE311,SYN-TR-118,Pipli Crossing Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE312,SYN-TR-119,Tagar Springs Medical College and Research Hospital,Not Available,Kanpur,Kanpur Nagar,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE313,SYN-TR-119,Kadamba Ridge Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE314,SYN-TR-119,Amaltas Hollow Institute of Pulmonary Medicine,Not Available,Bhopal,Bhopal,Madhya Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE315,SYN-TR-120,Bael Orchard Medical College and Research Hospital,Not Available,Kolkata,Kolkata,West Bengal,India,Unknown,Not Available,Synthetic Generated
+SITE316,SYN-TR-120,Ashoka Bower Medical College and Research Hospital,Not Available,Indore,Indore,Madhya Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE317,SYN-TR-120,Neem Orchard Respiratory Care Centre,Not Available,Jodhpur,Jodhpur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE318,SYN-TR-120,Indigo Fields Medical College and Research Hospital,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE319,SYN-TR-120,Harsingar Park Institute of Pulmonary Medicine,Not Available,Kochi,Ernakulam,Kerala,India,Unknown,Not Available,Synthetic Generated
+SITE320,SYN-TR-121,Kewda Marsh Medical College and Research Hospital,Not Available,Visakhapatnam,Visakhapatnam,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE321,SYN-TR-121,Sal Forest Medical College and Research Hospital,Not Available,Bhubaneswar,Khordha,Odisha,India,Unknown,Not Available,Synthetic Generated
+SITE322,SYN-TR-121,Banyan Terrace Medical College and Research Hospital,Not Available,Madurai,Madurai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE323,SYN-TR-122,Gulmohar Rise Medical College and Research Hospital,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE324,SYN-TR-122,Saptaparni Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Unknown,Not Available,Synthetic Generated
+SITE325,SYN-TR-123,Rosewood Bend Medical College and Research Hospital,Not Available,Bengaluru,Bengaluru Urban,Karnataka,India,Closed to recruitment of participants,Not Available,Synthetic Generated
+SITE326,SYN-TR-124,Sal Forest Medical College and Research Hospital,Not Available,Bhubaneswar,Khordha,Odisha,India,Unknown,Not Available,Synthetic Generated
+SITE327,SYN-TR-124,Bamboo Crest Institute of Pulmonary Medicine,Not Available,Hyderabad,Hyderabad,Telangana,India,Unknown,Not Available,Synthetic Generated
+SITE328,SYN-TR-125,Kokum Bay Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE329,SYN-TR-125,Deodar Vista Respiratory Care Centre,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE330,SYN-TR-125,Lotus Pavilion Medical College and Research Hospital,Not Available,Patna,Patna,Bihar,India,Unknown,Not Available,Synthetic Generated
+SITE331,SYN-TR-126,Kadamba Ridge Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Not Yet Recruiting,Not Available,Synthetic Generated
+SITE332,SYN-TR-127,Pipli Crossing Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Not Yet Recruiting,Not Available,Synthetic Generated
+SITE333,SYN-TR-128,Saptaparni Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Unknown,Not Available,Synthetic Generated
+SITE334,SYN-TR-128,Arjuna Glen Institute of Pulmonary Medicine,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE335,SYN-TR-129,Jacaranda Heights Medical College and Research Hospital,Not Available,Thiruvananthapuram,Thiruvananthapuram,Kerala,India,Unknown,Not Available,Synthetic Generated
+SITE336,SYN-TR-129,Silk Cotton Terrace Medical College and Research Hospital,Not Available,Nagpur,Nagpur,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE337,SYN-TR-130,Palmyra Coast Medical College and Research Hospital,Not Available,Ahmedabad,Ahmedabad,Gujarat,India,Unknown,Not Available,Synthetic Generated
+SITE338,SYN-TR-130,Kewda Marsh Medical College and Research Hospital,Not Available,Visakhapatnam,Visakhapatnam,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE339,SYN-TR-130,Arjuna Glen Institute of Pulmonary Medicine,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE340,SYN-TR-131,Gulmohar Rise Medical College and Research Hospital,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE341,SYN-TR-132,Pipli Crossing Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE342,SYN-TR-132,Gulmohar Rise Medical College and Research Hospital,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE343,SYN-TR-132,Indigo Fields Medical College and Research Hospital,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE344,SYN-TR-133,Sal Forest Medical College and Research Hospital,Not Available,Bhubaneswar,Khordha,Odisha,India,Unknown,Not Available,Synthetic Generated
+SITE345,SYN-TR-133,Mulberry Heights Medical College and Research Hospital,Not Available,Lucknow,Lucknow,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE346,SYN-TR-134,Ber Hollow Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Suspended,Not Available,Synthetic Generated
+SITE347,SYN-TR-135,Pipli Crossing Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE348,SYN-TR-135,Neelakurinji Respiratory Care Centre,Not Available,Gurugram,Gurugram,Haryana,India,Unknown,Not Available,Synthetic Generated
+SITE349,SYN-TR-135,Saffron Dale Teaching Hospital,Not Available,New Delhi,New Delhi,Delhi,India,Unknown,Not Available,Synthetic Generated
+SITE350,SYN-TR-136,Mulberry Heights Medical College and Research Hospital,Not Available,Lucknow,Lucknow,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE351,SYN-TR-136,Arjuna Glen Institute of Pulmonary Medicine,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE352,SYN-TR-137,Jacaranda Heights Medical College and Research Hospital,Not Available,Thiruvananthapuram,Thiruvananthapuram,Kerala,India,Closed to recruitment of participants,Not Available,Synthetic Generated
+SITE353,SYN-TR-138,Jamun Ridge Medical College and Research Hospital,Not Available,Dehradun,Dehradun,Uttarakhand,India,Unknown,Not Available,Synthetic Generated
+SITE354,SYN-TR-138,Arjuna Glen Institute of Pulmonary Medicine,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE355,SYN-TR-138,Banyan Terrace Medical College and Research Hospital,Not Available,Madurai,Madurai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE356,SYN-TR-139,Ashwagandha Grove Medical College and Research Hospital,Not Available,Raipur,Raipur,Chhattisgarh,India,Completed,Not Available,Synthetic Generated
+SITE357,SYN-TR-140,Gulmohar Rise Medical College and Research Hospital,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE358,SYN-TR-140,Ashwagandha Grove Medical College and Research Hospital,Not Available,Raipur,Raipur,Chhattisgarh,India,Unknown,Not Available,Synthetic Generated
+SITE359,SYN-TR-140,Deodar Vista Respiratory Care Centre,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE360,SYN-TR-141,Lotus Pavilion Medical College and Research Hospital,Not Available,Patna,Patna,Bihar,India,Completed,Not Available,Synthetic Generated
+SITE361,SYN-TR-142,Gulmohar Rise Medical College and Research Hospital,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE362,SYN-TR-142,Jacaranda Heights Medical College and Research Hospital,Not Available,Thiruvananthapuram,Thiruvananthapuram,Kerala,India,Unknown,Not Available,Synthetic Generated
+SITE363,SYN-TR-143,Lotus Pavilion Medical College and Research Hospital,Not Available,Patna,Patna,Bihar,India,Unknown,Not Available,Synthetic Generated
+SITE364,SYN-TR-143,Gokarna Cove Respiratory Care Centre,Not Available,Tirupati,Tirupati,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE365,SYN-TR-143,Neem Orchard Respiratory Care Centre,Not Available,Jodhpur,Jodhpur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE366,SYN-TR-144,Pipli Crossing Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE367,SYN-TR-145,Jamun Ridge Medical College and Research Hospital,Not Available,Dehradun,Dehradun,Uttarakhand,India,Unknown,Not Available,Synthetic Generated
+SITE368,SYN-TR-145,Harsingar Park Institute of Pulmonary Medicine,Not Available,Kochi,Ernakulam,Kerala,India,Unknown,Not Available,Synthetic Generated
+SITE369,SYN-TR-145,Henna Court Teaching Hospital,Not Available,Surat,Surat,Gujarat,India,Unknown,Not Available,Synthetic Generated
+SITE370,SYN-TR-146,Pipli Crossing Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE371,SYN-TR-146,Deodar Vista Respiratory Care Centre,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE372,SYN-TR-147,Tagar Springs Medical College and Research Hospital,Not Available,Kanpur,Kanpur Nagar,Uttar Pradesh,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE373,SYN-TR-148,Tamarind Grove Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Closed to recruitment of participants,Not Available,Synthetic Generated
+SITE374,SYN-TR-149,Tulsi Meadow Medical College and Research Hospital,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE375,SYN-TR-149,Henna Court Teaching Hospital,Not Available,Surat,Surat,Gujarat,India,Unknown,Not Available,Synthetic Generated
+SITE376,SYN-TR-150,Bael Orchard Medical College and Research Hospital,Not Available,Kolkata,Kolkata,West Bengal,India,Unknown,Not Available,Synthetic Generated
+SITE377,SYN-TR-150,Rosewood Bend Medical College and Research Hospital,Not Available,Bengaluru,Bengaluru Urban,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE378,SYN-TR-151,Pipli Crossing Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE379,SYN-TR-151,Cassia Lane Respiratory Care Centre,Not Available,Guwahati,Kamrup Metropolitan,Assam,India,Unknown,Not Available,Synthetic Generated
+SITE380,SYN-TR-151,Banyan Terrace Medical College and Research Hospital,Not Available,Madurai,Madurai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE381,SYN-TR-152,Pipli Crossing Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Closed to recruitment of participants,Not Available,Synthetic Generated
+SITE382,SYN-TR-153,Banyan Terrace Medical College and Research Hospital,Not Available,Madurai,Madurai,Tamil Nadu,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE383,SYN-TR-154,Tulsi Meadow Medical College and Research Hospital,Not Available,Nashik,Nashik,Maharashtra,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE384,SYN-TR-155,Ber Hollow Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Completed,Not Available,Synthetic Generated
+SITE385,SYN-TR-156,Bael Orchard Medical College and Research Hospital,Not Available,Kolkata,Kolkata,West Bengal,India,Unknown,Not Available,Synthetic Generated
+SITE386,SYN-TR-156,Harsingar Park Institute of Pulmonary Medicine,Not Available,Kochi,Ernakulam,Kerala,India,Unknown,Not Available,Synthetic Generated
+SITE387,SYN-TR-156,Bamboo Crest Institute of Pulmonary Medicine,Not Available,Hyderabad,Hyderabad,Telangana,India,Unknown,Not Available,Synthetic Generated
+SITE388,SYN-TR-157,Ber Hollow Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Unknown,Not Available,Synthetic Generated
+SITE389,SYN-TR-157,Bakul Square Institute of Chest Sciences,Not Available,Pune,Pune,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE390,SYN-TR-158,Banyan Terrace Medical College and Research Hospital,Not Available,Madurai,Madurai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE391,SYN-TR-158,Tagar Springs Medical College and Research Hospital,Not Available,Kanpur,Kanpur Nagar,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE392,SYN-TR-158,Mogra Lane Respiratory Care Centre,Not Available,Shimla,Shimla,Himachal Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE393,SYN-TR-159,Silk Cotton Terrace Medical College and Research Hospital,Not Available,Nagpur,Nagpur,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE394,SYN-TR-159,Pipli Crossing Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE395,SYN-TR-159,Mogra Lane Respiratory Care Centre,Not Available,Shimla,Shimla,Himachal Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE396,SYN-TR-160,Banyan Terrace Medical College and Research Hospital,Not Available,Madurai,Madurai,Tamil Nadu,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE397,SYN-TR-161,Tendu Hill Medical College and Research Hospital,Not Available,Puducherry,Puducherry,Puducherry,India,Other (Terminated),Not Available,Synthetic Generated
+SITE398,SYN-TR-162,Coral Jasmine Court Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Completed,Not Available,Synthetic Generated
+SITE399,SYN-TR-163,Khejri Plains Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE400,SYN-TR-163,Cassia Lane Respiratory Care Centre,Not Available,Guwahati,Kamrup Metropolitan,Assam,India,Unknown,Not Available,Synthetic Generated
+SITE401,SYN-TR-163,Arjuna Glen Institute of Pulmonary Medicine,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE402,SYN-TR-164,Lotus Pavilion Medical College and Research Hospital,Not Available,Patna,Patna,Bihar,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE403,SYN-TR-165,Tamarind Grove Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE404,SYN-TR-166,Tamarind Grove Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE405,SYN-TR-166,Neem Orchard Respiratory Care Centre,Not Available,Jodhpur,Jodhpur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE406,SYN-TR-167,Tendu Hill Medical College and Research Hospital,Not Available,Puducherry,Puducherry,Puducherry,India,Unknown,Not Available,Synthetic Generated
+SITE407,SYN-TR-168,Bael Orchard Medical College and Research Hospital,Not Available,Kolkata,Kolkata,West Bengal,India,Unknown,Not Available,Synthetic Generated
+SITE408,SYN-TR-169,Gulmohar Rise Medical College and Research Hospital,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Completed,Not Available,Synthetic Generated
+SITE409,SYN-TR-170,Gulmohar Rise Medical College and Research Hospital,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Closed to recruitment of participants,Not Available,Synthetic Generated
+SITE410,SYN-TR-171,Sal Forest Medical College and Research Hospital,Not Available,Bhubaneswar,Khordha,Odisha,India,Completed,Not Available,Synthetic Generated
+SITE411,SYN-TR-172,Bael Orchard Medical College and Research Hospital,Not Available,Kolkata,Kolkata,West Bengal,India,Completed,Not Available,Synthetic Generated
+SITE412,SYN-TR-173,Lotus Pavilion Medical College and Research Hospital,Not Available,Patna,Patna,Bihar,India,Completed,Not Available,Synthetic Generated
+SITE413,SYN-TR-174,Banyan Terrace Medical College and Research Hospital,Not Available,Madurai,Madurai,Tamil Nadu,India,Completed,Not Available,Synthetic Generated
+SITE414,SYN-TR-175,Bael Orchard Medical College and Research Hospital,Not Available,Kolkata,Kolkata,West Bengal,India,Completed,Not Available,Synthetic Generated
+SITE415,SYN-TR-176,Lotus Pavilion Medical College and Research Hospital,Not Available,Patna,Patna,Bihar,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE416,SYN-TR-177,Kadamba Ridge Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE417,SYN-TR-178,Gulmohar Rise Medical College and Research Hospital,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE418,SYN-TR-179,Ashoka Bower Medical College and Research Hospital,Not Available,Indore,Indore,Madhya Pradesh,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE419,SYN-TR-180,Silk Cotton Terrace Medical College and Research Hospital,Not Available,Nagpur,Nagpur,Maharashtra,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE420,SYN-TR-181,Kokum Bay Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Completed,Not Available,Synthetic Generated
+SITE421,SYN-TR-182,Banyan Terrace Medical College and Research Hospital,Not Available,Madurai,Madurai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE422,SYN-TR-182,Mogra Lane Respiratory Care Centre,Not Available,Shimla,Shimla,Himachal Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE423,SYN-TR-183,Ber Hollow Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Other (Terminated),Not Available,Synthetic Generated
+SITE424,SYN-TR-184,Tulsi Meadow Medical College and Research Hospital,Not Available,Nashik,Nashik,Maharashtra,India,Other (Terminated),Not Available,Synthetic Generated
+SITE425,SYN-TR-185,Bael Orchard Medical College and Research Hospital,Not Available,Kolkata,Kolkata,West Bengal,India,Closed to recruitment of participants,Not Available,Synthetic Generated
+SITE426,SYN-TR-186,Rosewood Bend Medical College and Research Hospital,Not Available,Bengaluru,Bengaluru Urban,Karnataka,India,Completed,Not Available,Synthetic Generated
+SITE427,SYN-TR-187,Tagar Springs Medical College and Research Hospital,Not Available,Kanpur,Kanpur Nagar,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE428,SYN-TR-187,Saptaparni Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Unknown,Not Available,Synthetic Generated
+SITE429,SYN-TR-187,Neelakurinji Respiratory Care Centre,Not Available,Gurugram,Gurugram,Haryana,India,Unknown,Not Available,Synthetic Generated
+SITE430,SYN-TR-188,Tamarind Grove Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE431,SYN-TR-189,Silk Cotton Terrace Medical College and Research Hospital,Not Available,Nagpur,Nagpur,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE432,SYN-TR-189,Saptaparni Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Unknown,Not Available,Synthetic Generated
+SITE433,SYN-TR-189,Gulmohar Rise Medical College and Research Hospital,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE434,SYN-TR-190,Silk Cotton Terrace Medical College and Research Hospital,Not Available,Nagpur,Nagpur,Maharashtra,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE435,SYN-TR-191,Silk Cotton Terrace Medical College and Research Hospital,Not Available,Nagpur,Nagpur,Maharashtra,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE436,SYN-TR-192,Ber Hollow Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Other (Terminated),Not Available,Synthetic Generated
+SITE437,SYN-TR-193,Mulberry Heights Medical College and Research Hospital,Not Available,Lucknow,Lucknow,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE438,SYN-TR-193,Jamun Ridge Medical College and Research Hospital,Not Available,Dehradun,Dehradun,Uttarakhand,India,Unknown,Not Available,Synthetic Generated
+SITE439,SYN-TR-194,Khejri Plains Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE440,SYN-TR-194,Jamun Ridge Medical College and Research Hospital,Not Available,Dehradun,Dehradun,Uttarakhand,India,Unknown,Not Available,Synthetic Generated
+SITE441,SYN-TR-194,Amaltas Hollow Institute of Pulmonary Medicine,Not Available,Bhopal,Bhopal,Madhya Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE442,SYN-TR-195,Kewda Marsh Medical College and Research Hospital,Not Available,Visakhapatnam,Visakhapatnam,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE443,SYN-TR-195,Kokum Bay Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE444,SYN-TR-196,Teak Hollow Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE445,SYN-TR-196,Lotus Pavilion Medical College and Research Hospital,Not Available,Patna,Patna,Bihar,India,Unknown,Not Available,Synthetic Generated
+SITE446,SYN-TR-197,Jamun Ridge Medical College and Research Hospital,Not Available,Dehradun,Dehradun,Uttarakhand,India,Completed,Not Available,Synthetic Generated
+SITE447,SYN-TR-198,Teak Hollow Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE448,SYN-TR-198,Ashwagandha Grove Medical College and Research Hospital,Not Available,Raipur,Raipur,Chhattisgarh,India,Unknown,Not Available,Synthetic Generated
+SITE449,SYN-TR-199,Gulmohar Rise Medical College and Research Hospital,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE450,SYN-TR-199,Indigo Fields Medical College and Research Hospital,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE451,SYN-TR-199,Mogra Lane Respiratory Care Centre,Not Available,Shimla,Shimla,Himachal Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE452,SYN-TR-200,Tamarind Grove Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE453,SYN-TR-200,Gulmohar Rise Medical College and Research Hospital,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE454,SYN-TR-201,Henna Court Teaching Hospital,Not Available,Surat,Surat,Gujarat,India,Unknown,Not Available,Synthetic Generated
+SITE455,SYN-TR-201,Aranya Vihar Institute of Chest Sciences,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE456,SYN-TR-201,Kadamba Ridge Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE457,SYN-TR-201,Chinar Bridge Institute of Chest Sciences,Not Available,Panaji,North Goa,Goa,India,Unknown,Not Available,Synthetic Generated
+SITE458,SYN-TR-201,Palmyra Coast Medical College and Research Hospital,Not Available,Ahmedabad,Ahmedabad,Gujarat,India,Unknown,Not Available,Synthetic Generated
+SITE459,SYN-TR-202,Rosewood Bend Medical College and Research Hospital,Not Available,Bengaluru,Bengaluru Urban,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE460,SYN-TR-202,Indigo Fields Medical College and Research Hospital,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE461,SYN-TR-202,Kokum Bay Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE462,SYN-TR-203,Kewda Marsh Medical College and Research Hospital,Not Available,Visakhapatnam,Visakhapatnam,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE463,SYN-TR-203,Saptaparni Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Unknown,Not Available,Synthetic Generated
+SITE464,SYN-TR-203,Aranya Vihar Institute of Chest Sciences,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE465,SYN-TR-203,Banyan Terrace Medical College and Research Hospital,Not Available,Madurai,Madurai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE466,SYN-TR-204,Neelakurinji Respiratory Care Centre,Not Available,Gurugram,Gurugram,Haryana,India,Unknown,Not Available,Synthetic Generated
+SITE467,SYN-TR-204,Chinar Bridge Institute of Chest Sciences,Not Available,Panaji,North Goa,Goa,India,Unknown,Not Available,Synthetic Generated
+SITE468,SYN-TR-204,Mahua Valley Institute of Chest Sciences,Not Available,Coimbatore,Coimbatore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE469,SYN-TR-205,Deodar Vista Respiratory Care Centre,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE470,SYN-TR-205,Rudraksha Meadow Teaching Hospital,Not Available,Ranchi,Ranchi,Jharkhand,India,Unknown,Not Available,Synthetic Generated
+SITE471,SYN-TR-205,Sitaphal Gardens Medical College and Research Hospital,Not Available,Srinagar,Srinagar,Jammu and Kashmir,India,Unknown,Not Available,Synthetic Generated
+SITE472,SYN-TR-206,Rudraksha Meadow Teaching Hospital,Not Available,Ranchi,Ranchi,Jharkhand,India,Unknown,Not Available,Synthetic Generated
+SITE473,SYN-TR-206,Neelakurinji Respiratory Care Centre,Not Available,Gurugram,Gurugram,Haryana,India,Unknown,Not Available,Synthetic Generated
+SITE474,SYN-TR-206,Arjuna Glen Institute of Pulmonary Medicine,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE475,SYN-TR-207,Pipli Crossing Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE476,SYN-TR-207,Mahua Valley Institute of Chest Sciences,Not Available,Coimbatore,Coimbatore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE477,SYN-TR-207,Coral Jasmine Court Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE478,SYN-TR-207,Aranya Vihar Institute of Chest Sciences,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE479,SYN-TR-207,Tendu Hill Medical College and Research Hospital,Not Available,Puducherry,Puducherry,Puducherry,India,Unknown,Not Available,Synthetic Generated
+SITE480,SYN-TR-208,Rosewood Bend Medical College and Research Hospital,Not Available,Bengaluru,Bengaluru Urban,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE481,SYN-TR-208,Tamarind Grove Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE482,SYN-TR-208,Neelakurinji Respiratory Care Centre,Not Available,Gurugram,Gurugram,Haryana,India,Unknown,Not Available,Synthetic Generated
+SITE483,SYN-TR-209,Mahua Valley Institute of Chest Sciences,Not Available,Coimbatore,Coimbatore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE484,SYN-TR-209,Ashwagandha Grove Medical College and Research Hospital,Not Available,Raipur,Raipur,Chhattisgarh,India,Unknown,Not Available,Synthetic Generated
+SITE485,SYN-TR-209,Jamun Ridge Medical College and Research Hospital,Not Available,Dehradun,Dehradun,Uttarakhand,India,Unknown,Not Available,Synthetic Generated
+SITE486,SYN-TR-210,Tulsi Meadow Medical College and Research Hospital,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE487,SYN-TR-210,Ashwagandha Grove Medical College and Research Hospital,Not Available,Raipur,Raipur,Chhattisgarh,India,Unknown,Not Available,Synthetic Generated
+SITE488,SYN-TR-210,Kadamba Ridge Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE489,SYN-TR-210,Kokum Bay Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE490,SYN-TR-210,Mogra Lane Respiratory Care Centre,Not Available,Shimla,Shimla,Himachal Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE491,SYN-TR-211,Jacaranda Heights Medical College and Research Hospital,Not Available,Thiruvananthapuram,Thiruvananthapuram,Kerala,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE492,SYN-TR-212,Indigo Fields Medical College and Research Hospital,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE493,SYN-TR-212,Sitaphal Gardens Medical College and Research Hospital,Not Available,Srinagar,Srinagar,Jammu and Kashmir,India,Unknown,Not Available,Synthetic Generated
+SITE494,SYN-TR-213,Khejri Plains Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE495,SYN-TR-213,Coral Jasmine Court Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE496,SYN-TR-213,Saptaparni Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Unknown,Not Available,Synthetic Generated
+SITE497,SYN-TR-214,Banyan Terrace Medical College and Research Hospital,Not Available,Madurai,Madurai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE498,SYN-TR-214,Teak Hollow Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE499,SYN-TR-214,Champa Garden Institute of Chest Sciences,Not Available,Kolkata,Kolkata,West Bengal,India,Unknown,Not Available,Synthetic Generated
+SITE500,SYN-TR-215,Banyan Terrace Medical College and Research Hospital,Not Available,Madurai,Madurai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE501,SYN-TR-215,Bamboo Crest Institute of Pulmonary Medicine,Not Available,Hyderabad,Hyderabad,Telangana,India,Unknown,Not Available,Synthetic Generated
+SITE502,SYN-TR-215,Mulberry Heights Medical College and Research Hospital,Not Available,Lucknow,Lucknow,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE503,SYN-TR-216,Tendu Hill Medical College and Research Hospital,Not Available,Puducherry,Puducherry,Puducherry,India,Unknown,Not Available,Synthetic Generated
+SITE504,SYN-TR-216,Mahua Valley Institute of Chest Sciences,Not Available,Coimbatore,Coimbatore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE505,SYN-TR-217,Khejri Plains Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE506,SYN-TR-217,Tagar Springs Medical College and Research Hospital,Not Available,Kanpur,Kanpur Nagar,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE507,SYN-TR-218,Lotus Pavilion Medical College and Research Hospital,Not Available,Patna,Patna,Bihar,India,Unknown,Not Available,Synthetic Generated
+SITE508,SYN-TR-218,Teak Hollow Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE509,SYN-TR-219,Kadamba Ridge Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Closed to recruitment of participants,Not Available,Synthetic Generated
+SITE510,SYN-TR-220,Coral Jasmine Court Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE511,SYN-TR-220,Lotus Pavilion Medical College and Research Hospital,Not Available,Patna,Patna,Bihar,India,Unknown,Not Available,Synthetic Generated
+SITE512,SYN-TR-220,Sitaphal Gardens Medical College and Research Hospital,Not Available,Srinagar,Srinagar,Jammu and Kashmir,India,Unknown,Not Available,Synthetic Generated
+SITE513,SYN-TR-221,Bakul Square Institute of Chest Sciences,Not Available,Pune,Pune,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE514,SYN-TR-221,Bamboo Crest Institute of Pulmonary Medicine,Not Available,Hyderabad,Hyderabad,Telangana,India,Unknown,Not Available,Synthetic Generated
+SITE515,SYN-TR-221,Mulberry Heights Medical College and Research Hospital,Not Available,Lucknow,Lucknow,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE516,SYN-TR-221,Sal Forest Medical College and Research Hospital,Not Available,Bhubaneswar,Khordha,Odisha,India,Unknown,Not Available,Synthetic Generated
+SITE517,SYN-TR-221,Jacaranda Heights Medical College and Research Hospital,Not Available,Thiruvananthapuram,Thiruvananthapuram,Kerala,India,Unknown,Not Available,Synthetic Generated
+SITE518,SYN-TR-222,Sal Forest Medical College and Research Hospital,Not Available,Bhubaneswar,Khordha,Odisha,India,Unknown,Not Available,Synthetic Generated
+SITE519,SYN-TR-222,Jacaranda Heights Medical College and Research Hospital,Not Available,Thiruvananthapuram,Thiruvananthapuram,Kerala,India,Unknown,Not Available,Synthetic Generated
+SITE520,SYN-TR-222,Pomelo Hill Institute of Pulmonary Medicine,Not Available,Ludhiana,Ludhiana,Punjab,India,Unknown,Not Available,Synthetic Generated
+SITE521,SYN-TR-222,Bamboo Crest Institute of Pulmonary Medicine,Not Available,Hyderabad,Hyderabad,Telangana,India,Unknown,Not Available,Synthetic Generated
+SITE522,SYN-TR-222,Aranya Vihar Institute of Chest Sciences,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE523,SYN-TR-223,Neelakurinji Respiratory Care Centre,Not Available,Gurugram,Gurugram,Haryana,India,Unknown,Not Available,Synthetic Generated
+SITE524,SYN-TR-223,Rudraksha Meadow Teaching Hospital,Not Available,Ranchi,Ranchi,Jharkhand,India,Unknown,Not Available,Synthetic Generated
+SITE525,SYN-TR-223,Amaltas Hollow Institute of Pulmonary Medicine,Not Available,Bhopal,Bhopal,Madhya Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE526,SYN-TR-223,Kewda Marsh Medical College and Research Hospital,Not Available,Visakhapatnam,Visakhapatnam,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE527,SYN-TR-223,Jamun Ridge Medical College and Research Hospital,Not Available,Dehradun,Dehradun,Uttarakhand,India,Unknown,Not Available,Synthetic Generated
+SITE528,SYN-TR-224,Tulsi Meadow Medical College and Research Hospital,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE529,SYN-TR-224,Sal Forest Medical College and Research Hospital,Not Available,Bhubaneswar,Khordha,Odisha,India,Unknown,Not Available,Synthetic Generated
+SITE530,SYN-TR-224,Harsingar Park Institute of Pulmonary Medicine,Not Available,Kochi,Ernakulam,Kerala,India,Unknown,Not Available,Synthetic Generated
+SITE531,SYN-TR-224,Bael Orchard Medical College and Research Hospital,Not Available,Kolkata,Kolkata,West Bengal,India,Unknown,Not Available,Synthetic Generated
+SITE532,SYN-TR-225,Neem Orchard Respiratory Care Centre,Not Available,Jodhpur,Jodhpur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE533,SYN-TR-225,Champa Garden Institute of Chest Sciences,Not Available,Kolkata,Kolkata,West Bengal,India,Unknown,Not Available,Synthetic Generated
+SITE534,SYN-TR-225,Bael Orchard Medical College and Research Hospital,Not Available,Kolkata,Kolkata,West Bengal,India,Unknown,Not Available,Synthetic Generated
+SITE535,SYN-TR-225,Kadamba Ridge Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE536,SYN-TR-225,Tagar Springs Medical College and Research Hospital,Not Available,Kanpur,Kanpur Nagar,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE537,SYN-TR-226,Peepal Shade Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE538,SYN-TR-226,Ashwagandha Grove Medical College and Research Hospital,Not Available,Raipur,Raipur,Chhattisgarh,India,Unknown,Not Available,Synthetic Generated
+SITE539,SYN-TR-226,Pipli Crossing Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE540,SYN-TR-226,Tamarind Grove Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE541,SYN-TR-227,Neem Orchard Respiratory Care Centre,Not Available,Jodhpur,Jodhpur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE542,SYN-TR-227,Aranya Vihar Institute of Chest Sciences,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE543,SYN-TR-227,Rosewood Bend Medical College and Research Hospital,Not Available,Bengaluru,Bengaluru Urban,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE544,SYN-TR-227,Arjuna Glen Institute of Pulmonary Medicine,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE545,SYN-TR-227,Indigo Fields Medical College and Research Hospital,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE546,SYN-TR-228,Sitaphal Gardens Medical College and Research Hospital,Not Available,Srinagar,Srinagar,Jammu and Kashmir,India,Unknown,Not Available,Synthetic Generated
+SITE547,SYN-TR-228,Teak Hollow Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE548,SYN-TR-228,Mogra Lane Respiratory Care Centre,Not Available,Shimla,Shimla,Himachal Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE549,SYN-TR-229,Kokum Bay Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE550,SYN-TR-229,Kadamba Ridge Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE551,SYN-TR-229,Henna Court Teaching Hospital,Not Available,Surat,Surat,Gujarat,India,Unknown,Not Available,Synthetic Generated
+SITE552,SYN-TR-229,Neelakurinji Respiratory Care Centre,Not Available,Gurugram,Gurugram,Haryana,India,Unknown,Not Available,Synthetic Generated
+SITE553,SYN-TR-229,Bael Orchard Medical College and Research Hospital,Not Available,Kolkata,Kolkata,West Bengal,India,Unknown,Not Available,Synthetic Generated
+SITE554,SYN-TR-230,Bakul Square Institute of Chest Sciences,Not Available,Pune,Pune,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE555,SYN-TR-230,Palmyra Coast Medical College and Research Hospital,Not Available,Ahmedabad,Ahmedabad,Gujarat,India,Unknown,Not Available,Synthetic Generated
+SITE556,SYN-TR-230,Mahogany Quay Medical College and Research Hospital,Not Available,Tirupati,Tirupati,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE557,SYN-TR-230,Peepal Shade Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE558,SYN-TR-231,Neelakurinji Respiratory Care Centre,Not Available,Gurugram,Gurugram,Haryana,India,Unknown,Not Available,Synthetic Generated
+SITE559,SYN-TR-231,Gulmohar Rise Medical College and Research Hospital,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE560,SYN-TR-231,Saffron Dale Teaching Hospital,Not Available,New Delhi,New Delhi,Delhi,India,Unknown,Not Available,Synthetic Generated
+SITE561,SYN-TR-232,Ber Hollow Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Unknown,Not Available,Synthetic Generated
+SITE562,SYN-TR-232,Cassia Lane Respiratory Care Centre,Not Available,Guwahati,Kamrup Metropolitan,Assam,India,Unknown,Not Available,Synthetic Generated
+SITE563,SYN-TR-233,Rudraksha Meadow Teaching Hospital,Not Available,Ranchi,Ranchi,Jharkhand,India,Unknown,Not Available,Synthetic Generated
+SITE564,SYN-TR-233,Rosewood Bend Medical College and Research Hospital,Not Available,Bengaluru,Bengaluru Urban,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE565,SYN-TR-233,Tendu Hill Medical College and Research Hospital,Not Available,Puducherry,Puducherry,Puducherry,India,Unknown,Not Available,Synthetic Generated
+SITE566,SYN-TR-234,Pipli Crossing Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE567,SYN-TR-234,Deodar Vista Respiratory Care Centre,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE568,SYN-TR-235,Gokarna Cove Respiratory Care Centre,Not Available,Tirupati,Tirupati,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE569,SYN-TR-235,Ashoka Bower Medical College and Research Hospital,Not Available,Indore,Indore,Madhya Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE570,SYN-TR-235,Saffron Dale Teaching Hospital,Not Available,New Delhi,New Delhi,Delhi,India,Unknown,Not Available,Synthetic Generated
+SITE571,SYN-TR-235,Kewda Marsh Medical College and Research Hospital,Not Available,Visakhapatnam,Visakhapatnam,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE572,SYN-TR-236,Neem Orchard Respiratory Care Centre,Not Available,Jodhpur,Jodhpur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE573,SYN-TR-236,Sandalwood Crest Respiratory Care Centre,Not Available,Mysuru,Mysuru,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE574,SYN-TR-236,Palmyra Coast Medical College and Research Hospital,Not Available,Ahmedabad,Ahmedabad,Gujarat,India,Unknown,Not Available,Synthetic Generated
+SITE575,SYN-TR-237,Saffron Dale Teaching Hospital,Not Available,New Delhi,New Delhi,Delhi,India,Unknown,Not Available,Synthetic Generated
+SITE576,SYN-TR-237,Chinar Bridge Institute of Chest Sciences,Not Available,Panaji,North Goa,Goa,India,Unknown,Not Available,Synthetic Generated
+SITE577,SYN-TR-237,Teak Hollow Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE578,SYN-TR-237,Amaltas Hollow Institute of Pulmonary Medicine,Not Available,Bhopal,Bhopal,Madhya Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE579,SYN-TR-238,Pipli Crossing Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE580,SYN-TR-238,Champa Garden Institute of Chest Sciences,Not Available,Kolkata,Kolkata,West Bengal,India,Unknown,Not Available,Synthetic Generated
+SITE581,SYN-TR-238,Sitaphal Gardens Medical College and Research Hospital,Not Available,Srinagar,Srinagar,Jammu and Kashmir,India,Unknown,Not Available,Synthetic Generated
+SITE582,SYN-TR-238,Mahogany Quay Medical College and Research Hospital,Not Available,Tirupati,Tirupati,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE583,SYN-TR-239,Aranya Vihar Institute of Chest Sciences,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE584,SYN-TR-239,Arjuna Glen Institute of Pulmonary Medicine,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE585,SYN-TR-240,Saptaparni Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Unknown,Not Available,Synthetic Generated
+SITE586,SYN-TR-240,Pomelo Hill Institute of Pulmonary Medicine,Not Available,Ludhiana,Ludhiana,Punjab,India,Unknown,Not Available,Synthetic Generated
+SITE587,SYN-TR-240,Sitaphal Gardens Medical College and Research Hospital,Not Available,Srinagar,Srinagar,Jammu and Kashmir,India,Unknown,Not Available,Synthetic Generated
+SITE588,SYN-TR-240,Peepal Shade Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE589,SYN-TR-241,Gulmohar Rise Medical College and Research Hospital,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Not Yet Recruiting,Not Available,Synthetic Generated
+SITE590,SYN-TR-242,Lotus Pavilion Medical College and Research Hospital,Not Available,Patna,Patna,Bihar,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE591,SYN-TR-243,Mahogany Quay Medical College and Research Hospital,Not Available,Tirupati,Tirupati,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE592,SYN-TR-243,Coral Jasmine Court Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE593,SYN-TR-244,Teak Hollow Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE594,SYN-TR-244,Bael Orchard Medical College and Research Hospital,Not Available,Kolkata,Kolkata,West Bengal,India,Unknown,Not Available,Synthetic Generated
+SITE595,SYN-TR-244,Sandalwood Crest Respiratory Care Centre,Not Available,Mysuru,Mysuru,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE596,SYN-TR-245,Khejri Plains Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Not Yet Recruiting,Not Available,Synthetic Generated
+SITE597,SYN-TR-246,Indigo Fields Medical College and Research Hospital,Not Available,Vellore,Vellore,Tamil Nadu,India,Suspended,Not Available,Synthetic Generated
+SITE598,SYN-TR-247,Silk Cotton Terrace Medical College and Research Hospital,Not Available,Nagpur,Nagpur,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE599,SYN-TR-247,Kokum Bay Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE600,SYN-TR-247,Rosewood Bend Medical College and Research Hospital,Not Available,Bengaluru,Bengaluru Urban,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE601,SYN-TR-248,Tendu Hill Medical College and Research Hospital,Not Available,Puducherry,Puducherry,Puducherry,India,Completed,Not Available,Synthetic Generated
+SITE602,SYN-TR-249,Rosewood Bend Medical College and Research Hospital,Not Available,Bengaluru,Bengaluru Urban,Karnataka,India,Completed,Not Available,Synthetic Generated
+SITE603,SYN-TR-250,Rosewood Bend Medical College and Research Hospital,Not Available,Bengaluru,Bengaluru Urban,Karnataka,India,Completed,Not Available,Synthetic Generated
+SITE604,SYN-TR-251,Tulsi Meadow Medical College and Research Hospital,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE605,SYN-TR-251,Bakul Square Institute of Chest Sciences,Not Available,Pune,Pune,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE606,SYN-TR-252,Bamboo Crest Institute of Pulmonary Medicine,Not Available,Hyderabad,Hyderabad,Telangana,India,Unknown,Not Available,Synthetic Generated
+SITE607,SYN-TR-252,Coral Jasmine Court Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE608,SYN-TR-252,Ber Hollow Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Unknown,Not Available,Synthetic Generated
+SITE609,SYN-TR-253,Coral Jasmine Court Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE610,SYN-TR-253,Lotus Pavilion Medical College and Research Hospital,Not Available,Patna,Patna,Bihar,India,Unknown,Not Available,Synthetic Generated
+SITE611,SYN-TR-253,Chinar Bridge Institute of Chest Sciences,Not Available,Panaji,North Goa,Goa,India,Unknown,Not Available,Synthetic Generated
+SITE612,SYN-TR-253,Sitaphal Gardens Medical College and Research Hospital,Not Available,Srinagar,Srinagar,Jammu and Kashmir,India,Unknown,Not Available,Synthetic Generated
+SITE613,SYN-TR-254,Mogra Lane Respiratory Care Centre,Not Available,Shimla,Shimla,Himachal Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE614,SYN-TR-254,Rosewood Bend Medical College and Research Hospital,Not Available,Bengaluru,Bengaluru Urban,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE615,SYN-TR-255,Jamun Ridge Medical College and Research Hospital,Not Available,Dehradun,Dehradun,Uttarakhand,India,Unknown,Not Available,Synthetic Generated
+SITE616,SYN-TR-255,Teak Hollow Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE617,SYN-TR-255,Jacaranda Heights Medical College and Research Hospital,Not Available,Thiruvananthapuram,Thiruvananthapuram,Kerala,India,Unknown,Not Available,Synthetic Generated
+SITE618,SYN-TR-255,Kewda Marsh Medical College and Research Hospital,Not Available,Visakhapatnam,Visakhapatnam,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE619,SYN-TR-256,Jamun Ridge Medical College and Research Hospital,Not Available,Dehradun,Dehradun,Uttarakhand,India,Unknown,Not Available,Synthetic Generated
+SITE620,SYN-TR-256,Chinar Bridge Institute of Chest Sciences,Not Available,Panaji,North Goa,Goa,India,Unknown,Not Available,Synthetic Generated
+SITE621,SYN-TR-257,Tendu Hill Medical College and Research Hospital,Not Available,Puducherry,Puducherry,Puducherry,India,Unknown,Not Available,Synthetic Generated
+SITE622,SYN-TR-257,Palmyra Coast Medical College and Research Hospital,Not Available,Ahmedabad,Ahmedabad,Gujarat,India,Unknown,Not Available,Synthetic Generated
+SITE623,SYN-TR-258,Rudraksha Meadow Teaching Hospital,Not Available,Ranchi,Ranchi,Jharkhand,India,Unknown,Not Available,Synthetic Generated
+SITE624,SYN-TR-258,Tendu Hill Medical College and Research Hospital,Not Available,Puducherry,Puducherry,Puducherry,India,Unknown,Not Available,Synthetic Generated
+SITE625,SYN-TR-258,Ashwagandha Grove Medical College and Research Hospital,Not Available,Raipur,Raipur,Chhattisgarh,India,Unknown,Not Available,Synthetic Generated
+SITE626,SYN-TR-258,Kokum Bay Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE627,SYN-TR-259,Chinar Bridge Institute of Chest Sciences,Not Available,Panaji,North Goa,Goa,India,Unknown,Not Available,Synthetic Generated
+SITE628,SYN-TR-259,Bakul Square Institute of Chest Sciences,Not Available,Pune,Pune,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE629,SYN-TR-259,Ashoka Bower Medical College and Research Hospital,Not Available,Indore,Indore,Madhya Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE630,SYN-TR-260,Ber Hollow Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Unknown,Not Available,Synthetic Generated
+SITE631,SYN-TR-260,Deodar Vista Respiratory Care Centre,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE632,SYN-TR-260,Aranya Vihar Institute of Chest Sciences,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE633,SYN-TR-260,Gulmohar Rise Medical College and Research Hospital,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE634,SYN-TR-261,Silk Cotton Terrace Medical College and Research Hospital,Not Available,Nagpur,Nagpur,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE635,SYN-TR-261,Peepal Shade Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE636,SYN-TR-261,Mahogany Quay Medical College and Research Hospital,Not Available,Tirupati,Tirupati,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE637,SYN-TR-262,Jamun Ridge Medical College and Research Hospital,Not Available,Dehradun,Dehradun,Uttarakhand,India,Unknown,Not Available,Synthetic Generated
+SITE638,SYN-TR-262,Pomelo Hill Institute of Pulmonary Medicine,Not Available,Ludhiana,Ludhiana,Punjab,India,Unknown,Not Available,Synthetic Generated
+SITE639,SYN-TR-262,Tendu Hill Medical College and Research Hospital,Not Available,Puducherry,Puducherry,Puducherry,India,Unknown,Not Available,Synthetic Generated
+SITE640,SYN-TR-263,Tagar Springs Medical College and Research Hospital,Not Available,Kanpur,Kanpur Nagar,Uttar Pradesh,India,Completed,Not Available,Synthetic Generated
+SITE641,SYN-TR-264,Coral Jasmine Court Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE642,SYN-TR-264,Henna Court Teaching Hospital,Not Available,Surat,Surat,Gujarat,India,Unknown,Not Available,Synthetic Generated
+SITE643,SYN-TR-264,Neelakurinji Respiratory Care Centre,Not Available,Gurugram,Gurugram,Haryana,India,Unknown,Not Available,Synthetic Generated
+SITE644,SYN-TR-265,Peepal Shade Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE645,SYN-TR-266,Jamun Ridge Medical College and Research Hospital,Not Available,Dehradun,Dehradun,Uttarakhand,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE646,SYN-TR-267,Indigo Fields Medical College and Research Hospital,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE647,SYN-TR-267,Gokarna Cove Respiratory Care Centre,Not Available,Tirupati,Tirupati,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE648,SYN-TR-268,Kewda Marsh Medical College and Research Hospital,Not Available,Visakhapatnam,Visakhapatnam,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE649,SYN-TR-268,Tulsi Meadow Medical College and Research Hospital,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE650,SYN-TR-268,Rosewood Bend Medical College and Research Hospital,Not Available,Bengaluru,Bengaluru Urban,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE651,SYN-TR-269,Teak Hollow Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Not Yet Recruiting,Not Available,Synthetic Generated
+SITE652,SYN-TR-270,Tendu Hill Medical College and Research Hospital,Not Available,Puducherry,Puducherry,Puducherry,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE653,SYN-TR-271,Sitaphal Gardens Medical College and Research Hospital,Not Available,Srinagar,Srinagar,Jammu and Kashmir,India,Closed to recruitment of participants,Not Available,Synthetic Generated
+SITE654,SYN-TR-272,Khejri Plains Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE655,SYN-TR-273,Sal Forest Medical College and Research Hospital,Not Available,Bhubaneswar,Khordha,Odisha,India,Completed,Not Available,Synthetic Generated
+SITE656,SYN-TR-274,Jamun Ridge Medical College and Research Hospital,Not Available,Dehradun,Dehradun,Uttarakhand,India,Not Yet Recruiting,Not Available,Synthetic Generated
+SITE657,SYN-TR-275,Tagar Springs Medical College and Research Hospital,Not Available,Kanpur,Kanpur Nagar,Uttar Pradesh,India,Not Yet Recruiting,Not Available,Synthetic Generated
+SITE658,SYN-TR-276,Mulberry Heights Medical College and Research Hospital,Not Available,Lucknow,Lucknow,Uttar Pradesh,India,Completed,Not Available,Synthetic Generated
+SITE659,SYN-TR-277,Kokum Bay Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE660,SYN-TR-278,Ashwagandha Grove Medical College and Research Hospital,Not Available,Raipur,Raipur,Chhattisgarh,India,Closed to recruitment of participants,Not Available,Synthetic Generated
+SITE661,SYN-TR-279,Mahogany Quay Medical College and Research Hospital,Not Available,Tirupati,Tirupati,Andhra Pradesh,India,Other (Terminated),Not Available,Synthetic Generated
+SITE662,SYN-TR-280,Tagar Springs Medical College and Research Hospital,Not Available,Kanpur,Kanpur Nagar,Uttar Pradesh,India,Closed to recruitment of participants,Not Available,Synthetic Generated
+SITE663,SYN-TR-281,Saptaparni Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE664,SYN-TR-282,Rosewood Bend Medical College and Research Hospital,Not Available,Bengaluru,Bengaluru Urban,Karnataka,India,Not Yet Recruiting,Not Available,Synthetic Generated
+SITE665,SYN-TR-283,Silk Cotton Terrace Medical College and Research Hospital,Not Available,Nagpur,Nagpur,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE666,SYN-TR-284,Jacaranda Heights Medical College and Research Hospital,Not Available,Thiruvananthapuram,Thiruvananthapuram,Kerala,India,Closed to recruitment of participants,Not Available,Synthetic Generated
+SITE667,SYN-TR-285,Kewda Marsh Medical College and Research Hospital,Not Available,Visakhapatnam,Visakhapatnam,Andhra Pradesh,India,Other (Terminated),Not Available,Synthetic Generated
+SITE668,SYN-TR-286,Ashwagandha Grove Medical College and Research Hospital,Not Available,Raipur,Raipur,Chhattisgarh,India,Closed to recruitment of participants,Not Available,Synthetic Generated
+SITE669,SYN-TR-287,Kewda Marsh Medical College and Research Hospital,Not Available,Visakhapatnam,Visakhapatnam,Andhra Pradesh,India,Suspended,Not Available,Synthetic Generated
+SITE670,SYN-TR-288,Silk Cotton Terrace Medical College and Research Hospital,Not Available,Nagpur,Nagpur,Maharashtra,India,Suspended,Not Available,Synthetic Generated
+SITE671,SYN-TR-289,Coral Jasmine Court Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE672,SYN-TR-290,Gulmohar Rise Medical College and Research Hospital,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE673,SYN-TR-291,Mulberry Heights Medical College and Research Hospital,Not Available,Lucknow,Lucknow,Uttar Pradesh,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE674,SYN-TR-292,Indigo Fields Medical College and Research Hospital,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE675,SYN-TR-292,Banyan Terrace Medical College and Research Hospital,Not Available,Madurai,Madurai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE676,SYN-TR-292,Mulberry Heights Medical College and Research Hospital,Not Available,Lucknow,Lucknow,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE677,SYN-TR-293,Silk Cotton Terrace Medical College and Research Hospital,Not Available,Nagpur,Nagpur,Maharashtra,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE678,SYN-TR-294,Mulberry Heights Medical College and Research Hospital,Not Available,Lucknow,Lucknow,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE679,SYN-TR-294,Sal Forest Medical College and Research Hospital,Not Available,Bhubaneswar,Khordha,Odisha,India,Unknown,Not Available,Synthetic Generated
+SITE680,SYN-TR-294,Kadamba Ridge Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE681,SYN-TR-295,Jacaranda Heights Medical College and Research Hospital,Not Available,Thiruvananthapuram,Thiruvananthapuram,Kerala,India,Unknown,Not Available,Synthetic Generated
+SITE682,SYN-TR-295,Rosewood Bend Medical College and Research Hospital,Not Available,Bengaluru,Bengaluru Urban,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE683,SYN-TR-296,Silk Cotton Terrace Medical College and Research Hospital,Not Available,Nagpur,Nagpur,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE684,SYN-TR-296,Neelakurinji Respiratory Care Centre,Not Available,Gurugram,Gurugram,Haryana,India,Unknown,Not Available,Synthetic Generated
+SITE685,SYN-TR-297,Mahogany Quay Medical College and Research Hospital,Not Available,Tirupati,Tirupati,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE686,SYN-TR-297,Peepal Shade Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE687,SYN-TR-298,Silk Cotton Terrace Medical College and Research Hospital,Not Available,Nagpur,Nagpur,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE688,SYN-TR-298,Deodar Vista Respiratory Care Centre,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE689,SYN-TR-299,Tagar Springs Medical College and Research Hospital,Not Available,Kanpur,Kanpur Nagar,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE690,SYN-TR-299,Jacaranda Heights Medical College and Research Hospital,Not Available,Thiruvananthapuram,Thiruvananthapuram,Kerala,India,Unknown,Not Available,Synthetic Generated
+SITE691,SYN-TR-299,Saffron Dale Teaching Hospital,Not Available,New Delhi,New Delhi,Delhi,India,Unknown,Not Available,Synthetic Generated
+SITE692,SYN-TR-300,Rosewood Bend Medical College and Research Hospital,Not Available,Bengaluru,Bengaluru Urban,Karnataka,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE693,SYN-TR-301,Teak Hollow Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Suspended,Not Available,Synthetic Generated
+SITE694,SYN-TR-302,Bael Orchard Medical College and Research Hospital,Not Available,Kolkata,Kolkata,West Bengal,India,Unknown,Not Available,Synthetic Generated
+SITE695,SYN-TR-302,Bamboo Crest Institute of Pulmonary Medicine,Not Available,Hyderabad,Hyderabad,Telangana,India,Unknown,Not Available,Synthetic Generated
+SITE696,SYN-TR-303,Jamun Ridge Medical College and Research Hospital,Not Available,Dehradun,Dehradun,Uttarakhand,India,Unknown,Not Available,Synthetic Generated
+SITE697,SYN-TR-303,Ashwagandha Grove Medical College and Research Hospital,Not Available,Raipur,Raipur,Chhattisgarh,India,Unknown,Not Available,Synthetic Generated
+SITE698,SYN-TR-304,Indigo Fields Medical College and Research Hospital,Not Available,Vellore,Vellore,Tamil Nadu,India,Completed,Not Available,Synthetic Generated
+SITE699,SYN-TR-305,Pipli Crossing Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE700,SYN-TR-306,Mulberry Heights Medical College and Research Hospital,Not Available,Lucknow,Lucknow,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE701,SYN-TR-306,Tamarind Grove Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE702,SYN-TR-306,Jamun Ridge Medical College and Research Hospital,Not Available,Dehradun,Dehradun,Uttarakhand,India,Unknown,Not Available,Synthetic Generated
+SITE703,SYN-TR-307,Palmyra Coast Medical College and Research Hospital,Not Available,Ahmedabad,Ahmedabad,Gujarat,India,Unknown,Not Available,Synthetic Generated
+SITE704,SYN-TR-307,Tendu Hill Medical College and Research Hospital,Not Available,Puducherry,Puducherry,Puducherry,India,Unknown,Not Available,Synthetic Generated
+SITE705,SYN-TR-308,Sal Forest Medical College and Research Hospital,Not Available,Bhubaneswar,Khordha,Odisha,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE706,SYN-TR-309,Tagar Springs Medical College and Research Hospital,Not Available,Kanpur,Kanpur Nagar,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE707,SYN-TR-309,Gulmohar Rise Medical College and Research Hospital,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE708,SYN-TR-309,Chinar Bridge Institute of Chest Sciences,Not Available,Panaji,North Goa,Goa,India,Unknown,Not Available,Synthetic Generated
+SITE709,SYN-TR-310,Kokum Bay Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE710,SYN-TR-310,Khejri Plains Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE711,SYN-TR-311,Jacaranda Heights Medical College and Research Hospital,Not Available,Thiruvananthapuram,Thiruvananthapuram,Kerala,India,Unknown,Not Available,Synthetic Generated
+SITE712,SYN-TR-311,Champa Garden Institute of Chest Sciences,Not Available,Kolkata,Kolkata,West Bengal,India,Unknown,Not Available,Synthetic Generated
+SITE713,SYN-TR-312,Rosewood Bend Medical College and Research Hospital,Not Available,Bengaluru,Bengaluru Urban,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE714,SYN-TR-312,Henna Court Teaching Hospital,Not Available,Surat,Surat,Gujarat,India,Unknown,Not Available,Synthetic Generated
+SITE715,SYN-TR-312,Mahua Valley Institute of Chest Sciences,Not Available,Coimbatore,Coimbatore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE716,SYN-TR-313,Palmyra Coast Medical College and Research Hospital,Not Available,Ahmedabad,Ahmedabad,Gujarat,India,Unknown,Not Available,Synthetic Generated
+SITE717,SYN-TR-313,Silk Cotton Terrace Medical College and Research Hospital,Not Available,Nagpur,Nagpur,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE718,SYN-TR-314,Saptaparni Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Unknown,Not Available,Synthetic Generated
+SITE719,SYN-TR-314,Khejri Plains Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE720,SYN-TR-315,Chinar Bridge Institute of Chest Sciences,Not Available,Panaji,North Goa,Goa,India,Unknown,Not Available,Synthetic Generated
+SITE721,SYN-TR-315,Sitaphal Gardens Medical College and Research Hospital,Not Available,Srinagar,Srinagar,Jammu and Kashmir,India,Unknown,Not Available,Synthetic Generated
+SITE722,SYN-TR-316,Tulsi Meadow Medical College and Research Hospital,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE723,SYN-TR-316,Sitaphal Gardens Medical College and Research Hospital,Not Available,Srinagar,Srinagar,Jammu and Kashmir,India,Unknown,Not Available,Synthetic Generated
+SITE724,SYN-TR-316,Chinar Bridge Institute of Chest Sciences,Not Available,Panaji,North Goa,Goa,India,Unknown,Not Available,Synthetic Generated
+SITE725,SYN-TR-316,Peepal Shade Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE726,SYN-TR-317,Sal Forest Medical College and Research Hospital,Not Available,Bhubaneswar,Khordha,Odisha,India,Unknown,Not Available,Synthetic Generated
+SITE727,SYN-TR-317,Neelakurinji Respiratory Care Centre,Not Available,Gurugram,Gurugram,Haryana,India,Unknown,Not Available,Synthetic Generated
+SITE728,SYN-TR-317,Arjuna Glen Institute of Pulmonary Medicine,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE729,SYN-TR-318,Tamarind Grove Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE730,SYN-TR-318,Aranya Vihar Institute of Chest Sciences,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE731,SYN-TR-319,Indigo Fields Medical College and Research Hospital,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE732,SYN-TR-319,Deodar Vista Respiratory Care Centre,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE733,SYN-TR-320,Silk Cotton Terrace Medical College and Research Hospital,Not Available,Nagpur,Nagpur,Maharashtra,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE734,SYN-TR-321,Lotus Pavilion Medical College and Research Hospital,Not Available,Patna,Patna,Bihar,India,Completed,Not Available,Synthetic Generated
+SITE735,SYN-TR-322,Tagar Springs Medical College and Research Hospital,Not Available,Kanpur,Kanpur Nagar,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE736,SYN-TR-322,Rosewood Bend Medical College and Research Hospital,Not Available,Bengaluru,Bengaluru Urban,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE737,SYN-TR-322,Bamboo Crest Institute of Pulmonary Medicine,Not Available,Hyderabad,Hyderabad,Telangana,India,Unknown,Not Available,Synthetic Generated
+SITE738,SYN-TR-323,Mahogany Quay Medical College and Research Hospital,Not Available,Tirupati,Tirupati,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE739,SYN-TR-323,Indigo Fields Medical College and Research Hospital,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE740,SYN-TR-323,Saptaparni Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Unknown,Not Available,Synthetic Generated
+SITE741,SYN-TR-324,Tulsi Meadow Medical College and Research Hospital,Not Available,Nashik,Nashik,Maharashtra,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE742,SYN-TR-325,Tamarind Grove Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Not Yet Recruiting,Not Available,Synthetic Generated
+SITE743,SYN-TR-326,Tulsi Meadow Medical College and Research Hospital,Not Available,Nashik,Nashik,Maharashtra,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE744,SYN-TR-327,Banyan Terrace Medical College and Research Hospital,Not Available,Madurai,Madurai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE745,SYN-TR-327,Tamarind Grove Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE746,SYN-TR-328,Saptaparni Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Closed to recruitment of participants,Not Available,Synthetic Generated
+SITE747,SYN-TR-329,Mahogany Quay Medical College and Research Hospital,Not Available,Tirupati,Tirupati,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE748,SYN-TR-329,Sal Forest Medical College and Research Hospital,Not Available,Bhubaneswar,Khordha,Odisha,India,Unknown,Not Available,Synthetic Generated
+SITE749,SYN-TR-329,Mogra Lane Respiratory Care Centre,Not Available,Shimla,Shimla,Himachal Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE750,SYN-TR-330,Jacaranda Heights Medical College and Research Hospital,Not Available,Thiruvananthapuram,Thiruvananthapuram,Kerala,India,Unknown,Not Available,Synthetic Generated
+SITE751,SYN-TR-330,Kewda Marsh Medical College and Research Hospital,Not Available,Visakhapatnam,Visakhapatnam,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE752,SYN-TR-330,Mulberry Heights Medical College and Research Hospital,Not Available,Lucknow,Lucknow,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE753,SYN-TR-331,Kadamba Ridge Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Completed,Not Available,Synthetic Generated
+SITE754,SYN-TR-332,Indigo Fields Medical College and Research Hospital,Not Available,Vellore,Vellore,Tamil Nadu,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE755,SYN-TR-333,Jacaranda Heights Medical College and Research Hospital,Not Available,Thiruvananthapuram,Thiruvananthapuram,Kerala,India,Closed to recruitment of participants,Not Available,Synthetic Generated
+SITE756,SYN-TR-334,Jamun Ridge Medical College and Research Hospital,Not Available,Dehradun,Dehradun,Uttarakhand,India,Closed to recruitment of participants,Not Available,Synthetic Generated
+SITE757,SYN-TR-335,Jamun Ridge Medical College and Research Hospital,Not Available,Dehradun,Dehradun,Uttarakhand,India,Completed,Not Available,Synthetic Generated
+SITE758,SYN-TR-336,Gulmohar Rise Medical College and Research Hospital,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Not Yet Recruiting,Not Available,Synthetic Generated
+SITE759,SYN-TR-337,Kewda Marsh Medical College and Research Hospital,Not Available,Visakhapatnam,Visakhapatnam,Andhra Pradesh,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE760,SYN-TR-338,Sitaphal Gardens Medical College and Research Hospital,Not Available,Srinagar,Srinagar,Jammu and Kashmir,India,Suspended,Not Available,Synthetic Generated
+SITE761,SYN-TR-339,Bael Orchard Medical College and Research Hospital,Not Available,Kolkata,Kolkata,West Bengal,India,Not Yet Recruiting,Not Available,Synthetic Generated
+SITE762,SYN-TR-340,Silk Cotton Terrace Medical College and Research Hospital,Not Available,Nagpur,Nagpur,Maharashtra,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE763,SYN-TR-341,Silk Cotton Terrace Medical College and Research Hospital,Not Available,Nagpur,Nagpur,Maharashtra,India,Not Yet Recruiting,Not Available,Synthetic Generated
+SITE764,SYN-TR-342,Tendu Hill Medical College and Research Hospital,Not Available,Puducherry,Puducherry,Puducherry,India,Unknown,Not Available,Synthetic Generated
+SITE765,SYN-TR-342,Gulmohar Rise Medical College and Research Hospital,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE766,SYN-TR-342,Khejri Plains Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE767,SYN-TR-343,Peepal Shade Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE768,SYN-TR-343,Palmyra Coast Medical College and Research Hospital,Not Available,Ahmedabad,Ahmedabad,Gujarat,India,Unknown,Not Available,Synthetic Generated
+SITE769,SYN-TR-343,Tendu Hill Medical College and Research Hospital,Not Available,Puducherry,Puducherry,Puducherry,India,Unknown,Not Available,Synthetic Generated
+SITE770,SYN-TR-344,Peepal Shade Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Completed,Not Available,Synthetic Generated
+SITE771,SYN-TR-345,Kewda Marsh Medical College and Research Hospital,Not Available,Visakhapatnam,Visakhapatnam,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE772,SYN-TR-345,Gulmohar Rise Medical College and Research Hospital,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE773,SYN-TR-346,Mulberry Heights Medical College and Research Hospital,Not Available,Lucknow,Lucknow,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE774,SYN-TR-346,Ashoka Bower Medical College and Research Hospital,Not Available,Indore,Indore,Madhya Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE775,SYN-TR-346,Kewda Marsh Medical College and Research Hospital,Not Available,Visakhapatnam,Visakhapatnam,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE776,SYN-TR-347,Tulsi Meadow Medical College and Research Hospital,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE777,SYN-TR-347,Mahogany Quay Medical College and Research Hospital,Not Available,Tirupati,Tirupati,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE778,SYN-TR-347,Kokum Bay Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE779,SYN-TR-348,Banyan Terrace Medical College and Research Hospital,Not Available,Madurai,Madurai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE780,SYN-TR-348,Sal Forest Medical College and Research Hospital,Not Available,Bhubaneswar,Khordha,Odisha,India,Unknown,Not Available,Synthetic Generated
+SITE781,SYN-TR-349,Tendu Hill Medical College and Research Hospital,Not Available,Puducherry,Puducherry,Puducherry,India,Not Yet Recruiting,Not Available,Synthetic Generated
+SITE782,SYN-TR-350,Tendu Hill Medical College and Research Hospital,Not Available,Puducherry,Puducherry,Puducherry,India,Unknown,Not Available,Synthetic Generated
+SITE783,SYN-TR-350,Deodar Vista Respiratory Care Centre,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE784,SYN-TR-350,Henna Court Teaching Hospital,Not Available,Surat,Surat,Gujarat,India,Unknown,Not Available,Synthetic Generated
+SITE785,SYN-TR-351,Tendu Hill Medical College and Research Hospital,Not Available,Puducherry,Puducherry,Puducherry,India,Unknown,Not Available,Synthetic Generated
+SITE786,SYN-TR-351,Bael Orchard Medical College and Research Hospital,Not Available,Kolkata,Kolkata,West Bengal,India,Unknown,Not Available,Synthetic Generated
+SITE787,SYN-TR-351,Amaltas Hollow Institute of Pulmonary Medicine,Not Available,Bhopal,Bhopal,Madhya Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE788,SYN-TR-352,Kadamba Ridge Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE789,SYN-TR-352,Rudraksha Meadow Teaching Hospital,Not Available,Ranchi,Ranchi,Jharkhand,India,Unknown,Not Available,Synthetic Generated
+SITE790,SYN-TR-352,Teak Hollow Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE791,SYN-TR-353,Tagar Springs Medical College and Research Hospital,Not Available,Kanpur,Kanpur Nagar,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE792,SYN-TR-353,Mahua Valley Institute of Chest Sciences,Not Available,Coimbatore,Coimbatore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE793,SYN-TR-354,Ber Hollow Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Unknown,Not Available,Synthetic Generated
+SITE794,SYN-TR-354,Tulsi Meadow Medical College and Research Hospital,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE795,SYN-TR-354,Tendu Hill Medical College and Research Hospital,Not Available,Puducherry,Puducherry,Puducherry,India,Unknown,Not Available,Synthetic Generated
+SITE796,SYN-TR-355,Indigo Fields Medical College and Research Hospital,Not Available,Vellore,Vellore,Tamil Nadu,India,Closed to recruitment of participants,Not Available,Synthetic Generated
+SITE797,SYN-TR-356,Mahogany Quay Medical College and Research Hospital,Not Available,Tirupati,Tirupati,Andhra Pradesh,India,Suspended,Not Available,Synthetic Generated
+SITE798,SYN-TR-357,Rosewood Bend Medical College and Research Hospital,Not Available,Bengaluru,Bengaluru Urban,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE799,SYN-TR-357,Pomelo Hill Institute of Pulmonary Medicine,Not Available,Ludhiana,Ludhiana,Punjab,India,Unknown,Not Available,Synthetic Generated
+SITE800,SYN-TR-357,Arjuna Glen Institute of Pulmonary Medicine,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE801,SYN-TR-358,Ashoka Bower Medical College and Research Hospital,Not Available,Indore,Indore,Madhya Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE802,SYN-TR-358,Gulmohar Rise Medical College and Research Hospital,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE803,SYN-TR-359,Kokum Bay Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Other (Terminated),Not Available,Synthetic Generated
+SITE804,SYN-TR-360,Palmyra Coast Medical College and Research Hospital,Not Available,Ahmedabad,Ahmedabad,Gujarat,India,Unknown,Not Available,Synthetic Generated
+SITE805,SYN-TR-360,Arjuna Glen Institute of Pulmonary Medicine,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE806,SYN-TR-361,Kadamba Ridge Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE807,SYN-TR-362,Saptaparni Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE808,SYN-TR-363,Peepal Shade Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE809,SYN-TR-363,Amaltas Hollow Institute of Pulmonary Medicine,Not Available,Bhopal,Bhopal,Madhya Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE810,SYN-TR-364,Ber Hollow Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE811,SYN-TR-365,Kokum Bay Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE812,SYN-TR-365,Mahogany Quay Medical College and Research Hospital,Not Available,Tirupati,Tirupati,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE813,SYN-TR-366,Peepal Shade Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Other (Terminated),Not Available,Synthetic Generated
+SITE814,SYN-TR-367,Coral Jasmine Court Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE815,SYN-TR-367,Deodar Vista Respiratory Care Centre,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE816,SYN-TR-367,Ashoka Bower Medical College and Research Hospital,Not Available,Indore,Indore,Madhya Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE817,SYN-TR-368,Rosewood Bend Medical College and Research Hospital,Not Available,Bengaluru,Bengaluru Urban,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE818,SYN-TR-368,Ashwagandha Grove Medical College and Research Hospital,Not Available,Raipur,Raipur,Chhattisgarh,India,Unknown,Not Available,Synthetic Generated
+SITE819,SYN-TR-368,Aranya Vihar Institute of Chest Sciences,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE820,SYN-TR-369,Mulberry Heights Medical College and Research Hospital,Not Available,Lucknow,Lucknow,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE821,SYN-TR-369,Sitaphal Gardens Medical College and Research Hospital,Not Available,Srinagar,Srinagar,Jammu and Kashmir,India,Unknown,Not Available,Synthetic Generated
+SITE822,SYN-TR-369,Tulsi Meadow Medical College and Research Hospital,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE823,SYN-TR-370,Kokum Bay Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE824,SYN-TR-370,Henna Court Teaching Hospital,Not Available,Surat,Surat,Gujarat,India,Unknown,Not Available,Synthetic Generated
+SITE825,SYN-TR-371,Tamarind Grove Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE826,SYN-TR-371,Indigo Fields Medical College and Research Hospital,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE827,SYN-TR-371,Kadamba Ridge Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE828,SYN-TR-372,Kewda Marsh Medical College and Research Hospital,Not Available,Visakhapatnam,Visakhapatnam,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE829,SYN-TR-372,Deodar Vista Respiratory Care Centre,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE830,SYN-TR-372,Neelakurinji Respiratory Care Centre,Not Available,Gurugram,Gurugram,Haryana,India,Unknown,Not Available,Synthetic Generated
+SITE831,SYN-TR-373,Tendu Hill Medical College and Research Hospital,Not Available,Puducherry,Puducherry,Puducherry,India,Unknown,Not Available,Synthetic Generated
+SITE832,SYN-TR-373,Jamun Ridge Medical College and Research Hospital,Not Available,Dehradun,Dehradun,Uttarakhand,India,Unknown,Not Available,Synthetic Generated
+SITE833,SYN-TR-374,Sitaphal Gardens Medical College and Research Hospital,Not Available,Srinagar,Srinagar,Jammu and Kashmir,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE834,SYN-TR-375,Tamarind Grove Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE835,SYN-TR-375,Amaltas Hollow Institute of Pulmonary Medicine,Not Available,Bhopal,Bhopal,Madhya Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE836,SYN-TR-375,Pipli Crossing Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE837,SYN-TR-376,Rosewood Bend Medical College and Research Hospital,Not Available,Bengaluru,Bengaluru Urban,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE838,SYN-TR-376,Ashoka Bower Medical College and Research Hospital,Not Available,Indore,Indore,Madhya Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE839,SYN-TR-376,Kadamba Ridge Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE840,SYN-TR-377,Peepal Shade Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Not Yet Recruiting,Not Available,Synthetic Generated
+SITE841,SYN-TR-378,Kadamba Ridge Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE842,SYN-TR-378,Kewda Marsh Medical College and Research Hospital,Not Available,Visakhapatnam,Visakhapatnam,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE843,SYN-TR-378,Neelakurinji Respiratory Care Centre,Not Available,Gurugram,Gurugram,Haryana,India,Unknown,Not Available,Synthetic Generated
+SITE844,SYN-TR-379,Mulberry Heights Medical College and Research Hospital,Not Available,Lucknow,Lucknow,Uttar Pradesh,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE845,SYN-TR-380,Gulmohar Rise Medical College and Research Hospital,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE846,SYN-TR-380,Kokum Bay Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE847,SYN-TR-381,Rosewood Bend Medical College and Research Hospital,Not Available,Bengaluru,Bengaluru Urban,Karnataka,India,Completed,Not Available,Synthetic Generated
+SITE848,SYN-TR-382,Kadamba Ridge Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Not Yet Recruiting,Not Available,Synthetic Generated
+SITE849,SYN-TR-383,Tagar Springs Medical College and Research Hospital,Not Available,Kanpur,Kanpur Nagar,Uttar Pradesh,India,Closed to recruitment of participants,Not Available,Synthetic Generated
+SITE850,SYN-TR-384,Mahogany Quay Medical College and Research Hospital,Not Available,Tirupati,Tirupati,Andhra Pradesh,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE851,SYN-TR-385,Pipli Crossing Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Not Yet Recruiting,Not Available,Synthetic Generated
+SITE852,SYN-TR-386,Indigo Fields Medical College and Research Hospital,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE853,SYN-TR-387,Mulberry Heights Medical College and Research Hospital,Not Available,Lucknow,Lucknow,Uttar Pradesh,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE854,SYN-TR-388,Bael Orchard Medical College and Research Hospital,Not Available,Kolkata,Kolkata,West Bengal,India,Other (Terminated),Not Available,Synthetic Generated
+SITE855,SYN-TR-389,Sal Forest Medical College and Research Hospital,Not Available,Bhubaneswar,Khordha,Odisha,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE856,SYN-TR-390,Ashoka Bower Medical College and Research Hospital,Not Available,Indore,Indore,Madhya Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE857,SYN-TR-391,Ber Hollow Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Completed,Not Available,Synthetic Generated
+SITE858,SYN-TR-392,Ashoka Bower Medical College and Research Hospital,Not Available,Indore,Indore,Madhya Pradesh,India,Suspended,Not Available,Synthetic Generated
+SITE859,SYN-TR-393,Mahogany Quay Medical College and Research Hospital,Not Available,Tirupati,Tirupati,Andhra Pradesh,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE860,SYN-TR-394,Silk Cotton Terrace Medical College and Research Hospital,Not Available,Nagpur,Nagpur,Maharashtra,India,Other (Terminated),Not Available,Synthetic Generated
+SITE861,SYN-TR-395,Jamun Ridge Medical College and Research Hospital,Not Available,Dehradun,Dehradun,Uttarakhand,India,Other (Terminated),Not Available,Synthetic Generated
+SITE862,SYN-TR-396,Tagar Springs Medical College and Research Hospital,Not Available,Kanpur,Kanpur Nagar,Uttar Pradesh,India,Completed,Not Available,Synthetic Generated
+SITE863,SYN-TR-397,Bael Orchard Medical College and Research Hospital,Not Available,Kolkata,Kolkata,West Bengal,India,Not Yet Recruiting,Not Available,Synthetic Generated
+SITE864,SYN-TR-398,Jacaranda Heights Medical College and Research Hospital,Not Available,Thiruvananthapuram,Thiruvananthapuram,Kerala,India,Closed to recruitment of participants,Not Available,Synthetic Generated
+SITE865,SYN-TR-399,Mulberry Heights Medical College and Research Hospital,Not Available,Lucknow,Lucknow,Uttar Pradesh,India,Not Yet Recruiting,Not Available,Synthetic Generated
+SITE866,SYN-TR-400,Saptaparni Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE867,SYN-TR-401,Gulmohar Rise Medical College and Research Hospital,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE868,SYN-TR-401,Deodar Vista Respiratory Care Centre,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE869,SYN-TR-401,Harsingar Park Institute of Pulmonary Medicine,Not Available,Kochi,Ernakulam,Kerala,India,Unknown,Not Available,Synthetic Generated
+SITE870,SYN-TR-401,Banyan Terrace Medical College and Research Hospital,Not Available,Madurai,Madurai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE871,SYN-TR-402,Mulberry Heights Medical College and Research Hospital,Not Available,Lucknow,Lucknow,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE872,SYN-TR-403,Tulsi Meadow Medical College and Research Hospital,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE873,SYN-TR-403,Tendu Hill Medical College and Research Hospital,Not Available,Puducherry,Puducherry,Puducherry,India,Unknown,Not Available,Synthetic Generated
+SITE874,SYN-TR-403,Deodar Vista Respiratory Care Centre,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE875,SYN-TR-403,Mahogany Quay Medical College and Research Hospital,Not Available,Tirupati,Tirupati,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE876,SYN-TR-403,Tamarind Grove Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE877,SYN-TR-403,Sandalwood Crest Respiratory Care Centre,Not Available,Mysuru,Mysuru,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE878,SYN-TR-404,Indigo Fields Medical College and Research Hospital,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE879,SYN-TR-404,Tagar Springs Medical College and Research Hospital,Not Available,Kanpur,Kanpur Nagar,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE880,SYN-TR-404,Bakul Square Institute of Chest Sciences,Not Available,Pune,Pune,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE881,SYN-TR-404,Bamboo Crest Institute of Pulmonary Medicine,Not Available,Hyderabad,Hyderabad,Telangana,India,Unknown,Not Available,Synthetic Generated
+SITE882,SYN-TR-404,Tendu Hill Medical College and Research Hospital,Not Available,Puducherry,Puducherry,Puducherry,India,Unknown,Not Available,Synthetic Generated
+SITE883,SYN-TR-405,Khejri Plains Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE884,SYN-TR-405,Bakul Square Institute of Chest Sciences,Not Available,Pune,Pune,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE885,SYN-TR-405,Champa Garden Institute of Chest Sciences,Not Available,Kolkata,Kolkata,West Bengal,India,Unknown,Not Available,Synthetic Generated
+SITE886,SYN-TR-405,Tulsi Meadow Medical College and Research Hospital,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE887,SYN-TR-405,Neelakurinji Respiratory Care Centre,Not Available,Gurugram,Gurugram,Haryana,India,Unknown,Not Available,Synthetic Generated
+SITE888,SYN-TR-406,Tagar Springs Medical College and Research Hospital,Not Available,Kanpur,Kanpur Nagar,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE889,SYN-TR-406,Henna Court Teaching Hospital,Not Available,Surat,Surat,Gujarat,India,Unknown,Not Available,Synthetic Generated
+SITE890,SYN-TR-406,Chinar Bridge Institute of Chest Sciences,Not Available,Panaji,North Goa,Goa,India,Unknown,Not Available,Synthetic Generated
+SITE891,SYN-TR-406,Jamun Ridge Medical College and Research Hospital,Not Available,Dehradun,Dehradun,Uttarakhand,India,Unknown,Not Available,Synthetic Generated
+SITE892,SYN-TR-407,Jamun Ridge Medical College and Research Hospital,Not Available,Dehradun,Dehradun,Uttarakhand,India,Unknown,Not Available,Synthetic Generated
+SITE893,SYN-TR-408,Jacaranda Heights Medical College and Research Hospital,Not Available,Thiruvananthapuram,Thiruvananthapuram,Kerala,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE894,SYN-TR-409,Tamarind Grove Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Not Yet Recruiting,Not Available,Synthetic Generated
+SITE895,SYN-TR-410,Palmyra Coast Medical College and Research Hospital,Not Available,Ahmedabad,Ahmedabad,Gujarat,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE896,SYN-TR-411,Lotus Pavilion Medical College and Research Hospital,Not Available,Patna,Patna,Bihar,India,Unknown,Not Available,Synthetic Generated
+SITE897,SYN-TR-411,Cassia Lane Respiratory Care Centre,Not Available,Guwahati,Kamrup Metropolitan,Assam,India,Unknown,Not Available,Synthetic Generated
+SITE898,SYN-TR-412,Sal Forest Medical College and Research Hospital,Not Available,Bhubaneswar,Khordha,Odisha,India,Unknown,Not Available,Synthetic Generated
+SITE899,SYN-TR-412,Ber Hollow Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Unknown,Not Available,Synthetic Generated
+SITE900,SYN-TR-413,Jamun Ridge Medical College and Research Hospital,Not Available,Dehradun,Dehradun,Uttarakhand,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE901,SYN-TR-414,Jamun Ridge Medical College and Research Hospital,Not Available,Dehradun,Dehradun,Uttarakhand,India,Not Yet Recruiting,Not Available,Synthetic Generated
+SITE902,SYN-TR-415,Peepal Shade Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE903,SYN-TR-416,Mulberry Heights Medical College and Research Hospital,Not Available,Lucknow,Lucknow,Uttar Pradesh,India,Completed,Not Available,Synthetic Generated
+SITE904,SYN-TR-417,Saptaparni Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Unknown,Not Available,Synthetic Generated
+SITE905,SYN-TR-417,Mahua Valley Institute of Chest Sciences,Not Available,Coimbatore,Coimbatore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE906,SYN-TR-417,Mogra Lane Respiratory Care Centre,Not Available,Shimla,Shimla,Himachal Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE907,SYN-TR-418,Pipli Crossing Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Not Yet Recruiting,Not Available,Synthetic Generated
+SITE908,SYN-TR-419,Khejri Plains Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE909,SYN-TR-419,Teak Hollow Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE910,SYN-TR-419,Coral Jasmine Court Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE911,SYN-TR-420,Tulsi Meadow Medical College and Research Hospital,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE912,SYN-TR-420,Neem Orchard Respiratory Care Centre,Not Available,Jodhpur,Jodhpur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE913,SYN-TR-421,Indigo Fields Medical College and Research Hospital,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE914,SYN-TR-421,Lotus Pavilion Medical College and Research Hospital,Not Available,Patna,Patna,Bihar,India,Unknown,Not Available,Synthetic Generated
+SITE915,SYN-TR-422,Bael Orchard Medical College and Research Hospital,Not Available,Kolkata,Kolkata,West Bengal,India,Unknown,Not Available,Synthetic Generated
+SITE916,SYN-TR-422,Banyan Terrace Medical College and Research Hospital,Not Available,Madurai,Madurai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE917,SYN-TR-422,Ashwagandha Grove Medical College and Research Hospital,Not Available,Raipur,Raipur,Chhattisgarh,India,Unknown,Not Available,Synthetic Generated
+SITE918,SYN-TR-423,Ashwagandha Grove Medical College and Research Hospital,Not Available,Raipur,Raipur,Chhattisgarh,India,Completed,Not Available,Synthetic Generated
+SITE919,SYN-TR-424,Jacaranda Heights Medical College and Research Hospital,Not Available,Thiruvananthapuram,Thiruvananthapuram,Kerala,India,Unknown,Not Available,Synthetic Generated
+SITE920,SYN-TR-424,Sal Forest Medical College and Research Hospital,Not Available,Bhubaneswar,Khordha,Odisha,India,Unknown,Not Available,Synthetic Generated
+SITE921,SYN-TR-425,Kokum Bay Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE922,SYN-TR-425,Gokarna Cove Respiratory Care Centre,Not Available,Tirupati,Tirupati,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE923,SYN-TR-426,Sal Forest Medical College and Research Hospital,Not Available,Bhubaneswar,Khordha,Odisha,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE924,SYN-TR-427,Ashwagandha Grove Medical College and Research Hospital,Not Available,Raipur,Raipur,Chhattisgarh,India,Unknown,Not Available,Synthetic Generated
+SITE925,SYN-TR-427,Mogra Lane Respiratory Care Centre,Not Available,Shimla,Shimla,Himachal Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE926,SYN-TR-428,Ashwagandha Grove Medical College and Research Hospital,Not Available,Raipur,Raipur,Chhattisgarh,India,Closed to recruitment of participants,Not Available,Synthetic Generated
+SITE927,SYN-TR-429,Tamarind Grove Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE928,SYN-TR-429,Mogra Lane Respiratory Care Centre,Not Available,Shimla,Shimla,Himachal Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE929,SYN-TR-430,Tulsi Meadow Medical College and Research Hospital,Not Available,Nashik,Nashik,Maharashtra,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE930,SYN-TR-431,Mulberry Heights Medical College and Research Hospital,Not Available,Lucknow,Lucknow,Uttar Pradesh,India,Completed,Not Available,Synthetic Generated
+SITE931,SYN-TR-432,Gulmohar Rise Medical College and Research Hospital,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Closed to recruitment of participants,Not Available,Synthetic Generated
+SITE932,SYN-TR-433,Pipli Crossing Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Closed to recruitment of participants,Not Available,Synthetic Generated
+SITE933,SYN-TR-434,Ber Hollow Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Not Yet Recruiting,Not Available,Synthetic Generated
+SITE934,SYN-TR-435,Sitaphal Gardens Medical College and Research Hospital,Not Available,Srinagar,Srinagar,Jammu and Kashmir,India,Closed to recruitment of participants,Not Available,Synthetic Generated
+SITE935,SYN-TR-436,Kokum Bay Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE936,SYN-TR-437,Bael Orchard Medical College and Research Hospital,Not Available,Kolkata,Kolkata,West Bengal,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE937,SYN-TR-438,Bael Orchard Medical College and Research Hospital,Not Available,Kolkata,Kolkata,West Bengal,India,Not Yet Recruiting,Not Available,Synthetic Generated
+SITE938,SYN-TR-439,Rosewood Bend Medical College and Research Hospital,Not Available,Bengaluru,Bengaluru Urban,Karnataka,India,Completed,Not Available,Synthetic Generated
+SITE939,SYN-TR-440,Peepal Shade Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Completed,Not Available,Synthetic Generated
+SITE940,SYN-TR-441,Silk Cotton Terrace Medical College and Research Hospital,Not Available,Nagpur,Nagpur,Maharashtra,India,Completed,Not Available,Synthetic Generated
+SITE941,SYN-TR-442,Mahogany Quay Medical College and Research Hospital,Not Available,Tirupati,Tirupati,Andhra Pradesh,India,Not Yet Recruiting,Not Available,Synthetic Generated
+SITE942,SYN-TR-443,Banyan Terrace Medical College and Research Hospital,Not Available,Madurai,Madurai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE943,SYN-TR-443,Indigo Fields Medical College and Research Hospital,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE944,SYN-TR-444,Teak Hollow Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE945,SYN-TR-444,Neem Orchard Respiratory Care Centre,Not Available,Jodhpur,Jodhpur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE946,SYN-TR-444,Sitaphal Gardens Medical College and Research Hospital,Not Available,Srinagar,Srinagar,Jammu and Kashmir,India,Unknown,Not Available,Synthetic Generated
+SITE947,SYN-TR-445,Silk Cotton Terrace Medical College and Research Hospital,Not Available,Nagpur,Nagpur,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE948,SYN-TR-445,Kokum Bay Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE949,SYN-TR-445,Tagar Springs Medical College and Research Hospital,Not Available,Kanpur,Kanpur Nagar,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE950,SYN-TR-446,Mahogany Quay Medical College and Research Hospital,Not Available,Tirupati,Tirupati,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE951,SYN-TR-446,Champa Garden Institute of Chest Sciences,Not Available,Kolkata,Kolkata,West Bengal,India,Unknown,Not Available,Synthetic Generated
+SITE952,SYN-TR-446,Kadamba Ridge Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE953,SYN-TR-447,Sal Forest Medical College and Research Hospital,Not Available,Bhubaneswar,Khordha,Odisha,India,Unknown,Not Available,Synthetic Generated
+SITE954,SYN-TR-447,Peepal Shade Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE955,SYN-TR-447,Rosewood Bend Medical College and Research Hospital,Not Available,Bengaluru,Bengaluru Urban,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE956,SYN-TR-448,Khejri Plains Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE957,SYN-TR-449,Coral Jasmine Court Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Other (Terminated),Not Available,Synthetic Generated
+SITE958,SYN-TR-450,Coral Jasmine Court Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Completed,Not Available,Synthetic Generated
+SITE959,SYN-TR-451,Sal Forest Medical College and Research Hospital,Not Available,Bhubaneswar,Khordha,Odisha,India,Unknown,Not Available,Synthetic Generated
+SITE960,SYN-TR-451,Jacaranda Heights Medical College and Research Hospital,Not Available,Thiruvananthapuram,Thiruvananthapuram,Kerala,India,Unknown,Not Available,Synthetic Generated
+SITE961,SYN-TR-452,Tamarind Grove Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE962,SYN-TR-453,Lotus Pavilion Medical College and Research Hospital,Not Available,Patna,Patna,Bihar,India,Unknown,Not Available,Synthetic Generated
+SITE963,SYN-TR-453,Mogra Lane Respiratory Care Centre,Not Available,Shimla,Shimla,Himachal Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE964,SYN-TR-454,Ashwagandha Grove Medical College and Research Hospital,Not Available,Raipur,Raipur,Chhattisgarh,India,Unknown,Not Available,Synthetic Generated
+SITE965,SYN-TR-454,Kewda Marsh Medical College and Research Hospital,Not Available,Visakhapatnam,Visakhapatnam,Andhra Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE966,SYN-TR-454,Rudraksha Meadow Teaching Hospital,Not Available,Ranchi,Ranchi,Jharkhand,India,Unknown,Not Available,Synthetic Generated
+SITE967,SYN-TR-455,Sal Forest Medical College and Research Hospital,Not Available,Bhubaneswar,Khordha,Odisha,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE968,SYN-TR-456,Jacaranda Heights Medical College and Research Hospital,Not Available,Thiruvananthapuram,Thiruvananthapuram,Kerala,India,Unknown,Not Available,Synthetic Generated
+SITE969,SYN-TR-456,Saptaparni Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Unknown,Not Available,Synthetic Generated
+SITE970,SYN-TR-456,Tendu Hill Medical College and Research Hospital,Not Available,Puducherry,Puducherry,Puducherry,India,Unknown,Not Available,Synthetic Generated
+SITE971,SYN-TR-457,Sitaphal Gardens Medical College and Research Hospital,Not Available,Srinagar,Srinagar,Jammu and Kashmir,India,Other (Terminated),Not Available,Synthetic Generated
+SITE972,SYN-TR-458,Ber Hollow Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Unknown,Not Available,Synthetic Generated
+SITE973,SYN-TR-458,Silk Cotton Terrace Medical College and Research Hospital,Not Available,Nagpur,Nagpur,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE974,SYN-TR-458,Coral Jasmine Court Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE975,SYN-TR-459,Jacaranda Heights Medical College and Research Hospital,Not Available,Thiruvananthapuram,Thiruvananthapuram,Kerala,India,Unknown,Not Available,Synthetic Generated
+SITE976,SYN-TR-459,Rudraksha Meadow Teaching Hospital,Not Available,Ranchi,Ranchi,Jharkhand,India,Unknown,Not Available,Synthetic Generated
+SITE977,SYN-TR-460,Palmyra Coast Medical College and Research Hospital,Not Available,Ahmedabad,Ahmedabad,Gujarat,India,Closed to recruitment of participants,Not Available,Synthetic Generated
+SITE978,SYN-TR-461,Arjuna Glen Institute of Pulmonary Medicine,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE979,SYN-TR-461,Tulsi Meadow Medical College and Research Hospital,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE980,SYN-TR-461,Bael Orchard Medical College and Research Hospital,Not Available,Kolkata,Kolkata,West Bengal,India,Unknown,Not Available,Synthetic Generated
+SITE981,SYN-TR-461,Khejri Plains Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE982,SYN-TR-462,Sitaphal Gardens Medical College and Research Hospital,Not Available,Srinagar,Srinagar,Jammu and Kashmir,India,Unknown,Not Available,Synthetic Generated
+SITE983,SYN-TR-462,Coral Jasmine Court Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE984,SYN-TR-463,Pipli Crossing Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE985,SYN-TR-463,Saffron Dale Teaching Hospital,Not Available,New Delhi,New Delhi,Delhi,India,Unknown,Not Available,Synthetic Generated
+SITE986,SYN-TR-463,Mogra Lane Respiratory Care Centre,Not Available,Shimla,Shimla,Himachal Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE987,SYN-TR-464,Amaltas Hollow Institute of Pulmonary Medicine,Not Available,Bhopal,Bhopal,Madhya Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE988,SYN-TR-464,Kokum Bay Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE989,SYN-TR-464,Sandalwood Crest Respiratory Care Centre,Not Available,Mysuru,Mysuru,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE990,SYN-TR-464,Peepal Shade Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE991,SYN-TR-464,Cassia Lane Respiratory Care Centre,Not Available,Guwahati,Kamrup Metropolitan,Assam,India,Unknown,Not Available,Synthetic Generated
+SITE992,SYN-TR-465,Coral Jasmine Court Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Unknown,Not Available,Synthetic Generated
+SITE993,SYN-TR-465,Aranya Vihar Institute of Chest Sciences,Not Available,Vellore,Vellore,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE994,SYN-TR-465,Tendu Hill Medical College and Research Hospital,Not Available,Puducherry,Puducherry,Puducherry,India,Unknown,Not Available,Synthetic Generated
+SITE995,SYN-TR-466,Tulsi Meadow Medical College and Research Hospital,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE996,SYN-TR-466,Cassia Lane Respiratory Care Centre,Not Available,Guwahati,Kamrup Metropolitan,Assam,India,Unknown,Not Available,Synthetic Generated
+SITE997,SYN-TR-466,Ber Hollow Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Unknown,Not Available,Synthetic Generated
+SITE998,SYN-TR-466,Neelakurinji Respiratory Care Centre,Not Available,Gurugram,Gurugram,Haryana,India,Unknown,Not Available,Synthetic Generated
+SITE999,SYN-TR-467,Ashoka Bower Medical College and Research Hospital,Not Available,Indore,Indore,Madhya Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE1000,SYN-TR-467,Harsingar Park Institute of Pulmonary Medicine,Not Available,Kochi,Ernakulam,Kerala,India,Unknown,Not Available,Synthetic Generated
+SITE1001,SYN-TR-468,Silk Cotton Terrace Medical College and Research Hospital,Not Available,Nagpur,Nagpur,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE1002,SYN-TR-468,Deodar Vista Respiratory Care Centre,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE1003,SYN-TR-468,Amaltas Hollow Institute of Pulmonary Medicine,Not Available,Bhopal,Bhopal,Madhya Pradesh,India,Unknown,Not Available,Synthetic Generated
+SITE1004,SYN-TR-469,Teak Hollow Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE1005,SYN-TR-469,Pomelo Hill Institute of Pulmonary Medicine,Not Available,Ludhiana,Ludhiana,Punjab,India,Unknown,Not Available,Synthetic Generated
+SITE1006,SYN-TR-470,Ashwagandha Grove Medical College and Research Hospital,Not Available,Raipur,Raipur,Chhattisgarh,India,Unknown,Not Available,Synthetic Generated
+SITE1007,SYN-TR-470,Kokum Bay Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE1008,SYN-TR-470,Rudraksha Meadow Teaching Hospital,Not Available,Ranchi,Ranchi,Jharkhand,India,Unknown,Not Available,Synthetic Generated
+SITE1009,SYN-TR-471,Mulberry Heights Medical College and Research Hospital,Not Available,Lucknow,Lucknow,Uttar Pradesh,India,Suspended,Not Available,Synthetic Generated
+SITE1010,SYN-TR-472,Pipli Crossing Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE1011,SYN-TR-472,Sitaphal Gardens Medical College and Research Hospital,Not Available,Srinagar,Srinagar,Jammu and Kashmir,India,Unknown,Not Available,Synthetic Generated
+SITE1012,SYN-TR-473,Palmyra Coast Medical College and Research Hospital,Not Available,Ahmedabad,Ahmedabad,Gujarat,India,Unknown,Not Available,Synthetic Generated
+SITE1013,SYN-TR-473,Harsingar Park Institute of Pulmonary Medicine,Not Available,Kochi,Ernakulam,Kerala,India,Unknown,Not Available,Synthetic Generated
+SITE1014,SYN-TR-474,Kokum Bay Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE1015,SYN-TR-474,Ashwagandha Grove Medical College and Research Hospital,Not Available,Raipur,Raipur,Chhattisgarh,India,Unknown,Not Available,Synthetic Generated
+SITE1016,SYN-TR-475,Jacaranda Heights Medical College and Research Hospital,Not Available,Thiruvananthapuram,Thiruvananthapuram,Kerala,India,Unknown,Not Available,Synthetic Generated
+SITE1017,SYN-TR-475,Kadamba Ridge Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Unknown,Not Available,Synthetic Generated
+SITE1018,SYN-TR-475,Champa Garden Institute of Chest Sciences,Not Available,Kolkata,Kolkata,West Bengal,India,Unknown,Not Available,Synthetic Generated
+SITE1019,SYN-TR-476,Palmyra Coast Medical College and Research Hospital,Not Available,Ahmedabad,Ahmedabad,Gujarat,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE1020,SYN-TR-477,Silk Cotton Terrace Medical College and Research Hospital,Not Available,Nagpur,Nagpur,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE1021,SYN-TR-477,Arjuna Glen Institute of Pulmonary Medicine,Not Available,Nashik,Nashik,Maharashtra,India,Unknown,Not Available,Synthetic Generated
+SITE1022,SYN-TR-478,Ber Hollow Medical College and Research Hospital,Not Available,Chandigarh,Chandigarh,Chandigarh,India,Unknown,Not Available,Synthetic Generated
+SITE1023,SYN-TR-478,Pipli Crossing Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE1024,SYN-TR-479,Pipli Crossing Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Unknown,Not Available,Synthetic Generated
+SITE1025,SYN-TR-479,Bael Orchard Medical College and Research Hospital,Not Available,Kolkata,Kolkata,West Bengal,India,Unknown,Not Available,Synthetic Generated
+SITE1026,SYN-TR-480,Silk Cotton Terrace Medical College and Research Hospital,Not Available,Nagpur,Nagpur,Maharashtra,India,Completed,Not Available,Synthetic Generated
+SITE1027,SYN-TR-481,Mulberry Heights Medical College and Research Hospital,Not Available,Lucknow,Lucknow,Uttar Pradesh,India,Closed to recruitment of participants,Not Available,Synthetic Generated
+SITE1028,SYN-TR-482,Kadamba Ridge Medical College and Research Hospital,Not Available,Chennai,Chennai,Tamil Nadu,India,Not Yet Recruiting,Not Available,Synthetic Generated
+SITE1029,SYN-TR-483,Pipli Crossing Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Completed,Not Available,Synthetic Generated
+SITE1030,SYN-TR-484,Tamarind Grove Medical College and Research Hospital,Not Available,Mumbai,Mumbai City,Maharashtra,India,Closed to recruitment of participants,Not Available,Synthetic Generated
+SITE1031,SYN-TR-485,Indigo Fields Medical College and Research Hospital,Not Available,Vellore,Vellore,Tamil Nadu,India,Completed,Not Available,Synthetic Generated
+SITE1032,SYN-TR-486,Banyan Terrace Medical College and Research Hospital,Not Available,Madurai,Madurai,Tamil Nadu,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE1033,SYN-TR-487,Coral Jasmine Court Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE1034,SYN-TR-488,Sal Forest Medical College and Research Hospital,Not Available,Bhubaneswar,Khordha,Odisha,India,Completed,Not Available,Synthetic Generated
+SITE1035,SYN-TR-489,Ashoka Bower Medical College and Research Hospital,Not Available,Indore,Indore,Madhya Pradesh,India,Completed,Not Available,Synthetic Generated
+SITE1036,SYN-TR-490,Pipli Crossing Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Closed to recruitment of participants,Not Available,Synthetic Generated
+SITE1037,SYN-TR-491,Teak Hollow Medical College and Research Hospital,Not Available,Jaipur,Jaipur,Rajasthan,India,Not Yet Recruiting,Not Available,Synthetic Generated
+SITE1038,SYN-TR-492,Ashoka Bower Medical College and Research Hospital,Not Available,Indore,Indore,Madhya Pradesh,India,Not Yet Recruiting,Not Available,Synthetic Generated
+SITE1039,SYN-TR-493,Jamun Ridge Medical College and Research Hospital,Not Available,Dehradun,Dehradun,Uttarakhand,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE1040,SYN-TR-494,Lotus Pavilion Medical College and Research Hospital,Not Available,Patna,Patna,Bihar,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE1041,SYN-TR-495,Bael Orchard Medical College and Research Hospital,Not Available,Kolkata,Kolkata,West Bengal,India,Completed,Not Available,Synthetic Generated
+SITE1042,SYN-TR-496,Khejri Plains Medical College and Research Hospital,Not Available,Mangaluru,Dakshina Kannada,Karnataka,India,Suspended,Not Available,Synthetic Generated
+SITE1043,SYN-TR-497,Gulmohar Rise Medical College and Research Hospital,Not Available,Varanasi,Varanasi,Uttar Pradesh,India,Completed,Not Available,Synthetic Generated
+SITE1044,SYN-TR-498,Jacaranda Heights Medical College and Research Hospital,Not Available,Thiruvananthapuram,Thiruvananthapuram,Kerala,India,Open to Recruitment,Not Available,Synthetic Generated
+SITE1045,SYN-TR-499,Mulberry Heights Medical College and Research Hospital,Not Available,Lucknow,Lucknow,Uttar Pradesh,India,Completed,Not Available,Synthetic Generated
+SITE1046,SYN-TR-500,Silk Cotton Terrace Medical College and Research Hospital,Not Available,Nagpur,Nagpur,Maharashtra,India,Open to Recruitment,Not Available,Synthetic Generated

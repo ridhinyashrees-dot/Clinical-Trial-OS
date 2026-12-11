@@ -1,0 +1,4 @@
+-r requirements.txt
+langchain-core>=1.9,<2
+langchain-google-genai>=4.6,<5
+python-dotenv>=1.0
