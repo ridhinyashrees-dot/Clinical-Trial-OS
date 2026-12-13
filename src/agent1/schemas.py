@@ -73,6 +73,9 @@ class Trial(Record):
 
     recruitment_status_india: RecruitmentStatus
     recruitment_status_global: RecruitmentStatus
+    # Separate from generic record verification: absent means status freshness
+    # cannot be established from this source record.
+    recruitment_status_checked_date: date | None = None
     trial_registration_date: date | None = None
 
     study_type: str | None = None
@@ -109,6 +112,7 @@ class Site(Record):
     state: str = Field(min_length=1)
     country: Literal["India"]
     site_recruitment_status: RecruitmentStatus
+    recruitment_status_checked_date: date | None = None
     site_pi_name: str | None = None
     data_origin: str = Field(min_length=1)
 

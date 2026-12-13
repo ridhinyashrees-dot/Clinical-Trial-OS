@@ -22,6 +22,8 @@ def format_screening_report(
             "reason": evaluation.reason,
             "patient_value": evaluation.patient_value,
             "required_value": evaluation.required_value,
+            "manual_review_required": evaluation.manual_review_required,
+            "medication_match_evidence": [item.model_dump() for item in evaluation.medication_match_evidence],
         }
 
         if evaluation.status == EvaluationStatus.MET:

@@ -76,6 +76,47 @@ def test_rank_status_precedes_score(load):
     assert result.ranked_trials[0].status_group == "A"
 
 
+@pytest.mark.parametrize("age_years,expected_reason,expected_score", [
+    (30, "Age is within the recorded trial age range.", 18),
+    (17, "Patient age is outside the recorded trial age range (18–60 years).", 10),
+    (61, "Patient age is outside the recorded trial age range (18–60 years).", 10),
+])
+def test_rank_explains_inside_and_outside_confirmed_age_ranges(
+    load, age_years, expected_reason, expected_score
+):
+    repo = load(trials=[trial_row(inclusion_criteria="1) Age 18 to 60 years")])
+
+    result = rank_trials(
+        repo, ["SYN-TR-901"], RankTrialsInput(age_months=age_years * 12)
+    )
+
+    ranked = result.ranked_trials[0]
+    assert expected_reason in ranked.reasons
+    assert ranked.score == expected_score
+
+
+@pytest.mark.parametrize("trial_changes", [
+    {"age_min": "", "age_max": "", "inclusion_criteria": "1) Adults"},
+    {"age_min": "18", "age_max": "60", "inclusion_criteria": "1) Age 18 to 65 years"},
+])
+def test_rank_keeps_unknown_or_ambiguous_age_range_explicitly_unknown(load, trial_changes):
+    repo = load(trials=[trial_row(**trial_changes)])
+
+    result = rank_trials(
+        repo, ["SYN-TR-901"], RankTrialsInput(age_months=30 * 12)
+    )
+
+    assert result.total == 1
+    assert result.ranked_trials[0].score == 10
+    assert any("trial age range is missing or could not be verified" in reason
+               for reason in result.ranked_trials[0].reasons)
+
+
+def test_rank_reports_missing_patient_age_as_unknown(load):
+    result = rank_trials(load(), ["SYN-TR-901"], RankTrialsInput())
+    assert "Age match could not be confirmed because patient age was not provided." in result.ranked_trials[0].reasons
+
+
 def test_source_is_never_claimed_verified(load):
     result = validate_trial_source(load(), TrialIdInput(trial_id="SYN-TR-901"))
     assert result.is_synthetic is True

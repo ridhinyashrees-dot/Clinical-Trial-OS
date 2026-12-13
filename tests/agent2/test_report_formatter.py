@@ -16,7 +16,7 @@ def test_format_eligible_screening_report():
 
     result = screen_patient(
         patient=patient,
-        inclusion_texts=["Age between 18 and 65"],
+        inclusion_texts=["Age between 18 and 65 years"],
         exclusion_texts=[],
     )
 

@@ -5,6 +5,7 @@ retrieval and relevance matching only; they do not determine clinical eligibilit
 """
 from __future__ import annotations
 
+from datetime import date
 from typing import Literal
 import re
 
@@ -142,6 +143,8 @@ class SourceValidationOutput(ToolOutput):
     source_name: str
     source_url_present: bool
     verification_date_present: bool
+    recruitment_status_india: RecruitmentStatus | None = None
+    recruitment_status_checked_date: date | None = None
     is_synthetic: bool
     is_verified: Literal[False] = False
     status: Literal["SYNTHETIC_UNVERIFIED"] = "SYNTHETIC_UNVERIFIED"
@@ -190,6 +193,12 @@ def _site_matches(sites: list[Site], city: str | None, state: str | None) -> lis
         if city_ok and state_ok:
             matches.append(site)
     return matches
+
+
+def _status_check_note(label: str, checked_date) -> str:
+    if checked_date is None:
+        return f"{label} freshness cannot be established: no check date is provided."
+    return f"{label} check date: {checked_date.isoformat()}."
 
 
 def search_trials(repo: TrialRepository, request: SearchTrialsInput) -> SearchTrialsOutput:
@@ -265,9 +274,16 @@ def filter_trials(
             if trial.recruitment_status_india not in params.recruitment_statuses:
                 excluded[trial_id] = "India recruitment status is not in the requested statuses."
                 continue
-        reasons.append(f"India recruitment status: {trial.recruitment_status_india.value}.")
+        reasons.append(f"Recorded India recruitment status: {trial.recruitment_status_india.value}.")
+        reasons.append(_status_check_note(
+            "India recruitment status", trial.recruitment_status_checked_date))
 
         all_sites = repo.sites_for(trial_id)
+        reasons.extend(
+            f"{site.site_name}: site recruitment status is {site.site_recruitment_status.value}; "
+            f"{_status_check_note('Site recruitment status', site.recruitment_status_checked_date)}"
+            for site in all_sites
+        )
         location_requested = bool(params.city or params.state)
         matching_sites = _site_matches(all_sites, params.city, params.state)
         if location_requested and params.strict_location and not matching_sites:
@@ -308,6 +324,21 @@ def _status_group(status: RecruitmentStatus) -> str:
     return "D"
 
 
+def _format_confirmed_age_range(min_months: int, max_months: int) -> str:
+    """Format verified inclusive month bounds as the source age units imply."""
+    if min_months % 12 == 0:
+        min_value, min_unit = min_months // 12, "years"
+    else:
+        min_value, min_unit = min_months, "months"
+    if max_months % 12 == 11:
+        max_value, max_unit = max_months // 12, "years"
+    else:
+        max_value, max_unit = max_months, "months"
+    if min_unit == max_unit:
+        return f"{min_value}–{max_value} {min_unit}"
+    return f"{min_value} {min_unit}–{max_value} {max_unit}"
+
+
 def rank_trials(
     repo: TrialRepository,
     trial_ids: list[str],
@@ -325,7 +356,14 @@ def rank_trials(
         group = _status_group(trial.recruitment_status_india)
         score = 0
         reasons = [f"India recruitment status group: {group} ({trial.recruitment_status_india.value})."]
+        reasons.append(_status_check_note(
+            "India recruitment status", trial.recruitment_status_checked_date))
         sites = repo.sites_for(trial_id)
+        reasons.extend(
+            f"{site.site_name}: site recruitment status is {site.site_recruitment_status.value}; "
+            f"{_status_check_note('Site recruitment status', site.recruitment_status_checked_date)}"
+            for site in sites
+        )
         matching_sites = _site_matches(sites, params.city, params.state)
         location_sites = matching_sites if (params.city or params.state) else sites
         if params.city or params.state:
@@ -344,12 +382,21 @@ def rank_trials(
             else:
                 score += 10
                 reasons.append("Site recruitment status is unknown or not open.")
-        if params.age_months is not None:
-            if trial.age_min_months is not None and trial.age_max_months is not None and trial.age_min_months <= params.age_months <= trial.age_max_months:
-                score += 8
-                reasons.append("Age is within the recorded trial age range.")
-            else:
-                reasons.append("Age match could not be confirmed.")
+        if params.age_months is None:
+            reasons.append("Age match could not be confirmed because patient age was not provided.")
+        elif trial.age_min_months is None or trial.age_max_months is None:
+            reasons.append(
+                "Age match could not be confirmed because the recorded trial age range is missing or could not be verified."
+            )
+        elif trial.age_min_months <= params.age_months <= trial.age_max_months:
+            score += 8
+            reasons.append("Age is within the recorded trial age range.")
+        else:
+            age_range = _format_confirmed_age_range(
+                trial.age_min_months, trial.age_max_months)
+            reasons.append(
+                f"Patient age is outside the recorded trial age range ({age_range})."
+            )
         
         if params.gender and params.gender != "Unknown":
             if trial.gender.value in (params.gender, "Both"):
@@ -395,6 +442,8 @@ def validate_trial_source(repo: TrialRepository, request: TrialIdInput) -> Sourc
         source_name=trial.source_name,
         source_url_present=bool(trial.source_url),
         verification_date_present=trial.last_verified is not None,
+        recruitment_status_india=trial.recruitment_status_india,
+        recruitment_status_checked_date=trial.recruitment_status_checked_date,
         is_synthetic=is_synthetic,
         is_verified=False,
         status="SYNTHETIC_UNVERIFIED",

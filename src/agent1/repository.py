@@ -1,6 +1,5 @@
 """The only module that reads the CSV files. It never writes to them."""
 from collections.abc import Callable
-from datetime import date
 from pathlib import Path
 
 import pandas as pd
@@ -10,13 +9,14 @@ from .age import derive_age_months
 from .schemas import AgeUnitStatus, LoadIssue, LoadReport, Site, Trial
 
 TRIAL_COLUMNS = {
-    "trial_id", "public_title", "scientific_title", "disease", "gender",
-    "age_min", "age_max", "recruitment_status_india", "recruitment_status_global",
-    "trial_registration_date", "study_type", "trial_type", "phase",
-    "inclusion_criteria", "exclusion_criteria", "data_origin", "source_name",
-    "source_url", "last_verified", "data_quality_status",
+    "trial_id", "public_title", "disease", "gender",
+    "recruitment_status_india", "recruitment_status_global",
+    "data_origin", "source_name", "data_quality_status",
 }
-SITE_COLUMNS = set(Site.model_fields)
+SITE_COLUMNS = {
+    "site_id", "trial_id", "site_name", "city", "state", "country",
+    "site_recruitment_status", "data_origin",
+}
 
 # Strings that mean "no value". "Not Applicable" is deliberately not here.
 _MISSING = {"", "not specified", "not available", "unknown",
@@ -34,13 +34,6 @@ class DatasetError(Exception):
 def _optional(value: str) -> str | None:
     value = value.strip()
     return None if value.lower() in _MISSING else value
-
-
-def _optional_date(value: str) -> date | None:
-    try:
-        return date.fromisoformat(value.strip())
-    except ValueError:
-        return None
 
 
 def _read_csv(path: Path, required: set[str]) -> list[dict[str, str]]:
@@ -83,10 +76,10 @@ def _deduplicate(rows: list[dict], key: str, file: str,
 
 
 def _build_trial(row: dict[str, str]) -> Trial:
-    age_min = _optional(row["age_min"])
-    age_max = _optional(row["age_max"])
-    inclusion = _optional(row["inclusion_criteria"])
-    fields = {name: _optional(row[name]) for name in (
+    age_min = _optional(row.get("age_min", ""))
+    age_max = _optional(row.get("age_max", ""))
+    inclusion = _optional(row.get("inclusion_criteria", ""))
+    fields = {name: _optional(row.get(name, "")) for name in (
         "scientific_title", "study_type", "trial_type", "phase",
         "exclusion_criteria", "source_url")}
 
@@ -109,20 +102,23 @@ def _build_trial(row: dict[str, str]) -> Trial:
         age_unit_status=status, inclusion_criteria=inclusion,
         recruitment_status_india=row["recruitment_status_india"].strip(),
         recruitment_status_global=row["recruitment_status_global"].strip(),
-        trial_registration_date=_optional_date(row["trial_registration_date"]),
+        recruitment_status_checked_date=_optional(row.get("recruitment_status_checked_date", "")),
+        trial_registration_date=_optional(row.get("trial_registration_date", "")),
         data_origin=row["data_origin"], source_name=row["source_name"],
-        last_verified=_optional_date(row["last_verified"]),
-        last_verified_raw=row["last_verified"],
+        last_verified=_optional(row.get("last_verified", "")),
+        last_verified_raw=row.get("last_verified", ""),
         data_quality_status=row["data_quality_status"].strip(),
         raw=row,
     )
 
 
 def _build_site(row: dict[str, str]) -> Site:
-    data = {name: row[name] for name in SITE_COLUMNS}
+    data = {name: row.get(name, "") for name in Site.model_fields}
     for name in ("site_address", "district", "site_pi_name"):
-        data[name] = _optional(row[name])
+        data[name] = _optional(row.get(name, ""))
     data["site_recruitment_status"] = row["site_recruitment_status"].strip()
+    data["recruitment_status_checked_date"] = _optional(
+        row.get("recruitment_status_checked_date", ""))
     data["country"] = row["country"].strip()
     return Site(**data)
 

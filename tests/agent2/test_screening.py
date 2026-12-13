@@ -114,7 +114,7 @@ def test_screen_patient_workflow_eligible():
 
     result = screen_patient(
         patient=patient,
-        inclusion_texts=["Age between 18 and 65"],
+        inclusion_texts=["Age between 18 and 65 years"],
         exclusion_texts=[],
     )
 
@@ -129,7 +129,7 @@ def test_screen_patient_workflow_ineligible():
 
     result = screen_patient(
         patient=patient,
-        inclusion_texts=["Age between 18 and 65"],
+        inclusion_texts=["Age between 18 and 65 years"],
         exclusion_texts=[],
     )
 

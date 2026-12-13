@@ -9,6 +9,10 @@ DRUG_CLASS_MAP = {
     "naproxen": "nsaid",
 }
 
+# Names accepted for exact identity checks. A name here does not imply an
+# additional drug-class relationship unless DRUG_CLASS_MAP explicitly gives it.
+SUPPORTED_MEDICATION_NAMES = set(DRUG_CLASS_MAP) | {"salbutamol"}
+
 DRUG_CLASS_ALIASES = {
     "corticosteroids": "corticosteroid",
 

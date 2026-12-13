@@ -69,7 +69,8 @@ def test_drug_class_matching():
         history_complete=True
     )
 
-    assert result.status == EvaluationStatus.NOT_MET
+    assert result.status == EvaluationStatus.UNKNOWN
+    assert result.manual_review_required is True
 
 
 def test_drug_class_matching_nsaid():
@@ -83,7 +84,8 @@ def test_drug_class_matching_nsaid():
         history_complete=True
     )
 
-    assert result.status == EvaluationStatus.NOT_MET
+    assert result.status == EvaluationStatus.UNKNOWN
+    assert result.manual_review_required is True
 
 
 def test_medication_class_not_found_in_complete_history():
@@ -97,7 +99,22 @@ def test_medication_class_not_found_in_complete_history():
         history_complete=True
     )
 
-    assert result.status == EvaluationStatus.MET
+    assert result.status == EvaluationStatus.UNKNOWN
+
+
+def test_medication_class_absence_from_fully_mapped_history():
+    criterion = create_criterion()
+    criterion.parameter = "corticosteroids"
+    criterion.operator = "not_contains"
+
+    result = evaluate_medication_history(
+        ["ibuprofen"],
+        criterion,
+        history_complete=True,
+    )
+
+    assert result.status == EvaluationStatus.UNKNOWN
+    assert result.manual_review_required is True
 def test_required_medication_missing_in_incomplete_history():
     result = evaluate_medication_history(
         ["salbutamol"],
