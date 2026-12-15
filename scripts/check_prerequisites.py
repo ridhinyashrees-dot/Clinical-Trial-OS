@@ -1,75 +1,93 @@
-"""Check that this project folder has what the Gemini layer needs. Read-only.
 
-Run it inside YOUR folder. It does not need an API key or LangChain.
+"""Check that this project folder has the files and modules needed by the agents.
+
+Read-only: no API call is made.
+Run: python scripts/check_prerequisites.py
 """
+
 import importlib
-import inspect
+import os
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-TOOLS = ["search_trials", "filter_trials", "get_trial_details", "rank_trials",
-         "validate_trial_source"]
-FILES = ["data/raw/indian_respiratory_trials_cleaned.csv",
-         "data/raw/trial_sites_cleaned.csv", "data/reference/disease_synonyms.json",
-         "data/reference/related_diseases.json",
-         "data/reference/location_aliases.json", "tests/conftest.py"]
-NAMES = {
-    "agent1.config": ["ROOT", "TRIALS_CSV", "SITES_CSV", "SYNTHETIC_NOTICE"],
+SRC = ROOT / "src"
+
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+FILES = [
+    "data/raw/indian_respiratory_trials_cleaned.csv",
+    "data/raw/trial_sites_cleaned.csv",
+    "data/raw/agent3/patient_communications.csv",
+    ".env.example",
+]
+
+MODULES = {
     "agent1.repository": ["TrialRepository", "DatasetError"],
-    "agent1.reference": ["normalise", "match_disease"],
-    "agent1.tool_schemas": ["ToolResult", "RankedTrial", "ExcludedCounts",
-                            "DetailsOutput", "SourceReport"],
-    "agent1.tools": TOOLS,
+    "agent1.tools": [
+        "search_trials",
+        "filter_trials",
+        "get_trial_details",
+        "rank_trials",
+        "validate_trial_source",
+    ],
+    "agent1.llm.client": ["create_model", "call_model", "LLMError"],
+    "agent1.llm.assistant": ["Assistant"],
+    "agent2.screening": ["screen_patient"],
+    "agent2.report_formatter": ["format_screening_report"],
+    "agent3.agent": ["PatientCommunicationAgent"],
+    "integration.pipeline": ["discover_and_screen"],
 }
 
 
-def smoke_test() -> list[str]:
-    """Call all five tools once, the same way the Gemini layer does."""
-    from agent1 import config, tools
-    from agent1.repository import TrialRepository
-    repo = TrialRepository.from_csv(config.TRIALS_CSV, config.SITES_CSV)
-    found = tools.search_trials(repo, {"disease_query": "asthma"})
-    filtered = tools.filter_trials(repo, {
-        "candidates": found.data.candidates, "age_value": 34, "age_unit": "years",
-        "gender": "female", "city": "Chennai", "state": None,
-        "location_strict": False, "include_closed": False})
-    ranked = tools.rank_trials(repo, {"retained": filtered.data.retained, "top_n": 5})
-    trial_id = ranked.data.ranked[0].trial_id
-    others = [tools.get_trial_details(repo, {"trial_id": trial_id}),
-              tools.validate_trial_source(repo, {"trial_ids": [trial_id]})]
-    return [r.error.code for r in (found, filtered, ranked, *others) if r.error]
+def main():
+    problems = []
 
+    # Check required files
+    for filename in FILES:
+        if not (ROOT / filename).is_file():
+            problems.append(f"Missing file: {filename}")
 
-def main() -> int:
-    missing = [f"file {f}" for f in FILES if not (ROOT / f).is_file()]
-    for module_name, names in NAMES.items():
+    # Check required modules and their expected names
+    for module_name, expected_names in MODULES.items():
         try:
             module = importlib.import_module(module_name)
+
+            for name in expected_names:
+                if not hasattr(module, name):
+                    problems.append(
+                        f"{module_name} does not contain: {name}"
+                    )
+
         except Exception as exc:
-            missing.append(f"module {module_name} ({type(exc).__name__}: {exc})")
-            continue
-        missing += [f"{module_name}.{n}" for n in names if not hasattr(module, n)]
-    if not missing:
-        from agent1 import tools
-        for name in TOOLS:
-            params = list(inspect.signature(getattr(tools, name),
-                                            follow_wrapped=False).parameters)
-            if params != ["repo", "params"]:
-                missing.append(f"{name}(repo, params) signature, found {params}")
-    if not missing:
-        try:
-            missing += [f"tool error {c}" for c in smoke_test()]
-        except Exception as exc:
-            missing.append(f"working tool chain ({type(exc).__name__}: {exc})")
-    if missing:
-        print("NOT READY. Missing or different:")
-        print("\n".join(f"  - {m}" for m in missing))
+            problems.append(
+                f"Cannot import {module_name}: "
+                f"{type(exc).__name__}: {exc}"
+            )
+
+    # Load API key from project root .env
+    try:
+        from dotenv import load_dotenv
+        load_dotenv(ROOT / ".env")
+    except ImportError:
+        problems.append(
+            "python-dotenv is missing. Install it using: "
+            "python -m pip install python-dotenv"
+        )
+
+    if not os.getenv("GEMINI_API_KEY"):
+        problems.append("GEMINI_API_KEY is not set in .env")
+
+    if problems:
+        print("\nNOT READY:")
+        for problem in problems:
+            print(f"  - {problem}")
         return 1
-    print("READY: all five tools have the expected interface and run.")
+
+    print("\nREADY: Required files, modules and API key are available.")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())
