@@ -12,9 +12,14 @@ from integration.pipeline import discover_and_screen
 
 
 def main():
+    # Ensure consistent UTF-8 output on Windows and other platforms.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+
+    if hasattr(sys.stderr, "reconfigure"):
+        sys.stderr.reconfigure(encoding="utf-8")
+
     print("\n======================================")
-    print(" CLINICAL TRIAL DISCOVERY + SCREENING")
-    print("======================================")
 
     # Load actual project CSV files
     trials_path = PROJECT_ROOT / "data/raw/indian_respiratory_trials_cleaned.csv"

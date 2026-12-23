@@ -1,10 +1,39 @@
+@'
+# Environment and secrets
 .env
+.env.*
+!.env.example
+
+# Python
 .venv/
 venv/
 __pycache__/
 *.py[cod]
+
+# Testing
 .pytest_cache/
 pytest-tmp/
+/pytest-tmp*/
+.test-tmp/
+.test-tmp*/
+.coverage
+htmlcov/
+
+# Frontend
+node_modules/
+dist/
+.vite/
+*.log
+
+# IDE
 .idea/
 .vscode/
-/pytest-tmp*/
+
+# Windows system files
+desktop.ini
+Thumbs.db
+
+# Backup files
+*.backup
+*.bak
+'@ | Set-Content -Path .gitignore -Encoding ASCII
