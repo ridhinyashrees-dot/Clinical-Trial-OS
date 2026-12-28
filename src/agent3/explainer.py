@@ -13,11 +13,11 @@ from agent1.tools import TrialIdInput, get_trial_details
 from agent2.schemas import EvaluationStatus, ScreeningStatus
 from integration.pipeline import CombinedTrialReport, PipelineReport
 
-from .language import STATUS_LABEL, t
+from .language import STATUS_LABEL
 from .llm import Agent3LLMError, LLMBackend
 from .safety import reply_is_safe
 from .schemas import ConversationState, Language
-
+from .language import t
 _PRIORITY = {EvaluationStatus.NOT_MET: 0, EvaluationStatus.UNKNOWN: 1, EvaluationStatus.MET: 2}
 
 
@@ -51,6 +51,17 @@ def trial_sites(repo: TrialRepository, trial_id: str, limit: int = 2) -> str:
 def trial_block(item: CombinedTrialReport, language: Language, *, index: int | None = None,
                 sites: str = "", detail: bool = False) -> list[str]:
     head = f"{index}. " if index else ""
+    if not detail:
+        lines = [
+            f"{head}{item.trial_title}",
+            f"   Trial ID: {item.trial_id}",
+            "   " + STATUS_LABEL[item.screening_status.value][language],
+        ]
+
+        if sites:
+            lines.append("   " + t("sites", language, sites=sites))
+
+        return lines
     lines = [f"{head}{item.trial_id}: {item.trial_title}",
              "   " + t("relevance", language, score=item.relevance_score),
              "   " + t("screening_says", language, label=STATUS_LABEL[item.screening_status.value][language]),

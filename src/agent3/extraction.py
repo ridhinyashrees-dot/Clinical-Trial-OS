@@ -187,7 +187,20 @@ def rule_extract(text: str, pending: list[PendingQuestion] | None = None) -> Upd
             ans = _answer_for(m.group(1)) if m else None
             if ans:
                 update.answers.append(AnswerUpdate(key=pending[0].key, answer=ans))
+        # Handle a negative or uncertain reply to a single
+    # pending lab question without inventing a lab value.
+    if len(pending) == 1 and pending[0].kind == "lab":
+        answer_text = re.sub(
+            r"^\s*1\s*[).:\-]?\s*",
+            "",
+            plain
+        ).strip()
 
+        answer = _answer_for(answer_text)
+
+        if answer in {"no", "unsure"} and not update.labs:
+            if pending[0].key not in update.declined_keys:
+                update.declined_keys.append(pending[0].key)
     # Declines for lab / sex questions
     if _DECLINE.search(plain) and not update.labs:
         for q in pending:

@@ -15,11 +15,10 @@ from integration.pipeline import CombinedTrialReport, PipelineReport
 
 from .extraction import normalise
 from .schemas import ConversationState, PendingQuestion
-
 FOCUS_TRIALS = 3
-MAX_MANUAL_PER_TURN = 3
+MAX_MANUAL_PER_TURN = 1
 MAX_MANUAL_TOTAL = 5
-MAX_PER_TURN = 4
+MAX_PER_TURN = 1
 
 # Paperwork-type items the study site handles itself; only asked if the patient raises them.
 _SITE_PROCESS = re.compile(

@@ -1,0 +1,246 @@
+
+.pm-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, .04);
+}
+
+.pm-card-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.pm-avatar {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ccfbf1, #dbeafe);
+  color: #0f766e;
+  flex-shrink: 0;
+}
+
+.pm-patient-info {
+  flex: 1;
+  min-width: 150px;
+}
+
+.pm-patient-info h3 {
+  color: #0f172a;
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.pm-patient-info small,
+.pm-patient-info p {
+  color: #64748b;
+  font-size: 13px;
+  margin: 5px 0;
+}
+
+.pm-profile-button,
+.pm-ai-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid #99f6e4;
+  border-radius: 10px;
+  background: #f0fdfa;
+  color: #0f766e;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.pm-profile-button:hover,
+.pm-ai-button:hover {
+  background: #ccfbf1;
+}
+
+.pm-counts,
+.pm-trials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.pm-counts span,
+.pm-trials span {
+  padding: 7px 11px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pm-counts .pm-pending {
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.pm-counts .pm-approved {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.pm-trials span {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.pm-details {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-top: 1px solid #e2e8f0;
+  margin-top: 20px;
+  padding-top: 20px;
+}
+
+.pm-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  padding: 17px;
+  background: #f8fafc;
+  border-radius: 12px;
+}
+
+.pm-profile-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  overflow-wrap: anywhere;
+}
+
+.pm-profile-grid small {
+  color: #64748b;
+}
+
+.pm-profile-grid strong {
+  color: #334155;
+  font-size: 14px;
+}
+
+.pm-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.pm-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #64748b;
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.pm-tabs button.active {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
+}
+
+.pm-tabs button span {
+  background: rgba(148, 163, 184, .2);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.pm-record {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 15px;
+  background: #ffffff;
+}
+
+.pm-record-main {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+  min-width: 150px;
+  overflow-wrap: anywhere;
+}
+
+.pm-record-main strong {
+  color: #0f172a;
+  font-size: 14px;
+}
+
+.pm-record-main small {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.pm-record-main p {
+  margin: 5px 0;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.pm-record-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.pm-status {
+  display: inline-flex;
+  align-items: center;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-radius: 20px;
+  padding: 7px 11px;
+  font-size: 12px;
+  text-transform: capitalize;
+}
+
+@media (max-width: 800px) {
+  .pm-profile-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .pm-card {
+    padding: 15px;
+  }
+
+  .pm-profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pm-profile-button {
+    width: 100%;
+  }
+
+  .pm-record-actions {
+    align-items: flex-start;
+  }
+}

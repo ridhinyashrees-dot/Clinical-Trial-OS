@@ -1,0 +1,366 @@
+
+.mr-container {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.mr-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 28px;
+  border-radius: 20px;
+  background: linear-gradient(120deg, #12334d, #0d9488);
+  color: white;
+}
+
+.mr-banner h2 {
+  margin: 0 0 10px;
+  color: white;
+}
+
+.mr-banner p {
+  margin: 0;
+  color: #ccfbf1;
+}
+
+.mr-banner button,
+.mr-save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mr-banner button {
+  background: white;
+  color: #0f766e;
+  flex-shrink: 0;
+}
+
+.mr-save {
+  margin-top: 20px;
+  background: #0d9488;
+  color: white;
+}
+
+.mr-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.mr-stats article {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+}
+
+.mr-stats article svg {
+  color: #0d9488;
+}
+
+.mr-stats span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.mr-stats strong {
+  font-size: 28px;
+  color: #12334d;
+}
+
+.mr-form {
+  background: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.mr-form-header,
+.mr-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.mr-form-header h3,
+.mr-toolbar h3 {
+  margin: 0;
+}
+
+.mr-form-header button {
+  background: #f1f5f9;
+  border: none;
+  border-radius: 8px;
+  padding: 8px;
+  color: #334155;
+  cursor: pointer;
+}
+
+.mr-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 24px 0;
+}
+
+.mr-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mr-form input,
+.mr-form select,
+.mr-form textarea,
+.mr-toolbar select {
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: white;
+  color: #334155;
+  font: inherit;
+}
+
+.mr-form input,
+.mr-form select,
+.mr-form textarea {
+  width: 100%;
+}
+
+.mr-form textarea {
+  resize: vertical;
+}
+
+.mr-form input:focus,
+.mr-form select:focus,
+.mr-form textarea:focus {
+  outline: 2px solid #14b8a6;
+}
+
+.mr-record {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 22px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+}
+
+.mr-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  background: #ccfbf1;
+  color: #0f766e;
+  border-radius: 14px;
+  flex-shrink: 0;
+}
+
+.mr-record-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.mr-record-info h3 {
+  margin: 6px 0;
+  color: #12334d;
+}
+
+.mr-record-info p {
+  color: #475569;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.mr-record-info small {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.mr-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+
+.mr-tags span {
+  background: #f1f5f9;
+  color: #475569;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  text-transform: capitalize;
+}
+
+.mr-record-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.mr-record-actions button {
+  background: #f0fdfa;
+  color: #0f766e;
+  border: none;
+  border-radius: 8px;
+  padding: 9px;
+  cursor: pointer;
+}
+
+.mr-record-actions button:last-child {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.mr-empty {
+  text-align: center;
+  padding: 48px 20px;
+  background: white;
+  border: 1px dashed #cbd5e1;
+  border-radius: 16px;
+  color: #64748b;
+}
+
+.mr-empty svg {
+  color: #0d9488;
+}
+
+.mr-notice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f0fdfa;
+  color: #0f766e;
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 13px;
+}
+
+.mr-notice svg {
+  flex-shrink: 0;
+}
+
+.mr-error,
+.mr-success {
+  padding: 14px;
+  border-radius: 10px;
+}
+
+.mr-error {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.mr-success {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.mr-container button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+  .mr-form-grid,
+  .mr-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .mr-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .mr-record {
+    flex-wrap: wrap;
+  }
+}
+
+.apt-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.apt-actions button {
+  padding: 10px 16px;
+  border: 1px solid #99f6e4;
+  border-radius: 9px;
+  background: #f0fdfa;
+  color: #0f766e;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.apt-actions button:hover {
+  background: #ccfbf1;
+}
+
+.apt-actions button.apt-danger {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.apt-actions button.apt-danger:hover {
+  background: #fee2e2;
+}
+
+.apt-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.td-banner-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.td-banner-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.apt-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+@media (max-width: 700px) {
+  .td-banner-actions {
+    width: 100%;
+  }
+
+  .td-banner-actions button {
+    flex: 1;
+  }
+}

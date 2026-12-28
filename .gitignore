@@ -37,3 +37,8 @@ Thumbs.db
 *.backup
 *.bak
 '@ | Set-Content -Path .gitignore -Encoding ASCII
+
+*.log
+uploads/
+backups/
+*.bson

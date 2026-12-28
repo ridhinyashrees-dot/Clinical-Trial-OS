@@ -1,0 +1,158 @@
+
+.pp-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.pp-banner {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 28px;
+  border-radius: 20px;
+  background: linear-gradient(120deg, #12334d, #0d9488);
+  color: white;
+}
+
+.pp-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #ccfbf1;
+  color: #0f766e;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.pp-banner h2 {
+  color: white;
+  margin: 0 0 8px;
+}
+
+.pp-banner p {
+  color: #ccfbf1;
+  margin: 0 0 8px;
+}
+
+.pp-banner span {
+  font-size: 12px;
+  background: rgba(255,255,255,0.15);
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+.pp-form {
+  padding: 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  background: white;
+}
+
+.pp-form h3 {
+  margin-top: 0;
+  margin-bottom: 24px;
+  color: #12334d;
+}
+
+.pp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.pp-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.pp-grid input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: white;
+  color: #1e293b;
+  font: inherit;
+}
+
+.pp-grid input:read-only {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.pp-grid input:focus {
+  outline: 2px solid #14b8a6;
+  border-color: transparent;
+}
+
+.pp-save {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  padding: 13px 22px;
+  border: none;
+  border-radius: 12px;
+  background: #0d9488;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pp-save:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pp-success,
+.pp-error {
+  margin-top: 18px;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.pp-success {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.pp-error {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.pp-privacy {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #f0fdfa;
+  color: #0f766e;
+}
+
+.pp-privacy svg {
+  flex-shrink: 0;
+}
+
+.pp-privacy p {
+  margin: 0;
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  .pp-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pp-banner {
+    padding: 18px;
+  }
+}

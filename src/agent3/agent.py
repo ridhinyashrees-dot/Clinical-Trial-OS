@@ -58,7 +58,17 @@ class PatientCommunicationAgent:
 
         previous_snapshot = snapshot(s.report)
         previous_focus = [r.trial_id for r in focus_reports(s.report)]
+        previous_pending_keys = {
+            q.key for q in s.pending
+        }
+
+        previously_answered = set(s.answered)
+
         changes = apply_update(s, update)
+
+        newly_answered = (
+            set(s.answered) - previously_answered
+        ) & previous_pending_keys
         parts: list[str] = []
         if llm_failed and not self._llm_down_noted:
             parts.append(t("llm_down", lang))
@@ -76,18 +86,77 @@ class PatientCommunicationAgent:
         if first or changes.structured:
             return self._screen_and_explain(parts, changes, first, previous_snapshot, previous_focus)
 
-        # Nothing that Agent 2 can use changed.
+        # Acknowledge any information already processed.
         parts += self._acknowledge(changes)
-        ref_item = self._resolve_reference(update.trial_reference)
-        if update.trial_reference or update.intent == "question":
-            parts.append(self._answer(text, update, ref_item))
-        elif update.intent == "greeting":
-            parts.append(t("help", lang))
-        elif not changes.anything and (update.age or update.sex or update.disease or update.labs
-                                       or update.medications or update.no_medications):
-            parts.append(t("already_known", lang))
-        return self._with_questions(parts, "answer")
 
+        ref_item = self._resolve_reference(
+            update.trial_reference
+        )
+
+                # Continue screening after a pending question is answered.
+        if newly_answered or changes.recorded_answers:
+            return self._with_questions(
+                parts,
+                "answer"
+            )
+
+        # Handle conversational requests.
+        if update.trial_reference or update.intent in {
+            "question",
+            "greeting",
+            "other",
+        }:
+            answer = self._answer(
+                text,
+                update,
+                ref_item
+            )
+
+            if answer:
+                parts.append(answer)
+
+            return self._reply(
+                "\n\n".join(p for p in parts if p),
+                "answer"
+            )
+
+        # Information already supplied earlier.
+        if not changes.anything and (
+            update.age
+            or update.sex
+            or update.disease
+            or update.labs
+            or update.medications
+            or update.no_medications
+        ):
+            parts.append(t("already_known", lang))
+
+            return self._reply(
+                "\n\n".join(parts),
+                "info"
+            )
+
+        # Let the model interpret messages that did not
+        # produce a structured screening update.
+        if not changes.anything and self.backend is not None:
+            answer = self._answer(
+                text,
+                update,
+                ref_item
+            )
+
+            if answer:
+                parts.append(answer)
+
+                return self._reply(
+                    "\n\n".join(parts),
+                    "answer"
+                )
+
+        return self._with_questions(
+            parts,
+            "answer"
+        )
     # ------------------------------------------------------------- extraction
     def _extract(self, text: str) -> tuple[Update, bool]:
         pending = self.state.pending
@@ -125,15 +194,81 @@ class PatientCommunicationAgent:
 
         parts += self._acknowledge(changes, profile=not first)
         if first:
-            parts.append(t("overview_header", lang, n=len(report.reports), disease=report.requested_disease,
-                           k=len(focus) or min(3, len(report.reports))))
-            shown = focus or report.reports[:3]
-            for i, item in enumerate(shown, 1):
-                parts.append("\n".join(trial_block(item, lang, index=i, sites=trial_sites(self.repo, item.trial_id))))
-            summary = llm_text(self.backend, facts_for_llm(s, shown, self.repo), lang, None, s.history, shown)
-            if summary:
-                parts.append(summary)
-            parts.append(t("notice_synthetic", lang) + " " + t("notice_prototype", lang))
+            headings = {
+                Language.EN: (
+                    "Your details",
+                    "Potential clinical trial matches",
+                    "Tell me which study you would like to explore, "
+                    "using its number (for example, #1).",
+                    "No potential matches were found with your current details.",
+                ),
+                Language.TA: (
+                    "உங்கள் விவரங்கள்",
+                    "பொருந்தக்கூடிய மருத்துவ ஆய்வுகள் மற்றும் ஆரம்பத் திரையிடல் முடிவுகள்",
+                    "நீங்கள் அறிய விரும்பும் ஆய்வின் எண்ணைச் சொல்லுங்கள். உதாரணம்: #1.",
+                    "உங்கள் தற்போதைய விவரங்களுக்கு பொருந்தக்கூடிய ஆய்வுகள் கிடைக்கவில்லை.",
+                ),
+                Language.TANGLISH: (
+                    "Unga details",
+                    "Ungalukku porundhakoodiya trials – Screening result",
+                    "Endha trial pathi therinjukkanum nu number sollunga. Example: #1.",
+                    "Unga current details-ku porundhakoodiya trials kidaikkala.",
+                ),
+            }
+
+            profile_title, trial_title, next_step, no_match = headings[lang]
+
+            parts.append(
+                f"{profile_title}\n"
+                f"{FIELD_NAME['age'][lang]}: {s.age}\n"
+                f"{FIELD_NAME['disease'][lang]}: {s.disease}"
+            )
+
+            if focus:
+                parts.append(trial_title)
+
+                for i, item in enumerate(focus, 1):
+                    parts.append(
+                        "\n".join(
+                            trial_block(
+                                item,
+                                lang,
+                                index=i,
+                                sites=trial_sites(
+                                    self.repo,
+                                    item.trial_id,
+                                    limit=1,
+                                ),
+                            )
+                        )
+                    )
+
+                parts.append(next_step)
+
+            else:
+                parts.append(no_match)
+
+            if self.backend is not None and focus:
+                generated = llm_text(
+                    self.backend,
+                    facts_for_llm(s, focus, self.repo),
+                    lang,
+                    None,
+                    s.history,
+                    focus,
+                )
+
+                if generated:
+                    parts.append(generated)
+
+            parts.append(t("notice_synthetic", lang))
+            parts.append(t("notice_prototype", lang))
+
+            return self._with_questions(
+                parts,
+                "screened",
+                rescreened=True,
+            )
         else:
             watched = list(dict.fromkeys(previous_focus + [r.trial_id for r in focus]))
             lines = describe_changes(before, report, watched, lang)
@@ -188,25 +323,59 @@ class PatientCommunicationAgent:
         return ["\n".join(lines)] if lines else []
 
     # --------------------------------------------------------------- questions
-    def _ask_essentials(self, parts: list[str], missing: list[str]) -> Agent3Reply:
-        s, lang = self.state, self.state.language
-        items = ", ".join(t(k, lang) for k in missing)
-        parts.append(t("need_info", lang, items=items))
-        pending = [PendingQuestion("disease", "essential", "disease") if "item_disease" in missing else None,
-                   PendingQuestion("age", "essential", "age") if "item_age" in missing else None]
-        s.pending = [q for q in pending if q]
-        if "sex" not in s.asked and not s.sex and not s.sex_skipped:
-            parts.append("- " + t("q_sex", lang))
-            s.asked.append("sex")
-            s.pending.append(PendingQuestion("sex", "structured", "sex"))
-        return self._reply("\n\n".join(parts), "asked", asked_keys=[q.key for q in s.pending])
+    def _ask_essentials(
+        self, parts: list[str], missing: list[str]
+    ) -> Agent3Reply:
 
+        s, lang = self.state, self.state.language
+
+        key = missing[0]
+
+        prompts = {
+            "item_disease": {
+                Language.EN: "What respiratory condition have you been diagnosed with?",
+                Language.TA: "உங்களுக்கு எந்த சுவாச நோய் கண்டறியப்பட்டுள்ளது?",
+                Language.TANGLISH: "Ungalukku enna respiratory condition irukku?",
+            },
+            "item_age": {
+                Language.EN: "May I know your age?",
+                Language.TA: "உங்கள் வயது என்ன?",
+                Language.TANGLISH: "Unga vayasu enna?",
+            },
+        }
+
+        parts.append(prompts[key][lang])
+
+        field = "disease" if key == "item_disease" else "age"
+
+        s.pending = [
+            PendingQuestion(field, "essential", field)
+        ]
+
+        return self._reply(
+            "\n\n".join(parts),
+            "asked",
+            asked_keys=[field],
+        )
     def _with_questions(self, parts: list[str], status: str, rescreened: bool = False) -> Agent3Reply:
         s, lang = self.state, self.state.language
         questions = plan_questions(s, s.report)
-        if s.sex is None and not s.sex_skipped and "sex" not in s.asked and "sex" not in s.answered:
-            questions.insert(0, PendingQuestion("sex", "structured", "sex"))
-            questions = questions[:4]
+
+        if (
+            s.sex is None
+            and not s.sex_skipped
+            and "sex" not in s.asked
+            and "sex" not in s.answered
+        ):
+            questions = [
+                q for q in questions if q.key != "sex"
+            ]
+
+            questions.insert(
+                0, PendingQuestion("sex", "structured", "sex")
+            )
+
+        questions = questions[:1]
         if questions:
             texts = self._question_texts(questions)
             lines = [t("ask_header", lang)] + [f"{i}. {txt}" for i, txt in enumerate(texts, 1)]

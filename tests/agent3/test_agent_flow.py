@@ -90,19 +90,54 @@ def test_restating_known_facts_does_not_rescreen(offline_agent, monkeypatch):
     assert calls == [] and not reply.rescreened
 
 
-def test_manual_review_answers_are_remembered_but_do_not_change_agent2(offline_agent, monkeypatch):
+def test_manual_review_answers_are_remembered_but_do_not_change_agent2(
+    offline_agent, monkeypatch
+):
     first = offline_agent.handle(FIRST)
-    before = [(r.trial_id, r.screening_status) for r in first.report.reports]
+
+    before = [
+        (r.trial_id, r.screening_status)
+        for r in first.report.reports
+    ]
+
     calls = []
     real = agent_module.discover_and_screen
-    monkeypatch.setattr(agent_module, "discover_and_screen", lambda *a, **k: calls.append(1) or real(*a, **k))
-    reply = offline_agent.handle("1 no 2 no 3 no")  # question 1 is the lab; 2 and 3 are manual
-    assert calls == []  # nothing Agent 2 can use -> no re-screen
+
+    monkeypatch.setattr(
+        agent_module,
+        "discover_and_screen",
+        lambda *a, **k: calls.append(1) or real(*a, **k)
+    )
+
+    # Answer the initial lab question.
+    assert len(first.asked_keys) == 1
+    assert first.asked_keys[0].startswith("lab:")
+
+    reply = offline_agent.handle("1 no")
+
+    # Answer two manual questions in separate turns.
+    for _ in range(2):
+        assert len(reply.asked_keys) == 1
+
+        key = reply.asked_keys[0]
+
+        assert key.startswith("manual:")
+
+        reply = offline_agent.handle("1 no")
+
+        assert key in offline_agent.state.self_reported
+        assert offline_agent.state.self_reported[key].answer == "no"
+
+    assert calls == []
+
     assert len(offline_agent.state.self_reported) == 2
+
     assert "does not change the result" in reply.message
-    assert before == [(r.trial_id, r.screening_status) for r in reply.report.reports]
 
-
+    assert before == [
+        (r.trial_id, r.screening_status)
+        for r in reply.report.reports
+    ]
 # --- Memory / no repeated questions --------------------------------------------
 def test_no_question_is_ever_asked_twice(offline_agent):
     offline_agent.handle(FIRST)
@@ -216,16 +251,54 @@ def test_llm_extraction_is_grounded_against_patient_words(real_repo, fake_backen
     assert agent.state.age is None and agent.state.sex is None and reply.status == "asked"
 
 
-def test_llm_maps_answers_to_pending_question_keys(real_repo, fake_backend):
-    agent = PatientCommunicationAgent(real_repo, fake_backend(extractions=[
-        Update(age=30, sex="female", disease="Asthma"), Update(intent="other")]))
-    agent.handle(FIRST)
-    key = next(q.key for q in agent.state.pending if q.kind == "manual")
-    agent.backend.extractions = [Update(answers=[AnswerUpdate(key=key, answer="yes"), AnswerUpdate(key="manual:ghost", answer="no")])]
-    agent.handle("yes to the first one about my asthma treatment")
-    assert agent.state.self_reported[key].answer == "yes" and "manual:ghost" not in agent.state.self_reported
+def test_llm_maps_answers_to_pending_question_keys(
+    real_repo, fake_backend
+):
+    agent = PatientCommunicationAgent(real_repo)
 
+    first = agent.handle(FIRST)
 
+    assert len(first.asked_keys) == 1
+    assert first.asked_keys[0].startswith("lab:")
+
+    # Complete the first question before manual review.
+    reply = agent.handle("1 no")
+
+    assert len(reply.asked_keys) == 1
+
+    key = reply.asked_keys[0]
+
+    assert key.startswith("manual:")
+
+    assert any(
+        q.key == key and q.kind == "manual"
+        for q in agent.state.pending
+    )
+
+    agent.backend = fake_backend(
+        extractions=[
+            Update(
+                answers=[
+                    AnswerUpdate(
+                        key=key,
+                        answer="yes"
+                    ),
+                    AnswerUpdate(
+                        key="manual:ghost",
+                        answer="no"
+                    )
+                ]
+            )
+        ]
+    )
+
+    agent.handle(
+        "yes to the first one about my asthma treatment"
+    )
+
+    assert agent.state.self_reported[key].answer == "yes"
+
+    assert "manual:ghost" not in agent.state.self_reported
 def test_llm_failure_falls_back_to_builtin_wording(real_repo, fake_backend):
     agent = PatientCommunicationAgent(real_repo, fake_backend(fail=True))
     reply = agent.handle(FIRST)
