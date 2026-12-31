@@ -1,0 +1,539 @@
+
+.ctos-research-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: var(--ctos-text);
+}
+
+/* Research hero */
+
+.ctos-research-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 36px;
+  border-radius: 20px;
+  background: linear-gradient(
+    120deg,
+    #142c46,
+    #1e3a5f,
+    #245bb5
+  );
+  color: #ffffff;
+  box-shadow: var(--ctos-shadow-md);
+}
+
+.ctos-research-hero-copy {
+  max-width: 680px;
+  min-width: 0;
+}
+
+.ctos-research-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #bfdbfe;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+}
+
+.ctos-research-hero h1 {
+  margin: 14px 0 12px;
+  color: #ffffff;
+  font-size: clamp(25px, 3vw, 36px);
+  line-height: 1.25;
+}
+
+.ctos-research-hero p {
+  max-width: 570px;
+  margin: 0 0 24px;
+  color: #dbeafe;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.ctos-research-hero-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #1e40af;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ctos-research-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-width: 225px;
+  max-width: 280px;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .09);
+  text-align: center;
+}
+
+.ctos-research-org-icon {
+  display: grid;
+  place-items: center;
+  width: 65px;
+  height: 65px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .14);
+}
+
+.ctos-research-identity small {
+  color: #bfdbfe;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+}
+
+.ctos-research-identity strong {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.ctos-research-scope {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #dbeafe;
+  font-size: 11px;
+}
+
+/* Statistics */
+
+.ctos-research-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ctos-research-stat-wrap {
+  min-width: 0;
+}
+
+.ctos-research-stat-wrap .ctos-stat-card {
+  height: 100%;
+}
+
+.ctos-research-stat-0 .ctos-stat-icon {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.ctos-research-stat-1 .ctos-stat-icon {
+  background: #ede9fe;
+  color: #7c3aed;
+}
+
+.ctos-research-stat-2 .ctos-stat-icon {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.ctos-research-stat-3 .ctos-stat-icon {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.ctos-research-stat-4 .ctos-stat-icon {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.ctos-research-stat-5 .ctos-stat-icon {
+  background: #ccfbf1;
+  color: #0f766e;
+}
+
+/* Shared research panels */
+
+.ctos-research-two-column {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.ctos-research-panel {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--ctos-border);
+  border-radius: 16px;
+  background: var(--ctos-surface);
+  box-shadow: var(--ctos-shadow-sm);
+}
+
+/* Application distribution */
+
+.ctos-research-total {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 25px 0 20px;
+}
+
+.ctos-research-total strong {
+  color: #142c46;
+  font-size: 40px;
+  line-height: 1;
+}
+
+.ctos-research-total span {
+  color: var(--ctos-text-muted);
+  font-size: 13px;
+}
+
+.ctos-distribution-bar {
+  display: flex;
+  height: 16px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--ctos-surface-muted);
+}
+
+.ctos-distribution-bar > div {
+  height: 100%;
+}
+
+.ctos-distribution-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  margin-top: 25px;
+}
+
+.ctos-distribution-row {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) 35px 42px;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.ctos-distribution-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.ctos-distribution-row strong {
+  text-align: right;
+}
+
+.ctos-distribution-row small {
+  color: var(--ctos-text-muted);
+  text-align: right;
+  font-size: 12px;
+}
+
+.ctos-research-task-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 30px;
+  padding: 18px;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  background: #eff6ff;
+  color: #1e40af;
+}
+
+.ctos-research-task-summary > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ctos-research-task-summary strong {
+  font-size: 22px;
+}
+
+.ctos-research-task-summary small {
+  font-size: 11px;
+  color: #475569;
+}
+
+/* Clinical operations */
+
+.ctos-research-operations {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.ctos-research-operation {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--ctos-border);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--ctos-text);
+  text-align: left;
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+
+.ctos-research-operation:hover {
+  border-color: #93c5fd;
+  background: #eff6ff;
+}
+
+.ctos-research-action-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.ctos-research-action-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  gap: 5px;
+}
+
+.ctos-research-action-copy strong {
+  font-size: 13px;
+}
+
+.ctos-research-action-copy small {
+  color: var(--ctos-text-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* Review queue */
+
+.ctos-research-queue-summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 18px;
+  padding: 12px 15px;
+  border: 1px solid #fde68a;
+  border-radius: 8px;
+  background: #fffbeb;
+  color: #92400e;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ctos-research-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+.ctos-research-table {
+  width: 100%;
+  min-width: 780px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.ctos-research-table th {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--ctos-border);
+  background: #f1f5f9;
+  color: var(--ctos-text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+.ctos-research-table td {
+  padding: 18px 12px;
+  border-bottom: 1px solid var(--ctos-border);
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.ctos-research-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.ctos-research-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ctos-research-table-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ctos-research-review-button,
+.ctos-research-request-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ctos-research-review-button {
+  border: 1px solid #2563eb;
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.ctos-research-request-button {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+}
+
+.ctos-research-review-button:hover {
+  background: #1d4ed8;
+}
+
+.ctos-research-request-button:hover {
+  background: #f1f5f9;
+}
+
+/* Clinical governance */
+
+.ctos-research-governance {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 24px;
+  border: 1px solid #dbeafe;
+  border-radius: 14px;
+  background: #eff6ff;
+  color: #1e3a8a;
+}
+
+.ctos-governance-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: #dbeafe;
+}
+
+.ctos-research-governance h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.ctos-research-governance p {
+  margin: 0;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.ctos-governance-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.ctos-governance-labels span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 1px solid #dbeafe;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #1e40af;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Keyboard accessibility */
+
+.ctos-research-dashboard button:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+
+.ctos-research-hero button:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1200px) {
+  .ctos-research-two-column {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1050px) {
+  .ctos-research-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .ctos-research-hero {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 24px;
+  }
+
+  .ctos-research-identity {
+    min-width: 0;
+    max-width: none;
+  }
+
+  .ctos-research-panel {
+    padding: 18px;
+  }
+
+  .ctos-research-governance {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .ctos-research-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .ctos-research-dashboard {
+    gap: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ctos-research-dashboard * {
+    transition: none;
+  }
+}

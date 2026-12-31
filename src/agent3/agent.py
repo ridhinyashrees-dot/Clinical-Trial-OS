@@ -10,7 +10,7 @@ output, and any model-written text is checked before it is shown.
 """
 
 from __future__ import annotations
-
+from .medical_context_response import answer_saved_medical_context
 from agent1.repository import TrialRepository
 from integration.pipeline import PipelineReport, discover_and_screen
 
@@ -27,17 +27,23 @@ MAX_MESSAGE_CHARS = 2000
 
 
 class PatientCommunicationAgent:
-    def __init__(self, repo: TrialRepository, backend: LLMBackend | None = None,
-                 patient_id: str = "PATIENT-001"):
-        self.repo = repo
-        self.backend = backend
-        self._patient_id = patient_id
-        self._llm_down_noted = False
-        self.state = ConversationState(patient_id=patient_id)
-
+    def __init__(
+    self,
+    repo: TrialRepository,
+    backend: LLMBackend | None = None,
+    patient_id: str = "PATIENT-001",
+    medical_context: dict | None = None,
+):
+      self.repo = repo
+      self.backend = backend
+      self._patient_id = patient_id
+      self._llm_down_noted = False
+      self.state = ConversationState(patient_id=patient_id)
+      self.medical_context = medical_context
     def reset(self) -> None:
         self.state = ConversationState(patient_id=self._patient_id)
         self._llm_down_noted = False
+        self.medical_context = None
 
     # ------------------------------------------------------------------ public
     def handle(self, text: str) -> Agent3Reply:
@@ -54,7 +60,18 @@ class PatientCommunicationAgent:
 
         update, llm_failed = self._extract(text)
         if update.urgent_symptoms:
-            return self._reply(emergency_message(lang), "emergency")
+           return self._reply(emergency_message(lang), "emergency")
+
+        medical_reply = answer_saved_medical_context(
+    text,
+    self.medical_context,
+)
+
+        if medical_reply is not None:
+          return self._reply(
+            medical_reply,
+           "info",
+         )
 
         previous_snapshot = snapshot(s.report)
         previous_focus = [r.trial_id for r in focus_reports(s.report)]

@@ -1,35 +1,59 @@
-import React, { Component, useEffect, useState, useRef } from 'react';
+import React, {
+  Component,
+  useEffect,
+  useState,
+  useRef,
+  lazy,
+  Suspense
+} from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   Activity,
   ArrowRight,
   CheckCircle,
-  FileText,
   FlaskConical,
-  LogOut,
   MessageCircle,
   ShieldCheck,
-  Upload,
-  User,
   Users
 } from 'lucide-react';
+import './styles/tokens.css';
+import { canNavigate } from './layouts/navigation';
 import './style.css';
-import AdminRequestAssistant from './AdminRequestAssistant';
-import PatientRequestAssistant from './PatientRequestAssistant';
-import PatientProfile from './PatientProfile';
-import MedicalRecords from './MedicalRecords';
-import ScansReports from './ScansReports';
-import Medications from './Medications';
-import Appointments from './Appointments';
-import TrialDocuments from './TrialDocuments';
+import Sidebar from './layouts/Sidebar';
+import PortalHeader from './layouts/PortalHeader';
 import NotificationBell from './NotificationBell';
-import TrialApplications from './TrialApplications';
-import PatientManagement from './PatientManagement';
-import TrialManagement from './TrialManagement';
-import ApprovedPatients from './ApprovedPatients';
-import FollowUpTasks from './FollowUpTasks';
-import PatientCommunication from './PatientCommunication';
-import AccountSettings from './AccountSettings';
+
+const PrivacySecurityCenter = lazy(() => import('./components/security/PrivacySecurityCenter'));
+const PatientDashboard = lazy(() => import('./dashboards/PatientDashboard'));
+const ResearchDashboard = lazy(() => import('./dashboards/ResearchDashboard'));
+const ClinicalOperationsCenter = lazy(() => import('./dashboards/ClinicalOperationsCenter'));
+const AdminRequestAssistant = lazy(() => import('./AdminRequestAssistant'));
+const PatientRequestAssistant = lazy(() => import('./PatientRequestAssistant'));
+const PatientProfile = lazy(() => import('./PatientProfile'));
+const MedicalRecords = lazy(() => import('./MedicalRecords'));
+const ScansReports = lazy(() => import('./ScansReports'));
+const Medications = lazy(() => import('./Medications'));
+const Appointments = lazy(() => import('./Appointments'));
+const TrialDocuments = lazy(() => import('./TrialDocuments'));
+const TrialApplications = lazy(() => import('./TrialApplications'));
+const PatientManagement = lazy(() => import('./PatientManagement'));
+const TrialManagement = lazy(() => import('./TrialManagement'));
+const ApprovedPatients = lazy(() => import('./ApprovedPatients'));
+const FollowUpTasks = lazy(() => import('./FollowUpTasks'));
+const PatientCommunication = lazy(() => import('./PatientCommunication'));
+const AccountSettings = lazy(() => import('./AccountSettings'));
+
+function PageLoading() {
+  return (
+    <div role="status" aria-busy="true" style={{ minHeight: '240px', display: 'grid', placeItems: 'center', padding: '24px' }}>
+      <div style={{ textAlign: 'center' }}>
+        <FlaskConical size={36} color="#0f766e" />
+        <h3>Loading workspace</h3>
+        <p>Preparing your clinical workspace...</p>
+      </div>
+    </div>
+  );
+}
 
 const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
 
@@ -56,7 +80,6 @@ async function api(path, { token, ...options } = {}) {
   return d;
 }
 
-const icons = [Activity, User, FileText, MessageCircle, FlaskConical];
 
 function App() {
   const [token, setToken] = useState(localStorage.getItem('ctos-token') || '');
@@ -220,6 +243,10 @@ function logout() {
   setSuccess('');
   setChatLoading(false);
   setSending(false);
+  setSelectedRequestApplication(null);
+  setShowPatientRequests(false);
+  setSessionStart(0);
+  setShowHistory(false);
   setPage('home');
 }
 
@@ -805,68 +832,77 @@ async function synchronizeScreening() {
   }
 
   const isPatient = user.role === 'patient';
+function handleNavigation(label) {
+  setError('');
+  setSuccess('');
 
-  const nav = isPatient
-    ? [
-        'Overview',
-        'Profile',
-        'Medical records',
-        'Scans & reports',
-        'Medications',
-        'Appointments',
-        'Clinical trials',
-'My applications',
-'Documents',
-'Care team messages',
-'AI assistant',
-'Settings'
-      ]
-    : [
-        'Overview',
-        'New applications',
-        'Patient management',
-        'Missing documents',
-        'Trial management',
-        'Approved patients',
-        'Appointments',
-        'Follow-up tasks',
-        'Patient communication',
-        'AI assistant',
-        'Settings'
-      ];
+  if (!canNavigate(user?.role, label)) {
+    setError(
+      'This page is not available for your current role.'
+    );
+    return;
+  }
 
-  // Patient-specific and administrator conversation screen
-  if (page === 'chat') {
-    return (
-      <div className="portal">
-        <aside className="sidebar">
-          <div className="side-brand">
-            <span className="brand-mark">
-              <FlaskConical />
-            </span>
-            <b>TrialOS</b>
-          </div>
+  if (label === 'Overview') {
+    setPage(isPatient ? 'patient' : 'admin');
+    refresh();
+    return;
+  }
 
-          <button
-            className="side-link"
-            onClick={() => setPage(user.role)}
-          >
-            ← Back to dashboard
-          </button>
-        </aside>
+  if (label === 'AI assistant') {
+    if (page === 'chat') return;
 
-        <main className="portal-main">
-          <header className="portal-top">
-            <b>
-              Patient-specific conversation
-              <small>{conv?.trial_id}</small>
-            </b>
+    if (isPatient) {
+      openChat(null, 'GENERAL');
+    } else {
+      setPage('New applications');
 
-            <button onClick={logout}>
-              Sign out <LogOut size={16} />
-            </button>
-          </header>
+      setSuccess(
+        'Select a patient application to access the research assistant.'
+      );
+    }
 
+    return;
+  }
+
+  if (label === 'Clinical trials') {
+    if (page === 'discover') return;
+
+    setTrials([]);
+    setHasSearched(false);
+    setPage('discover');
+    return;
+  }
+
+  if (page === label) return;
+
+  setPage(label);
+}
+
+// Patient-specific and administrator conversation screen
+if (page === 'chat') {
+  return (
+    <div
+      className="portal ctos-portal"
+      data-portal={isPatient ? 'patient' : 'research'}
+    >
+      <Sidebar
+        isPatient={isPatient}
+        user={user}
+        patientId={data.patient?.patient_id}
+        page={page}
+        onNavigate={handleNavigation}
+        onLogout={logout}
+      />
+
+      <main className="portal-main">
+        <PortalHeader
+          isPatient={isPatient}
+          page={page}
+          token={token}
+          api={api}
+          onRefresh={refresh}
+        />
           
 <section className="chat-panel">
   <div
@@ -1167,397 +1203,256 @@ async function synchronizeScreening() {
     );
   }
 
-  // Separate Clinical Trials discovery screen
-  if (page === 'discover') {
-    return (
-      <div className="portal">
-        <aside className="sidebar">
-          <div className="side-brand">
-            <span className="brand-mark">
-              <FlaskConical />
-            </span>
-            <div>
-              <b>TrialOS</b>
-              <small>PATIENT PORTAL</small>
-            </div>
-          </div>
+// Separate Clinical Trials discovery screen
+if (page === 'discover') {
+  return (
+    <div
+      className="portal ctos-portal"
+      data-portal={isPatient ? 'patient' : 'research'}
+    >
+      <Sidebar
+        isPatient={isPatient}
+        user={user}
+        patientId={data.patient?.patient_id}
+        page={page}
+        onNavigate={handleNavigation}
+        onLogout={logout}
+      />
 
-          <div className="workspace">WORKSPACE</div>
+      <main className="portal-main">
+        <PortalHeader
+          isPatient={isPatient}
+          page={page}
+          token={token}
+          api={api}
+          onRefresh={refresh}
+        />
 
-          <nav>
-            {nav.map((label, i) => {
-              const Icon = icons[i % icons.length];
-
-              return (
-                <button
-                  className={`side-link ${
-                    label === 'Clinical trials' ? 'active' : ''
-                  }`}
-                  key={label}
-                  onClick={() => {
-                    if (label === 'AI assistant') {
-                      openChat(null, 'GENERAL');
-                    } else if (label === 'Overview') {
-    setError('');
-    setSuccess('');
-    setPage(isPatient ? 'patient' : 'admin');
-} else if (label === 'Clinical trials') {
-                      setPage('discover');
-                    } else {
-                      setPage(
-                        label === 'Overview' ? 'patient' : label
-                      );
-                    }
-                  }}
-                >
-                  <Icon size={17} />
-                  {label}
-                </button>
-              );
-            })}
-          </nav>
-
-          <div className="side-account">
-            <div className="avatar">
-              <User />
-            </div>
-
-            <div>
-              <b>{user.full_name || user.email}</b>
-              <small>
-                {data.patient?.patient_id || user.role}
-              </small>
-            </div>
-
-            <button onClick={logout} aria-label="Sign out">
-              <LogOut size={17} />
-            </button>
-          </div>
-        </aside>
-
-        <main className="portal-main">
-          <header className="portal-top">
-            <div className="crumb">
-              Workspace <span>/</span> <b>Clinical trials</b>
-            </div>
-
-            <button
-              className="outline-button"
-              onClick={() => setPage('patient')}
-            >
-              Back to dashboard
-            </button>
-          </header>
-
-          <div className="portal-content">
-            <section className="content-card discover-screen">
-              <div className="card-heading">
-                <div>
-                  <h2>Discover potential trials</h2>
-                  <p>
-                    Search the trial dataset by disease. Matching results
-                    include preliminary screening information, not a
-                    clinical eligibility decision.
-                  </p>
-                </div>
+        <div className="portal-content">
+          <section className="content-card discover-screen">
+            <div className="card-heading">
+              <div>
+                <h2>Discover potential trials</h2>
+                <p>
+                  Search the trial dataset by disease. Matching results
+                  include preliminary screening information, not a
+                  clinical eligibility decision.
+                </p>
               </div>
+            </div>
 
-              <form
-                className="discover-form"
-                onSubmit={discover}
-              >
-                <input
-                  value={disease}
-                  onChange={e => {
-                    setDisease(e.target.value);
-                    if (error) setError('');
-                  }}
-                  placeholder="Enter a disease or condition (e.g. COPD, Asthma)"
-                  aria-label="Disease or condition"
-                  required
-                />
+            <form
+              className="discover-form"
+              onSubmit={discover}
+            >
+              <input
+                value={disease}
+                onChange={e => {
+                  setDisease(e.target.value);
+                  if (error) setError('');
+                }}
+                placeholder="Enter a disease or condition (e.g. COPD, Asthma)"
+                aria-label="Disease or condition"
+                required
+              />
 
-                <button type="submit" disabled={busy}>
-                  {busy ? 'Searching…' : 'Search trials'}
+              <button type="submit" disabled={busy}>
+                {busy ? 'Searching…' : 'Search trials'}
+              </button>
+            </form>
+
+            {error && (
+              <div className="toast error inline" role="alert">
+                {error}
+                <button
+                  type="button"
+                  onClick={() => setError('')}
+                >
+                  ×
                 </button>
-              </form>
+              </div>
+            )}
 
-              {error && (
-                <div className="toast error inline" role="alert">
-                  {error}
-                  <button
-                    type="button"
-                    onClick={() => setError('')}
-                  >
-                    ×
-                  </button>
-                </div>
-              )}
+            {success && (
+              <div className="toast success inline" role="status">
+                {success}
+                <button
+                  type="button"
+                  onClick={() => setSuccess('')}
+                >
+                  ×
+                </button>
+              </div>
+            )}
 
-              {success && (
-                <div className="toast success inline" role="status">
-                  {success}
-                  <button
-                    type="button"
-                    onClick={() => setSuccess('')}
-                  >
-                    ×
-                  </button>
-                </div>
-              )}
+            {busy && (
+              <div className="empty-state" role="status">
+                <b>Searching the trial dataset…</b>
+                <p>
+                  Please wait while matching records and preliminary
+                  screening reports are retrieved.
+                </p>
+              </div>
+            )}
 
-              {busy && (
-                <div className="empty-state" role="status">
-                  <b>Searching the trial dataset…</b>
-                  <p>
-                    Please wait while matching records and preliminary
-                    screening reports are retrieved.
-                  </p>
-                </div>
-              )}
+            {!busy && hasSearched && trials.length === 0 && (
+              <div className="empty-state">
+                <b>No matching trial records found</b>
+                <p>
+                  Try another disease name or check the spelling.
+                  No trial reports were returned for “{disease.trim()}”.
+                </p>
+              </div>
+            )}
 
-              {!busy && hasSearched && trials.length === 0 && (
-                <div className="empty-state">
-                  <b>No matching trial records found</b>
-                  <p>
-                    Try another disease name or check the spelling.
-                    No trial reports were returned for “{disease.trim()}”.
-                  </p>
-                </div>
-              )}
+            {!busy && !hasSearched && !error && (
+              <div className="empty-inline">
+                <FlaskConical />
+                <span>
+                  <b>Ready to search</b>
+                  <small>
+                    Enter a disease above to view matching trial records.
+                  </small>
+                </span>
+              </div>
+            )}
 
-              {!busy && !hasSearched && !error && (
-                <div className="empty-inline">
-                  <FlaskConical />
-                  <span>
-                    <b>Ready to search</b>
-                    <small>
-                      Enter a disease above to view matching trial records.
-                    </small>
-                  </span>
-                </div>
-              )}
-
-              {!busy && trials.length > 0 && (
-                <>
-                  <div className="card-heading trial-results-heading">
-                    <div>
-                      <h2>Matching trial reports</h2>
-                      <p>
-                        {trials.length} matching record
-                        {trials.length === 1 ? '' : 's'} returned for{' '}
-                        {disease.trim()}.
-                      </p>
-                    </div>
+            {!busy && trials.length > 0 && (
+              <>
+                <div className="card-heading trial-results-heading">
+                  <div>
+                    <h2>Matching trial reports</h2>
+                    <p>
+                      {trials.length} matching record
+                      {trials.length === 1 ? '' : 's'} returned for{' '}
+                      {disease.trim()}.
+                    </p>
                   </div>
+                </div>
 
-                  <div className="trial-grid">
-                    {trials.map(t => (
-                      <article
-                        className="trial-card"
-                        key={t.trial_id}
-                      >
-                        <span className="badge">Synthetic listing</span>
+                <div className="trial-grid">
+                  {trials.map(t => (
+                    <article
+                      className="trial-card"
+                      key={t.trial_id}
+                    >
+                      <span className="badge">
+                        Synthetic listing
+                      </span>
 
-                        <h3>
-                          {t.trial_title || 'Untitled trial'}
-                        </h3>
+                      <h3>
+                        {t.trial_title || 'Untitled trial'}
+                      </h3>
 
-                        <small>
-                          {t.disease || disease} · {t.trial_id}
-                        </small>
+                      <small>
+                        {t.disease || disease} · {t.trial_id}
+                      </small>
 
-                        <p>
-                          <b>Relevance score:</b>{' '}
-                          {t.relevance_score ?? 'Not available'}
-                        </p>
+                      <p>
+                        <b>Relevance score:</b>{' '}
+                        {t.relevance_score ?? 'Not available'}
+                      </p>
 
-                        {Array.isArray(t.relevance_reasons) &&
-                          t.relevance_reasons.length > 0 && (
-                            <p>
-                              <b>Why this appeared:</b>{' '}
-                              {t.relevance_reasons.join('; ')}
-                            </p>
-                          )}
-
-                        <p className="screening-note">
-                          <b>Preliminary screening:</b>{' '}
-                          {t.screening_status || 'Not available'}.{' '}
-                          {t.screening_summary ||
-                            'No screening summary returned.'}
-                        </p>
-
-                        {Array.isArray(t.missing_information) &&
-                          t.missing_information.length > 0 && (
-                            <div>
-                              <b>Missing information</b>
-                              <ul>
-                                {t.missing_information.map(
-                                  (item, i) => (
-                                    <li key={i}>{item}</li>
-                                  )
-                                )}
-                              </ul>
-                            </div>
-                          )}
-
-                        {t.manual_review_required && (
-                          <p className="screening-note">
-                            <b>Human review required:</b> Review the
-                            listed criteria before any clinical decision.
+                      {Array.isArray(t.relevance_reasons) &&
+                        t.relevance_reasons.length > 0 && (
+                          <p>
+                            <b>Why this appeared:</b>{' '}
+                            {t.relevance_reasons.join('; ')}
                           </p>
                         )}
 
-                        <small>
-                          Source validation:{' '}
-                          {t.verification_status || 'Not available'}.{' '}
-                          {t.source_validation_message || ''}
-                        </small>
+                      <p className="screening-note">
+                        <b>Preliminary screening:</b>{' '}
+                        {t.screening_status || 'Not available'}.{' '}
+                        {t.screening_summary ||
+                          'No screening summary returned.'}
+                      </p>
 
-                        <small>
-                          {t.synthetic_data_notice ||
-                            'Bundled trial records are synthetic demonstrations, not verified clinical-trial registrations.'}
-                        </small>
+                      {Array.isArray(t.missing_information) &&
+                        t.missing_information.length > 0 && (
+                          <div>
+                            <b>Missing information</b>
+                            <ul>
+                              {t.missing_information.map(
+                                (item, i) => (
+                                  <li key={i}>{item}</li>
+                                )
+                              )}
+                            </ul>
+                          </div>
+                        )}
 
-                        <button onClick={() => apply(t.trial_id)}>
-                          Submit application
-                        </button>
-                      </article>
-                    ))}
-                  </div>
-                </>
-              )}
+                      {t.manual_review_required && (
+                        <p className="screening-note">
+                          <b>Human review required:</b> Review the
+                          listed criteria before any clinical decision.
+                        </p>
+                      )}
 
-              {trials.length > 0 && (
-                <p className="synthetic-note">
-                  Prototype only. These synthetic records are
-                  demonstrations, not verified registrations or clinical
-                  eligibility decisions. A qualified investigator/CRC must
-                  review any application.
-                </p>
-              )}
-            </section>
-          </div>
-        </main>
-      </div>
-    );
-  }
+                      <small>
+                        Source validation:{' '}
+                        {t.verification_status || 'Not available'}.{' '}
+                        {t.source_validation_message || ''}
+                      </small>
 
-  // Patient and administrator dashboards
-  return (
-    <div className="portal">
-      <aside className="sidebar">
-        <div className="side-brand">
-          <span className="brand-mark">
-            <FlaskConical />
-          </span>
+                      <small>
+                        {t.synthetic_data_notice ||
+                          'Bundled trial records are synthetic demonstrations, not verified clinical-trial registrations.'}
+                      </small>
 
-          <div>
-            <b>TrialOS</b>
-            <small>
-              {isPatient ? 'PATIENT PORTAL' : 'CRC WORKSPACE'}
-            </small>
-          </div>
+                      <button onClick={() => apply(t.trial_id)}>
+                        Submit application
+                      </button>
+                    </article>
+                  ))}
+                </div>
+              </>
+            )}
+
+            {trials.length > 0 && (
+              <p className="synthetic-note">
+                Prototype only. These synthetic records are
+                demonstrations, not verified registrations or clinical
+                eligibility decisions. A qualified investigator/CRC must
+                review any application.
+              </p>
+            )}
+          </section>
         </div>
+      </main>
+    </div>
+  );
+}
 
-        <div className="workspace">WORKSPACE</div>
+// Patient and administrator dashboards
+return (
+  <div
+    className="portal ctos-portal"
+    data-portal={isPatient ? 'patient' : 'research'}
+  >
+    <Sidebar
+      isPatient={isPatient}
+      user={user}
+      patientId={data.patient?.patient_id}
+      page={page}
+      onNavigate={handleNavigation}
+      onLogout={logout}
+    />
 
-        <nav>
-          {nav.map((label, i) => {
-            const Icon = icons[i % icons.length];
-
-            return (
-              <button
-                className={`side-link ${
-                  (page === 'patient' || page === 'admin'
-                    ? i === 0
-                    : page === 'discover'
-                      ? label === 'Clinical trials'
-                      : page === 'chat'
-                        ? label === 'AI assistant'
-                  
-                        : page === label)
-                    ? 'active'
-                    : ''
-                }`}
-                key={label}
-                onClick={() => {
-                  if (
-  label === 'AI assistant' 
-) {
-  if (isPatient) {
-    openChat(null, 'GENERAL');
-  } else {
-    setPage('admin');
-    setError(
-      'Select a patient from Applications for review and click Message.'
-    );
-  }
-} else if (label === 'Clinical trials') {
-                    setError('');
-                    setSuccess('');
-                    setTrials([]);
-                    setHasSearched(false);
-                    setPage('discover');
-                  } else {
-                    setPage(label);
-                  }
-                }}
-              >
-                <Icon size={17} />
-                {label}
-              </button>
-            );
-          })}
-        </nav>
-
-        <div className="side-account">
-          <div className="avatar">
-            <User />
-          </div>
-
-          <div>
-            <b>{user.full_name || user.email}</b>
-            <small>
-              {data.patient?.patient_id ||
-                user.organization ||
-                user.role}
-            </small>
-          </div>
-
-          <button onClick={logout} aria-label="Sign out">
-            <LogOut size={17} />
-          </button>
-        </div>
-      </aside>
-
-      <main className="portal-main">
-        <header className="portal-top">
-          <div className="crumb">
-            Workspace <span>/</span>{' '}
-            <b>
-              {page === 'patient' || page === 'admin'
-                ? isPatient
-                  ? 'Patient dashboard'
-                  : 'Administrator dashboard'
-                : page}
-            </b>
-          </div>
-
-          <div className="portal-header-actions">
-            <NotificationBell
-              token={token}
-              api={api}
-            />
-
-            <button className="outline-button" onClick={refresh}>
-              Refresh data
-            </button>
-          </div>
-        </header>
+    <main className="portal-main">
+      <PortalHeader
+        isPatient={isPatient}
+        page={page}
+        token={token}
+        api={api}
+        onRefresh={refresh}
+      />
 
         <div className="portal-content">
-          <div className="welcome">
+          <Suspense fallback={<PageLoading />}>
+          {!((isPatient && page === 'patient') ||
+   (!isPatient && page === 'admin')) && (
+  <div className="welcome">
             <div>
               <span className="eyebrow">CLINICAL-TRIAL-OS</span>
 
@@ -1581,7 +1476,7 @@ async function synchronizeScreening() {
               </div>
             )}
           </div>
-
+          )}
           {error && (
             <div className="toast error inline">{error}</div>
           )}
@@ -1590,289 +1485,23 @@ async function synchronizeScreening() {
             <div className="toast success inline">{success}</div>
           )}
 
-          {isPatient && page === 'patient' ? (
-            <>
-              <div className="metric-grid">
-                {[
-                  [
-                    'Applications',
-                    data.applications?.length || 0,
-                    FlaskConical
-                  ],
-                  [
-                    'Documents',
-                    data.documents?.length || 0,
-                    FileText
-                  ],
-                  [
-                    'Appointments',
-                    data.appointments?.length || 0,
-                    Activity
-                  ]
-                ].map(([label, value, Icon]) => (
-                  <article className="metric-card" key={label}>
-                    <span>
-                      <Icon size={19} />
-                    </span>
-                    <small>{label}</small>
-                    <b>{value}</b>
-                  </article>
-                ))}
-              </div>
-
-              <section className="assist-banner">
-                <span className="assistant">
-                  <MessageCircle size={30} />
-                </span>
-
-                <div>
-                  <small>YOUR AI ASSISTANT</small>
-                  <h2>Questions about your trial journey?</h2>
-                  <p>
-                    Agent 3 can help collect information and explain
-                    preliminary results.
-                  </p>
-                </div>
-
-                <button
-  onClick={() => openChat(null, 'GENERAL')}
-  disabled={chatLoading}
->
-  Open AI Assistant <ArrowRight size={16} />
-</button>
-<button
-  onClick={() => setShowPatientRequests(true)}
->
-  <FileText size={17} />
-  Care Requests
-</button>
-              </section>
-
-              <section className="content-card">
-                <div className="card-heading">
-                  <div>
-                    <h2>My applications</h2>
-                    <p>
-                      Final clinical decisions remain with an authorized
-                      investigator or CRC.
-                    </p>
-                  </div>
-
-                  <button
-                    className="link-button"
-                    onClick={() => setPage('discover')}
-                  >
-                    Find a trial <ArrowRight size={15} />
-                  </button>
-                </div>
-
-                {data.applications?.length ? (
-                  data.applications.map(a => (
-                    <article
-                      className="record-row"
-                      key={a.application_id}
-                    >
-                      <span className="record-icon">
-                        <FlaskConical />
-                      </span>
-
-                      <div className="record-main">
-                        <b>{a.trial_id}</b>
-                        <small>
-                          Application submitted · {a.status}
-                        </small>
-                      </div>
-
-                      <span className="status-pill">
-                        {a.status.replaceAll('_', ' ')}
-                      </span>
-
-                      <button
-                        className="icon-action"
-                        onClick={() =>
-                          openChat(data.patient.patient_id, a.trial_id)
-                        }
-                      >
-                        <MessageCircle size={17} /> Chat
-                      </button>
-
-                      <form
-                        className="upload-inline"
-                        onSubmit={e => upload(e, a.trial_id)}
-                      >
-                        <input
-                          name="document_name"
-                          placeholder="Document name"
-                          required
-                        />
-
-                        <input
-                          type="file"
-                          name="file"
-                          accept=".pdf,.png,.jpg,.jpeg"
-                          required
-                        />
-
-                        <button>
-                          <Upload size={15} /> Upload
-                        </button>
-                      </form>
-                    </article>
-                  ))
-                ) : (
-                  <div className="empty-state">
-                    <span className="empty-symbol">
-                      <FlaskConical />
-                    </span>
-                    <b>No applications yet</b>
-                    <p>
-                      Search synthetic trial listings to find a potential
-                      match.
-                    </p>
-                    <button onClick={() => setPage('discover')}>
-                      Explore trials
-                    </button>
-                  </div>
-                )}
-              </section>
-
-              <section className="content-card">
-                <div className="card-heading">
-                  <h2>Documents & reports</h2>
-                </div>
-
-                {data.documents?.length ? (
-                  data.documents.map(d => (
-                    <div
-                      className="record-row"
-                      key={d.document_id}
-                    >
-                      <span className="record-icon mint">
-                        <FileText />
-                      </span>
-
-                      <div className="record-main">
-                        <b>{d.document_name}</b>
-                        <small>
-                          {d.filename || 'Document'} · {d.status}
-                        </small>
-                      </div>
-
-                      <span className="status-pill">
-                        {d.status.replaceAll('_', ' ')}
-                      </span>
-                    </div>
-                  ))
-                ) : (
-                  <div className="empty-inline">
-                    <FileText />
-                    <span>
-                      <b>No documents uploaded yet</b>
-                      <small>
-                        Your document requests and uploads will show here.
-                      </small>
-                    </span>
-                  </div>
-                )}
-              </section>
-            </>
-          ) : !isPatient && page === 'admin' ? (
-            <>
-              <div className="metric-grid">
-                {Object.entries(data.counts || {}).map(
-                  ([label, value]) => (
-                    <article className="metric-card" key={label}>
-                      <span>
-                        <Users size={18} />
-                      </span>
-                      <small>{label.replaceAll('_', ' ')}</small>
-                      <b>{value}</b>
-                    </article>
-                  )
-                )}
-              </div>
-
-              <section className="content-card">
-                <div className="card-heading">
-                  <div>
-                    <h2>Applications for review</h2>
-                    <p>
-                      Records shown only within your authorized trials.
-                    </p>
-                  </div>
-                </div>
-
-                {data.applications?.length ? (
-                  data.applications.map(a => (
-                    <article
-                      className="record-row admin-row"
-                      key={a.application_id}
-                    >
-                      <span className="record-icon">
-                        <Users />
-                      </span>
-
-                      <div className="record-main">
-                        <b>
-                          {a.patient_id} <i>·</i> {a.trial_id}
-                        </b>
-                        <small>Submitted {a.created_at}</small>
-                      </div>
-
-                      <span className="status-pill">
-                        {a.status.replaceAll('_', ' ')}
-                      </span>
-
-                      <button
-                        className="icon-action"
-                        onClick={() =>
-                          review(a.application_id, 'approved')
-                        }
-                      >
-                        <CheckCircle size={16} /> Approve
-                      </button>
-
-                      <button
-                        className="quiet-action"
-                        onClick={() =>
-                          review(a.application_id, 'rejected')
-                        }
-                      >
-                        Reject
-                      </button>
-
-                      <button
-                        className="icon-action"
-                        onClick={() =>
-  setSelectedRequestApplication(a)
-}
-                      >
-                        <MessageCircle size={16} /> AI Assistant
-                      </button>
-<button
-  className="icon-action"
-  onClick={() => setSelectedRequestApplication(a)}
->
-  <FileText size={16} />
-  Request document
-</button>
-                    </article>
-                  ))
-                ) : (
-                  <div className="empty-state">
-                    <span className="empty-symbol">
-                      <Users />
-                    </span>
-                    <b>No applications in your authorized scope</b>
-                    <p>
-                      New applications will appear here after patients
-                      submit them.
-                    </p>
-                  </div>
-                )}
-              </section>
-                    </>
-          ) : null}
+{isPatient && page === 'patient' ? (
+  <PatientDashboard
+    user={user}
+    data={data}
+    onNavigate={handleNavigation}
+    onOpenAssistant={() => openChat(null, 'GENERAL')}
+    onOpenRequests={() => setShowPatientRequests(true)}
+    chatLoading={chatLoading}
+  />
+) : !isPatient && page === 'admin' ? (
+  <ResearchDashboard
+    user={user}
+    data={data}
+    onNavigate={handleNavigation}
+    onOpenRequests={setSelectedRequestApplication}
+  />
+) : null}
           {page !== 'discover' &&
             page !== 'patient' &&
             page !== 'admin' &&
@@ -1996,6 +1625,20 @@ async function synchronizeScreening() {
       setSelectedRequestApplication(application)
     }
   />
+) : !isPatient && page === 'Analytics & Work Queue' ? (
+  <ClinicalOperationsCenter
+    user={user}
+    token={token}
+    api={api}
+    onNavigate={handleNavigation}
+  />
+) : page === 'Privacy & Security' ? (
+  <PrivacySecurityCenter
+    user={user}
+    token={token}
+    api={api}
+    onNavigate={handleNavigation}
+  />
 ) : page === 'Settings' ? (
   <AccountSettings
     token={token}
@@ -2046,8 +1689,10 @@ async function synchronizeScreening() {
                 )}
               </section>
             )}
+          </Suspense>
         </div>
       </main>
+      <Suspense fallback={<PageLoading />}>
      {selectedRequestApplication && user?.role === 'admin' && (
         <AdminRequestAssistant
           key={selectedRequestApplication.application_id}
@@ -2064,7 +1709,7 @@ async function synchronizeScreening() {
           onClose={() => setShowPatientRequests(false)}
         />
       )}
-
+      </Suspense>
 
     </div>
   );
@@ -2094,7 +1739,7 @@ class AppErrorBoundary extends Component {
           <ShieldCheck size={36} />
           <h1>We hit a display problem</h1>
           <p>
-            Your account data remains protected. Refresh the page to try
+            A display error occurred. Refresh the page to try
             again.
           </p>
           <button onClick={() => window.location.reload()}>

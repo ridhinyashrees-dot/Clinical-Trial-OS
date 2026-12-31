@@ -1,5 +1,4 @@
-
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, lazy, Suspense } from 'react';
 
 import {
   Upload, FileText, Image, Eye,
@@ -8,6 +7,8 @@ import {
 
 import './medical-records.css';
 import './scans-reports.css';
+
+const PdfPreview = lazy(() => import('./PdfPreview'));
 
 const API_URL =
   import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
@@ -552,11 +553,13 @@ export default function ScansReports({ token, api }) {
             <div className="sr-preview-content">
 
               {preview.type === 'application/pdf' ? (
-                <iframe
-                  src={preview.url}
-                  title={preview.name}
-                  sandbox=""
-                />
+                <Suspense fallback={
+                  <div role="status" aria-busy="true" style={{ padding: '40px', textAlign: 'center', color: '#64748b' }}>
+                    Loading PDF preview...
+                  </div>
+                }>
+                  <PdfPreview url={preview.url} />
+                </Suspense>
               ) : (
                 <img
                   src={preview.url}
