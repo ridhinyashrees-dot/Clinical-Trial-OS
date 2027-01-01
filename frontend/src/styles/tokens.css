@@ -1,0 +1,88 @@
+
+/* Clinical-Trial-OS Professional Design System */
+
+:root {
+  /* Brand */
+  --ctos-primary: #0f766e;
+  --ctos-primary-hover: #115e59;
+  --ctos-primary-soft: #e6f4f1;
+  --ctos-navy: #142c46;
+  --ctos-blue: #2563eb;
+
+  /* Surfaces */
+  --ctos-background: #f5f7fa;
+  --ctos-surface: #ffffff;
+  --ctos-surface-muted: #f1f5f9;
+  --ctos-border: #dce4ec;
+
+  /* Typography */
+  --ctos-text: #172b40;
+  --ctos-text-secondary: #475569;
+  --ctos-text-muted: #64748b;
+
+  /* Semantic colours */
+  --ctos-success: #166534;
+  --ctos-success-bg: #dcfce7;
+
+  --ctos-warning: #92400e;
+  --ctos-warning-bg: #fef3c7;
+
+  --ctos-danger: #b91c1c;
+  --ctos-danger-bg: #fee2e2;
+
+  --ctos-info: #1e40af;
+  --ctos-info-bg: #dbeafe;
+
+  --ctos-neutral: #475569;
+  --ctos-neutral-bg: #f1f5f9;
+
+  /* Spacing */
+  --ctos-space-xs: 4px;
+  --ctos-space-sm: 8px;
+  --ctos-space-md: 16px;
+  --ctos-space-lg: 24px;
+  --ctos-space-xl: 32px;
+
+  /* Shape */
+  --ctos-radius-sm: 6px;
+  --ctos-radius-md: 10px;
+  --ctos-radius-lg: 16px;
+
+  /* Elevation */
+  --ctos-shadow-sm:
+    0 2px 8px rgba(15, 23, 42, 0.05);
+
+  --ctos-shadow-md:
+    0 8px 24px rgba(15, 23, 42, 0.08);
+
+  /* Layout */
+  --ctos-sidebar-width: 270px;
+  --ctos-header-height: 72px;
+}
+
+/* Patient workspace */
+
+[data-portal="patient"] {
+  --ctos-accent: #0f766e;
+  --ctos-accent-hover: #115e59;
+  --ctos-accent-soft: #e6f4f1;
+  --ctos-sidebar-bg: #123e43;
+}
+
+/* Clinical research workspace */
+
+[data-portal="research"] {
+  --ctos-accent: #2563eb;
+  --ctos-accent-hover: #1d4ed8;
+  --ctos-accent-soft: #eff6ff;
+  --ctos-sidebar-bg: #142c46;
+}
+
+/* Platform administration workspace */
+
+[data-portal="platform"] {
+  --ctos-accent: #6d28d9;
+  --ctos-accent-hover: #5b21b6;
+  --ctos-accent-soft: #f5f3ff;
+  --ctos-sidebar-bg: #29233f;
+}

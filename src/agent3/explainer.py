@@ -127,25 +127,142 @@ def describe_changes(old: dict, report: PipelineReport, focus_ids: list[str], la
                              + f" [{status}]")
     return lines
 
+def facts_for_llm(
+    state: ConversationState,
+    items: list[CombinedTrialReport],
+    repo: TrialRepository,
+) -> dict:
+    """Build a minimized payload for external AI explanations.
 
-def facts_for_llm(state: ConversationState, items: list[CombinedTrialReport], repo: TrialRepository) -> dict:
+    Agent 2 retains the complete patient information locally.
+    The external model receives preliminary screening results
+    and limited conversation context.
+
+    Never include raw medical records, medication names,
+    laboratory values, patient identifiers or uploaded files.
+    """
+
+    structured_fields = {
+        "age",
+        "sex",
+        "disease",
+        "medications",
+        "location",
+        "city",
+        "state",
+    }
+
+    def safe_field_keys(keys):
+        return list(
+            dict.fromkeys(
+                key
+                for key in keys
+                if key in structured_fields
+            )
+        )
+
+    trials = []
+
+    for item in items:
+        inclusion = collapse(item.inclusion_evaluations)
+        exclusion = collapse(item.exclusion_evaluations)
+
+        trials.append(
+            {
+                "trial_id": item.trial_id,
+                "title": item.trial_title,
+
+                "relevance_score_not_eligibility": (
+                    item.relevance_score
+                ),
+
+                "screening_status_from_agent2": (
+                    item.screening_status.value
+                ),
+
+                "criteria_met": [
+                    evaluation.description
+                    for evaluation in inclusion
+                    if evaluation.status is EvaluationStatus.MET
+                ],
+
+                "criteria_not_met": [
+                    evaluation.description
+                    for evaluation in inclusion
+                    if evaluation.status is EvaluationStatus.NOT_MET
+                ],
+
+                "exclusions_that_apply": [
+                    evaluation.description
+                    for evaluation in exclusion
+                    if evaluation.status is EvaluationStatus.MET
+                ],
+
+                "not_yet_known": [
+                    evaluation.description
+                    for evaluation in collapse(
+                        item.inclusion_evaluations
+                        + item.exclusion_evaluations
+                    )
+                    if evaluation.status is EvaluationStatus.UNKNOWN
+                ][:12],
+
+                "sites": trial_sites(
+                    repo,
+                    item.trial_id,
+                    3,
+                ),
+
+                "data_is_synthetic": True,
+            }
+        )
+
+    allowed_trial_ids = {
+        item.trial_id
+        for item in items
+    }
+
     return {
-        "patient": {"age_years": state.age, "sex": state.sex, "condition": state.disease},
-        "already_answered": sorted(state.answered),
-        "trials": [{
-            "trial_id": i.trial_id,
-            "title": i.trial_title,
-            "relevance_score_not_eligibility": i.relevance_score,
-            "screening_status_from_agent2": i.screening_status.value,
-            "agent2_summary": i.screening_summary,
-            "criteria_met": [e.description for e in collapse(i.inclusion_evaluations) if e.status is EvaluationStatus.MET],
-            "criteria_not_met": [e.description for e in collapse(i.inclusion_evaluations) if e.status is EvaluationStatus.NOT_MET],
-            "exclusions_that_apply": [e.description for e in collapse(i.exclusion_evaluations) if e.status is EvaluationStatus.MET],
-            "not_yet_known": [e.description for e in collapse(i.inclusion_evaluations + i.exclusion_evaluations)
-                              if e.status is EvaluationStatus.UNKNOWN][:12],
-            "sites": trial_sites(repo, i.trial_id, 3),
-            "data_is_synthetic": True,
-        } for i in items],
+        "patient_context": {
+            "age_available": state.age is not None,
+            "sex_available": state.sex is not None,
+            "condition_available": state.disease is not None,
+            "location_available": bool(
+                state.city or state.state_name
+            ),
+            "medication_information_available": bool(
+                state.medications
+            ) or state.medication_history_complete is True,
+            "medication_history_complete": (
+                state.medication_history_complete
+            ),
+        },
+
+        "already_answered": safe_field_keys(
+            sorted(state.answered)
+        ),
+
+        "already_asked": safe_field_keys(
+            state.asked
+        ),
+
+        "displayed_trial_ids": [
+            trial_id
+            for trial_id in (
+                state.displayed_trial_ids or []
+            )
+            if trial_id in allowed_trial_ids
+        ],
+
+        "trials": trials,
+
+        "clinical_safety": {
+            "preliminary_screening_only": True,
+            "final_human_review_required": True,
+            "automatic_enrollment_allowed": False,
+            "synthetic_demo_only": True,
+            "omitted_patient_details_must_not_be_inferred": True,
+        },
     }
 
 

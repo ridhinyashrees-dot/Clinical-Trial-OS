@@ -24,15 +24,40 @@ class LLMBadResponse(LLMError):
 
 
 def create_model(env_file: str | Path | None = None):
-    load_dotenv(env_file or PROJECT_ROOT / ".env")
-    key = os.getenv("GEMINI_API_KEY", "").strip()
-    if not key:
-        raise LLMUnavailable("GEMINI_API_KEY is missing. Copy .env.example to .env and add your key.")
-    return ChatGoogleGenerativeAI(
-        model=os.getenv("GEMINI_MODEL", "").strip() or DEFAULT_MODEL,
-        api_key=key, timeout=30, max_retries=1,
+    load_dotenv(
+        env_file or PROJECT_ROOT / ".env"
     )
 
+    key = os.getenv(
+        "GEMINI_API_KEY", ""
+    ).strip()
+
+    if not key:
+        raise LLMUnavailable(
+            "GEMINI_API_KEY is missing. "
+            "Copy .env.example to .env and add your key."
+        )
+
+    try:
+        timeout = float(
+            os.getenv("GEMINI_TIMEOUT_SECONDS", "12")
+        )
+
+        if not 3 <= timeout <= 60:
+            timeout = 12
+
+    except (ValueError, TypeError):
+        timeout = 12
+
+    return ChatGoogleGenerativeAI(
+        model=(
+            os.getenv("GEMINI_MODEL", "").strip()
+            or DEFAULT_MODEL
+        ),
+        api_key=key,
+        timeout=timeout,
+        max_retries=0,
+    )
 
 def _explain(error: Exception) -> str:
     if isinstance(error, (ModelAuthenticationError, ModelPermissionDeniedError)):

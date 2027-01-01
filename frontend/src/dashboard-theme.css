@@ -7,6 +7,20 @@
   --muted: #607477;
   --line: #DDE7E4;
   --shadow: 0 14px 38px rgba(23, 56, 61, .08);
+  --ctos-primary: #075B5B;
+  --ctos-primary-hover: #043D40;
+  --ctos-primary-soft: #DCEFEB;
+  --ctos-navy: #17383D;
+  --ctos-blue: #075B5B;
+  --ctos-background: #FFF8EF;
+  --ctos-surface: #FFFFFF;
+  --ctos-surface-muted: #FFF8EF;
+  --ctos-border: #DDE7E4;
+  --ctos-text: #17383D;
+  --ctos-text-secondary: #607477;
+  --ctos-text-muted: #607477;
+  --ctos-shadow-sm: 0 2px 8px rgba(23,56,61,.05);
+  --ctos-shadow-md: 0 8px 24px rgba(23,56,61,.08);
   color: #17383D;
   background: #FFF8EF;
 }
@@ -220,3 +234,81 @@
 .patient-chat-page .assistant-composer textarea::placeholder { color: #607477; }
 .patient-chat-page .assistant-composer > button { color: #fff; background: #075B5B; }
 .patient-chat-page .assistant-composer > button:hover:not(:disabled) { background: #043D40; }
+
+/* Incoming modular dashboard and operations views use their own component
+   classes. Keep their surfaces aligned with the authenticated palette. */
+.portal .ctos-patient-dashboard,
+.portal .ctos-research-dashboard,
+.portal .ctos-clinical-operations,
+.portal .ctos-privacy-security { color: #17383D; }
+.portal .ctos-patient-hero,
+.portal .ctos-research-hero { border: 1px solid #DDE7E4; color: #17383D; background: linear-gradient(120deg, #E8D6BE, #FFF8EF 75%); box-shadow: 0 8px 24px rgba(23,56,61,.08); }
+.portal .ctos-patient-hero { background-image: linear-gradient(90deg, rgba(255,248,239,.97), rgba(255,248,239,.91) 55%, rgba(232,214,190,.72)), url('/assets/medical-stethoscope.jpg'); background-position: center, right 40%; background-size: 100% 100%, cover; }
+.portal .ctos-patient-hero h1,
+.portal .ctos-patient-hero p,
+.portal .ctos-research-hero h1,
+.portal .ctos-research-hero p,
+.portal .ctos-research-hero-copy,
+.portal .ctos-patient-hero .ctos-hero-identity strong { color: #17383D; }
+.portal .ctos-hero-eyebrow,
+.portal .ctos-research-eyebrow,
+.portal .ctos-research-hero .ctos-research-scope { color: #075B5B; }
+.portal .ctos-hero-identity,
+.portal .ctos-research-identity { border-color: #DDE7E4; color: #17383D; background: rgba(255,255,255,.8); }
+.portal .ctos-hero-avatar,
+.portal .ctos-research-org-icon,
+.portal .ctos-action-icon,
+.portal .ctos-stat-icon,
+.portal .ctos-governance-icon { color: #075B5B; background: #DCEFEB; }
+.portal .ctos-hero-button,
+.portal .ctos-patient-assistant button,
+.portal .ctos-primary-action,
+.portal .ctos-research-review-button,
+.portal .ctos-research-request-button { border-color: #075B5B; color: #fff; background: #075B5B; }
+.portal .ctos-hero-button:hover,
+.portal .ctos-patient-assistant button:hover,
+.portal .ctos-primary-action:hover,
+.portal .ctos-research-review-button:hover,
+.portal .ctos-research-request-button:hover { border-color: #043D40; background: #043D40; }
+.portal .ctos-patient-panel,
+.portal .ctos-research-panel,
+.portal .ctos-stat-card,
+.portal .ctos-operations-card,
+.portal .ctos-security-panel,
+.portal .ctos-security-card,
+.portal .ctos-analytics-card { border-color: #DDE7E4; color: #17383D; background: #fff; box-shadow: 0 8px 24px rgba(23,56,61,.06); }
+.portal .ctos-patient-panel h2,
+.portal .ctos-research-panel h2,
+.portal .ctos-stat-value,
+.portal .ctos-stat-label,
+.portal .ctos-action-copy strong,
+.portal .ctos-record-copy strong,
+.portal .ctos-research-action-copy strong { color: #17383D; }
+.portal .ctos-patient-panel p,
+.portal .ctos-stat-description,
+.portal .ctos-action-copy small,
+.portal .ctos-record-copy small,
+.portal .ctos-research-action-copy small { color: #607477; }
+.portal .ctos-patient-action,
+.portal .ctos-research-operation,
+.portal .ctos-patient-record,
+.portal .ctos-research-table-wrap,
+.portal .ctos-security-item { border-color: #DDE7E4; background: #fff; }
+.portal .ctos-patient-action:hover,
+.portal .ctos-research-operation:hover { border-color: #9DC7C1; background: #FFF8EF; }
+.portal .ctos-journey-number,
+.portal .ctos-assistant-symbol,
+.portal .ctos-research-action-icon { border-color: #B9D4CF; color: #075B5B; background: #DCEFEB; }
+.portal .ctos-patient-assistant,
+.portal .ctos-patient-safety,
+.portal .ctos-research-governance,
+.portal .ctos-research-queue-summary { border-color: #DDE7E4; color: #17383D; background: linear-gradient(110deg, #E8D6BE, #FFF8EF); }
+.portal .ctos-text-action,
+.portal .ctos-record-button,
+.portal .ctos-hero-identity button { color: #075B5B; }
+.portal .ctos-research-table th { color: #17383D; background: #DCEFEB; }
+.portal .ctos-research-table td,
+.portal .ctos-research-table tbody tr:last-child td { border-color: #DDE7E4; }
+.portal .ctos-page-loading { color: #075B5B; }
+.portal .portal-page-loading { min-height: 240px; display: grid; place-items: center; padding: 24px; color: #075B5B; text-align: center; }
+.portal .portal-page-loading p { color: #607477; }

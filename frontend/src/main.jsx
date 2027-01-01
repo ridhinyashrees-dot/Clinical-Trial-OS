@@ -1,7 +1,8 @@
-import React, { Component, useEffect, useState, useRef } from 'react';
+import React, { Component, Suspense, lazy, useEffect, useState, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   Activity,
+  BarChart3,
   ArrowLeft,
   ArrowRight,
   Bell,
@@ -35,6 +36,8 @@ import './landing-video.css';
 import './auth-page.css';
 import './patient-dashboard.css';
 import './dashboard-theme.css';
+import './styles/tokens.css';
+import { canNavigate } from './layouts/navigation';
 import AdminRequestAssistant from './AdminRequestAssistant';
 import PatientRequestAssistant from './PatientRequestAssistant';
 import PatientProfile from './PatientProfile';
@@ -51,6 +54,23 @@ import ApprovedPatients from './ApprovedPatients';
 import FollowUpTasks from './FollowUpTasks';
 import PatientCommunication from './PatientCommunication';
 import AccountSettings from './AccountSettings';
+
+const PrivacySecurityCenter = lazy(() => import('./components/security/PrivacySecurityCenter'));
+const PatientDashboard = lazy(() => import('./dashboards/PatientDashboard'));
+const ResearchDashboard = lazy(() => import('./dashboards/ResearchDashboard'));
+const ClinicalOperationsCenter = lazy(() => import('./dashboards/ClinicalOperationsCenter'));
+
+function PageLoading() {
+  return (
+    <div role="status" aria-busy="true" className="portal-page-loading">
+      <div>
+        <FlaskConical size={36} />
+        <h3>Loading workspace</h3>
+        <p>Preparing your clinical workspace...</p>
+      </div>
+    </div>
+  );
+}
 
 const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
 
@@ -81,6 +101,7 @@ const icons = [Activity, User, FileText, MessageCircle, FlaskConical];
 
 const patientNavIcons = {
   Overview: LayoutDashboard,
+  'Analytics & Work Queue': BarChart3,
   Profile: UserRound,
   'Medical records': FileText,
   'Scans & reports': ClipboardList,
@@ -106,6 +127,7 @@ const patientNavLabels = {
 };
 const patientSectionHeadings = {
   Overview: 'OVERVIEW',
+  'Analytics & Work Queue': 'WORKSPACE',
   'Clinical trials': 'DISCOVER',
   Profile: 'MY HEALTH',
   'My applications': 'MY ACTIVITY',
@@ -1124,6 +1146,35 @@ async function synchronizeScreening() {
   }
 
   const isPatient = user.role === 'patient';
+  function handleNavigation(label) {
+    setError('');
+    setSuccess('');
+
+    if (!canNavigate(user?.role, label)) {
+      setError('This page is not available for your current role.');
+      return;
+    }
+    if (label === 'Overview') {
+      setPage(isPatient ? 'patient' : 'admin');
+      refresh();
+      return;
+    }
+    if (label === 'AI assistant') {
+      if (isPatient) openChat(null, 'GENERAL');
+      else {
+        setPage('New applications');
+        setSuccess('Select a patient application to access the research assistant.');
+      }
+      return;
+    }
+    if (label === 'Clinical trials') {
+      setTrials([]);
+      setHasSearched(false);
+      setPage('discover');
+      return;
+    }
+    setPage(label);
+  }
   const patientRecord = data.patient || null;
   const patientApplications = Array.isArray(data.applications)
     ? data.applications
@@ -1222,6 +1273,7 @@ async function synchronizeScreening() {
   const nav = isPatient
     ? [
         'Overview',
+        'Analytics & Work Queue',
         'Clinical trials',
         'AI Discovery',
         'Profile',
@@ -1233,6 +1285,7 @@ async function synchronizeScreening() {
         'AI assistant',
         'Care team messages',
         'Documents',
+        'Privacy & Security',
         'Settings'
       ]
     : [
@@ -1246,6 +1299,9 @@ async function synchronizeScreening() {
         'Follow-up tasks',
         'Patient communication',
         'AI assistant',
+        'Analytics & Work Queue',
+        'Research Dashboard',
+        'Privacy & Security',
         'Settings'
       ];
 
@@ -1966,28 +2022,7 @@ async function synchronizeScreening() {
                 }`}
                 onClick={() => {
                   setMobileNavOpen(false);
-                  if (
-  label === 'AI assistant' 
-) {
-  if (isPatient) {
-    openChat(null, 'GENERAL');
-  } else {
-    setPage('admin');
-    setError(
-      'Select a patient from Applications for review and click Message.'
-    );
-  }
-                } else if (label === 'Clinical trials' || label === 'AI Discovery') {
-                    setError('');
-                    setSuccess('');
-                    setTrials([]);
-                    setHasSearched(false);
-                    setPage('discover');
-                  } else if (label === 'Overview') {
-                    setPage(isPatient ? 'patient' : 'admin');
-                  } else {
-                    setPage(label);
-                  }
+                  handleNavigation(label);
                 }}
               >
                 <Icon size={17} />
@@ -2350,10 +2385,46 @@ async function synchronizeScreening() {
               </section>
                     </>
           ) : null}
+          <Suspense fallback={<PageLoading />}>
+            {isPatient && page === 'Analytics & Work Queue' ? (
+              <PatientDashboard
+                user={user}
+                data={data}
+                onNavigate={handleNavigation}
+                onOpenAssistant={() => openChat(null, 'GENERAL')}
+                onOpenRequests={() => setShowPatientRequests(true)}
+                chatLoading={chatLoading}
+              />
+            ) : !isPatient && page === 'Research Dashboard' ? (
+              <ResearchDashboard
+                user={user}
+                data={data}
+                onNavigate={handleNavigation}
+                onOpenRequests={setSelectedRequestApplication}
+              />
+            ) : !isPatient && page === 'Analytics & Work Queue' ? (
+              <ClinicalOperationsCenter
+                user={user}
+                token={token}
+                api={api}
+                onNavigate={handleNavigation}
+              />
+            ) : page === 'Privacy & Security' ? (
+              <PrivacySecurityCenter
+                user={user}
+                token={token}
+                api={api}
+                onNavigate={handleNavigation}
+              />
+            ) : null}
+          </Suspense>
           {page !== 'discover' &&
             page !== 'patient' &&
             page !== 'admin' &&
-            page !== 'chat' && (
+            page !== 'chat' &&
+            page !== 'Analytics & Work Queue' &&
+            page !== 'Research Dashboard' &&
+            page !== 'Privacy & Security' && (
               <section className="content-card">
                 <div className="card-heading">
                   <div>

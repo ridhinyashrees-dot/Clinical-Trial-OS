@@ -71,11 +71,52 @@ _MALE = re.compile(r"\b(male|man|men|boy|he|his|him|paiyan|aan)\b|ஆண்", re
 
 
 def sex_in(text: str) -> str | None:
-    f, m = bool(_FEMALE.search(text)), bool(_MALE.search(text))
-    if f and not m:
+    """Recognize gender statements and explicit corrections."""
+
+    correction = re.search(
+        r"\bnot\s+(?:a\s+)?(female|male)"
+        r"[\s,.;-]+"
+        r"(?:(?:but|actually|rather)\s+)?"
+        r"(?:(?:i\s+am|i['’]m)\s+)?"
+        r"(?:a\s+)?(female|male)\b",
+        text,
+        re.IGNORECASE,
+    )
+
+    if correction:
+        old, new = (
+            value.casefold()
+            for value in correction.groups()
+        )
+
+        if old != new:
+            return new
+
+        return None
+
+    female = bool(_FEMALE.search(text))
+    male = bool(_MALE.search(text))
+
+    if female and not male:
+        if re.search(
+            r"\bnot\s+(?:a\s+)?(?:female|woman|girl)\b",
+            text,
+            re.IGNORECASE,
+        ):
+            return None
+
         return "female"
-    if m and not f:
+
+    if male and not female:
+        if re.search(
+            r"\bnot\s+(?:a\s+)?(?:male|man|boy)\b",
+            text,
+            re.IGNORECASE,
+        ):
+            return None
+
         return "male"
+
     return None
 
 
@@ -96,12 +137,57 @@ def _trial_reference(text: str) -> str | None:
     m = TRIAL_ID.search(text)
     if m:
         return m.group(0).upper()
+    explicit = re.search(r"(?<!\w)#([1-9][0-9]*)\b", text)
+    if explicit:
+        return f"#{int(explicit.group(1))}"
     m = re.search(r"\b(first|second|third|1st|2nd|3rd)\s+(?:one|trial|study)\b|\b(?:trial|study|number)\s*#?\s*([1-9])\b", text, re.I)
     if m:
         n = _ORDINAL.get((m.group(1) or "").casefold()) or int(m.group(2))
         return f"#{n}"
     return None
 
+
+
+def _corrected_age(text: str) -> int | None:
+    """Prefer the explicit replacement in an unambiguous age correction."""
+    for pattern in (
+        r"\b(?:my\s+)?age\s*(?:is|:|=)\s*(\d{1,3})\s*,?\s*(?:not|instead of)\s*\d{1,3}\b",
+        r"\b(?:correction\s*:\s*|actually\s*,?\s*)(?:my\s+age\s+is|i\s+am|i'm)\s+(\d{1,3})\b",
+        r"\b(?:correct|change|update)\s+my\s+age\s+(?:from\s+\d{1,3}\s+)?to\s+(\d{1,3})\b",
+    ):
+        match = re.search(pattern, text.translate(_TAMIL_DIGITS), re.I)
+        if match:
+            return int(match.group(1))
+    return None
+
+
+def _request_only(text: str) -> bool:
+    """Conservative guard for clearly interrogative or discovery-only turns."""
+    return bool(re.search(
+        r"^\s*(?:what|why|how|where|when|which|can|could|is|are|does|do|explain|tell me|find|show|list|search|recommend)\b"
+        r"|\b(?:suitable trial|trial edhu|trial enna)\b.*\b(?:sollunga|sollu)\b",
+        text, re.I)) and not bool(re.search(
+        r"\b(?:my age is|i am|i'm|i have|i take|i currently take|i was diagnosed with)\b", text, re.I))
+
+
+def _negated_disease(text: str, disease: str | None) -> bool:
+    if not disease or disease not in DISEASE_SYNONYMS:
+        return False
+    return any(re.search(r"\b(?:do not have|don't have|does not have|no|not|never had|negative for)\s+(?:any\s+)?" + re.escape(word) + r"(?!\w)", text, re.I)
+               for word in DISEASE_SYNONYMS[disease])
+
+
+def _guard_update(update: Update, text: str) -> Update:
+    if _request_only(text):
+        return Update(intent="question", trial_reference=update.trial_reference,
+                      urgent_symptoms=update.urgent_symptoms)
+    if _negated_disease(text, update.disease):
+        update.disease = None
+    corrected = _corrected_age(text)
+    if corrected is not None:
+        update.age = corrected
+        update.intent = "provide_info"
+    return update
 
 def _answer_for(token: str) -> str | None:
     token = token.strip().casefold()
@@ -122,6 +208,7 @@ def rule_extract(text: str, pending: list[PendingQuestion] | None = None) -> Upd
     months_only = re.search(r"\d+\s*(?:months?|mos?)\b", plain, re.I) and not re.search(r"year|yrs?|வயது|vayasu|vayathu", plain, re.I)
     if not months_only:
         for pattern in (
+            r"\b(\d{1,3})\s*[-–—]\s*years?\s*[-–—]\s*old\b",
             r"(\d{1,3})\s*(?:years?|yrs?|y/?o\b|வயது|வயசு|vayasu|vayathu|vayadhu)",
             r"(?:வயது|வயசு|vayasu|vayathu|vayadhu)\s*(?:is|:|-)?\s*(\d{1,3})",
             r"\bage\s*(?:is|:|-)?\s*(\d{1,3})",
@@ -219,7 +306,7 @@ def rule_extract(text: str, pending: list[PendingQuestion] | None = None) -> Upd
         update.intent = "provide_info"
     else:
         update.intent = "other"
-    return update
+    return _guard_update(update, plain)
 
 
 def ground(update: Update, text: str, pending: list[PendingQuestion] | None = None) -> Update:
@@ -255,13 +342,15 @@ def ground(update: Update, text: str, pending: list[PendingQuestion] | None = No
     out.city = update.city if update.city and normalise(update.city) in plain else None
     out.state = update.state if update.state and normalise(update.state) in plain else None
     ref = update.trial_reference
-    out.trial_reference = ref if ref and (ref.upper() in text.upper() or ref.startswith("#")) else None
-    return out
+    out.trial_reference = _trial_reference(text)
+    return _guard_update(out, text)
 
 
 def merge_fallback(primary: Update, rules: Update) -> Update:
     """Use rule-based values where the model returned nothing (age/sex/disease/refs)."""
     out = primary.model_copy(deep=True)
+    if rules.trial_reference is not None:
+        out.trial_reference = rules.trial_reference
     for name in ("age", "sex", "disease", "trial_reference"):
         if getattr(out, name) is None and getattr(rules, name) is not None:
             setattr(out, name, getattr(rules, name))

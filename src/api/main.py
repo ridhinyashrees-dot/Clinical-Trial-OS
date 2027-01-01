@@ -27,6 +27,7 @@ from database.mongodb import get_database
 from .repositories import MongoStore
 from .security import hash_password, read_token, sign_token, verify_password
 from .agent3_state import encode_state, decode_state
+from .medical_context import get_patient_medical_context
 from agent3.schemas import Language
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -216,6 +217,18 @@ def patient_for(user, store):
     patient=store.get('patients','user_id',user['user_id'])
     if not patient: raise HTTPException(404,'Patient profile not found.')
     return patient
+
+def medical_record_context(user):
+    if user["role"] != "patient":
+        raise HTTPException(
+            status_code=403,
+            detail="Patient access required."
+        )
+
+    store = store_factory()
+    patient = patient_for(user, store)
+
+    return store, patient["patient_id"]
 
 def admin_can_access(admin, trial_id):
     if admin['role']!='admin' or trial_id not in admin.get('authorized_trials',[]): raise HTTPException(403,'No access to this trial.')
@@ -942,18 +955,41 @@ def post_message(conversation_id:str,body:MessageIn,user=Depends(current_user)):
 
     backend = (
         GeminiBackend()
-        if os.getenv("AGENT3_USE_GEMINI", "0") == "1"
+        if (
+            os.getenv("AGENT3_USE_GEMINI", "0") == "1"
+            and os.getenv("AGENT3_SYNTHETIC_DEMO", "0") == "1"
+        )
         else None
     )
+
+    medical_context = None
+
+    patient = patient_for(user, store)
+
+    if (
+        patient["patient_id"] != conv["patient_id"]
+        or state.patient_id != patient["patient_id"]
+    ):
+        raise HTTPException(
+            status_code=403,
+            detail="Patient context mismatch."
+        )
+
+    if conv["trial_id"] == "GENERAL":
+        medical_context = get_patient_medical_context(
+            store,
+            patient["patient_id"]
+        )
 
     agent = PatientCommunicationAgent(
         repo=trial_repo(),
         backend=backend,
-        patient_id=conv['patient_id']
+        patient_id=conv["patient_id"],
+        medical_context=medical_context,
     )
 
     agent.state = state
-    reply=agent.handle(body.message)
+    reply = agent.handle(body.message)
     timestamp=store.now(); user_message={'message_id':store.new_id('MSG'),'sender_role':'patient','sender_id':user['user_id'],'patient_id':conv['patient_id'],'trial_id':conv['trial_id'],'conversation_id':conversation_id,'text':body.message,'created_at':timestamp,'kind':'patient_message'}
     agent_message={'message_id':store.new_id('MSG'),'sender_role':'agent3','sender_id':'agent3','patient_id':conv['patient_id'],'trial_id':conv['trial_id'],'conversation_id':conversation_id,'text':reply.message,'created_at':timestamp,'kind':'agent_response','status':reply.status}
     store.append('conversations',{'conversation_id':conversation_id},'messages',user_message); store.append('conversations',{'conversation_id':conversation_id},'messages',agent_message)

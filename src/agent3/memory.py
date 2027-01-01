@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from math import isfinite
 
 from agent2.schemas import PatientInfo
 
@@ -36,7 +37,7 @@ def _resolve_lab(state: ConversationState, lab: LabUpdate) -> tuple[str, str] | 
         scored = sorted(((len(hint & set(normalise(p).split())), p) for p in candidates), reverse=True)
         if scored and scored[0][0] > 0 and (len(scored) == 1 or scored[0][0] > scored[1][0]):
             param = scored[0][1]
-    if param is None and len(pending_labs) == 1:
+    if param is None and not lab.name and len(pending_labs) == 1:
         param = next(iter(pending_labs))
     if param is None:
         return None
@@ -65,6 +66,7 @@ def apply_update(state: ConversationState, update: Update) -> ChangeSet:
                 changes.previous["sex"] = state.sex
             state.sex = sex
             changes.structured.append("sex")
+        state.sex_skipped = False
         state.answered.add("sex")
 
     if update.disease:
@@ -77,13 +79,19 @@ def apply_update(state: ConversationState, update: Update) -> ChangeSet:
             state.disease = canon
             changes.structured.append("disease")
 
-    if update.medications or update.no_medications:
+    if (update.medications or update.no_medications) and not (update.medications and update.no_medications):
         before = (sorted(m.casefold() for m in state.medications), state.medication_history_complete)
         if update.no_medications:
             state.medications = []
         else:
             known = {m.casefold() for m in state.medications}
-            state.medications += [m for m in update.medications if m.casefold() not in known]
+            for medication in update.medications:
+                medication = medication.strip()
+                if medication and medication.casefold() not in known:
+                    state.medications.append(medication)
+                    known.add(medication.casefold())
+            if sorted(m.casefold() for m in state.medications) != before[0]:
+                state.medication_history_complete = None
         if update.medication_history_complete is not None:
             state.medication_history_complete = update.medication_history_complete
         if (sorted(m.casefold() for m in state.medications), state.medication_history_complete) != before:
@@ -91,6 +99,9 @@ def apply_update(state: ConversationState, update: Update) -> ChangeSet:
         state.answered.add("medications")
 
     for lab in update.labs:
+        if not isfinite(lab.value):
+            changes.ambiguous_lab = True
+            continue
         resolved = _resolve_lab(state, lab)
         if resolved is None:
             changes.ambiguous_lab = True

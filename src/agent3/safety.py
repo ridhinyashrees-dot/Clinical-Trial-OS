@@ -65,11 +65,67 @@ _NEGATIVE = re.compile(
 )
 
 
-def reply_is_safe(text: str, allowed_trial_ids: set[str], any_ineligible: bool) -> bool:
-    """Reject model wording that decides eligibility or names trials we did not show."""
+def reply_is_safe(
+    text: str,
+    allowed_trial_ids: set[str],
+    any_ineligible: bool,
+) -> bool:
+    """Reject unsupported trial IDs and unsafe clinical claims."""
+
+    if not isinstance(text, str) or not text.strip():
+        return False
+
     if _POSITIVE.search(text):
         return False
+
     if _NEGATIVE.search(text) and not any_ineligible:
         return False
-    found = {x.upper() for x in TRIAL_ID.findall(text)}
-    return found <= {x.upper() for x in allowed_trial_ids}
+
+    unsafe_claims = (
+        r"\byou(?:\s+are|'re)\s+"
+        r"(?:fully|clinically|officially|automatically)\s+eligible\b",
+
+        r"\b(?:i have|i've|we have|we've)\s+"
+        r"(?:enrolled|registered|approved|accepted)\s+you\b",
+
+        r"\byour\s+(?:enrollment|eligibility)\s+"
+        r"(?:is|has been)\s+(?:confirmed|approved|guaranteed)\b",
+
+        r"\b(?:no|without)\s+(?:doctor|clinical|medical)\s+"
+        r"(?:approval|review)\s+(?:is\s+)?(?:needed|required)\b",
+    )
+
+    for pattern in unsafe_claims:
+        if re.search(pattern, text, re.IGNORECASE):
+            return False
+
+    allowed = {
+        trial_id.upper()
+        for trial_id in allowed_trial_ids
+    }
+
+    # Detect both valid-looking and malformed synthetic IDs.
+    found = {
+        trial_id.upper()
+        for trial_id in re.findall(
+            r"\bSYN-TR-[A-Z0-9-]+\b",
+            text,
+            re.IGNORECASE,
+        )
+    }
+
+    if not found.issubset(allowed):
+        return False
+
+    # Our prototype uses synthetic trial IDs only.
+    external_ids = re.search(
+        r"\bNCT\d{8}\b"
+        r"|\bCTRI/\d{4}/\d{2}/\d+\b",
+        text,
+        re.IGNORECASE,
+    )
+
+    if external_ids:
+        return False
+
+    return True

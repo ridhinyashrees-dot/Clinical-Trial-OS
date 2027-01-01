@@ -102,6 +102,8 @@ class ConversationState:
     history: list[tuple[str, str]] = field(default_factory=list)
     report: PipelineReport | None = None
     manual_questions_asked: int = 0
+    displayed_trial_ids: list[str] | None = None
+    pending_medication_confirmation: str | None = None
 
 
 @dataclass
