@@ -2,18 +2,39 @@ import React, { Component, useEffect, useState, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   Activity,
+  ArrowLeft,
   ArrowRight,
+  Bell,
+  Bot,
+  CalendarDays,
   CheckCircle,
+  ClipboardCheck,
+  ClipboardList,
+  Eye,
+  EyeOff,
+  Mail,
   FileText,
   FlaskConical,
+  FolderKanban,
+  LayoutDashboard,
+  LockKeyhole,
   LogOut,
   MessageCircle,
+  Menu,
+  Search,
+  Send,
+  Settings,
   ShieldCheck,
   Upload,
   User,
+  UserRound,
   Users
 } from 'lucide-react';
 import './style.css';
+import './landing-video.css';
+import './auth-page.css';
+import './patient-dashboard.css';
+import './dashboard-theme.css';
 import AdminRequestAssistant from './AdminRequestAssistant';
 import PatientRequestAssistant from './PatientRequestAssistant';
 import PatientProfile from './PatientProfile';
@@ -58,15 +79,155 @@ async function api(path, { token, ...options } = {}) {
 
 const icons = [Activity, User, FileText, MessageCircle, FlaskConical];
 
+const patientNavIcons = {
+  Overview: LayoutDashboard,
+  Profile: UserRound,
+  'Medical records': FileText,
+  'Scans & reports': ClipboardList,
+  Medications: Activity,
+  Appointments: CalendarDays,
+  'Clinical trials': Search,
+  'AI Discovery': Search,
+  'My applications': ClipboardCheck,
+  Documents: FolderKanban,
+  'Care team messages': MessageCircle,
+  'AI assistant': Bot,
+  Settings
+};
+const patientNavLabels = {
+  Overview: 'Dashboard',
+  'Clinical trials': 'Clinical Trials',
+  'AI Discovery': 'AI Discovery',
+  'Medical records': 'Medical Records',
+  'Scans & reports': 'Scans & Reports',
+  'My applications': 'Applications',
+  'Care team messages': 'Care Team Messages',
+  'AI assistant': 'Research Assistant'
+};
+const patientSectionHeadings = {
+  Overview: 'OVERVIEW',
+  'Clinical trials': 'DISCOVER',
+  Profile: 'MY HEALTH',
+  'My applications': 'MY ACTIVITY',
+  'AI assistant': 'COMMUNICATION',
+  Documents: 'ACCOUNT'
+};
+
+function maskPatientId(value) {
+  if (!value) return '';
+  const patientId = String(value);
+  const prefix = patientId.includes('-') ? patientId.split('-')[0] : 'PAT';
+  return `${prefix}-••••••••-${patientId.slice(-4)}`;
+}
+
+let initializedGoogleClientId = '';
+let activeGoogleCredentialHandler = null;
+
+function GoogleIdentityButton({ onCredential, onUnavailable }) {
+  const hostRef = useRef(null);
+  const latestCallbackRef = useRef(onCredential);
+  const latestUnavailableRef = useRef(onUnavailable);
+  latestCallbackRef.current = onCredential;
+  latestUnavailableRef.current = onUnavailable;
+
+  useEffect(() => {
+    const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+    if (!clientId) {
+      latestUnavailableRef.current?.(
+        'Google sign-in is not configured. Set VITE_GOOGLE_CLIENT_ID in frontend/.env.'
+      );
+      return;
+    }
+
+    let cancelled = false;
+    let timer;
+    let observer;
+    let renderedWidth = 0;
+    const dispatchCredential = response =>
+      latestCallbackRef.current?.(response);
+    activeGoogleCredentialHandler = dispatchCredential;
+
+    const renderButton = () => {
+      const host = hostRef.current;
+      const gis = window.google?.accounts?.id;
+      if (cancelled || !host || !gis) return;
+
+      if (initializedGoogleClientId !== clientId) {
+        gis.initialize({
+          client_id: clientId,
+          callback: response => activeGoogleCredentialHandler?.(response)
+        });
+        initializedGoogleClientId = clientId;
+      }
+
+      const width = Math.max(
+        200,
+        Math.min(340, Math.floor(host.getBoundingClientRect().width))
+      );
+      if (width === renderedWidth && host.childElementCount > 0) return;
+      renderedWidth = width;
+      host.replaceChildren();
+      gis.renderButton(host, {
+        type: 'standard',
+        theme: 'outline',
+        size: 'large',
+        text: 'continue_with',
+        shape: 'rectangular',
+        width
+      });
+    };
+
+    let attempts = 0;
+    const waitForGoogle = () => {
+      if (cancelled) return;
+      if (window.google?.accounts?.id) {
+        renderButton();
+        if (window.ResizeObserver && hostRef.current) {
+          observer = new ResizeObserver(() => renderButton());
+          observer.observe(hostRef.current);
+        }
+        return;
+      }
+      attempts += 1;
+      if (attempts >= 100) {
+        latestUnavailableRef.current?.(
+          'Google sign-in could not load. Check your connection and try again.'
+        );
+        return;
+      }
+      timer = window.setTimeout(waitForGoogle, 100);
+    };
+
+    waitForGoogle();
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+      observer?.disconnect();
+      if (activeGoogleCredentialHandler === dispatchCredential) {
+        activeGoogleCredentialHandler = null;
+      }
+      hostRef.current?.replaceChildren();
+    };
+  }, []);
+
+  return <div ref={hostRef} className="google-signin-button" />;
+}
+
 function App() {
+  const googleCredentialRef = useRef('');
   const [token, setToken] = useState(localStorage.getItem('ctos-token') || '');
   const [user, setUser] = useState(null);
   const [page, setPage] = useState('home');
   const [role, setRole] = useState('patient');
   const [data, setData] = useState({});
+  const [notificationItems, setNotificationItems] = useState([]);
+  const [showPatientId, setShowPatientId] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const [busy, setBusy] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [googleProfile, setGoogleProfile] = useState(null);
+  const [googleDetails, setGoogleDetails] = useState({ full_name: '', age: '', gender: '', phone: '' });
   const [disease, setDisease] = useState('');
   const [trials, setTrials] = useState([]);
   const [hasSearched, setHasSearched] = useState(false);
@@ -75,6 +236,9 @@ function App() {
   const [message, setMessage] = useState('');
   const [chatLoading, setChatLoading] = useState(false);
   const [sending, setSending] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [showAllActivity, setShowAllActivity] = useState(false);
   const [screeningSyncing, setScreeningSyncing] =
   useState(false);
   const [sessionStart, setSessionStart] = useState(0);
@@ -100,6 +264,35 @@ useEffect(() => {
     box.scrollTop = showHistory ? 0 : box.scrollHeight;
   }
 }, [messages, page, showHistory, chatLoading]);
+
+  useEffect(() => {
+    if (page === 'login' || page === 'register') {
+      window.scrollTo(0, 0);
+    }
+  }, [page]);
+
+  useEffect(() => {
+    if (page !== 'home') return;
+    const cards = [...document.querySelectorAll('.feature-card')];
+    if (!cards.length) return;
+
+    if (!('IntersectionObserver' in window)) {
+      cards.forEach(card => card.classList.add('is-visible'));
+      return;
+    }
+
+    cards.forEach(card => card.classList.add('motion-ready'));
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.16 });
+    cards.forEach(card => observer.observe(card));
+
+    return () => observer.disconnect();
+  }, [page]);
   useEffect(() => {
     if (token) {
       api('/auth/me', { token })
@@ -113,6 +306,82 @@ useEffect(() => {
         });
     }
   }, []);
+
+  async function handleGoogleCredential({ credential }) {
+    if (!credential) {
+      setError('Google sign-in did not return valid credentials.');
+      return;
+    }
+    googleCredentialRef.current = credential;
+    setError('');
+    setBusy(true);
+    try {
+      const result = await api('/auth/google', {
+        method: 'POST',
+        body: JSON.stringify({ credential, role })
+      });
+      if (result.needs_profile) {
+        setGoogleProfile(result);
+        setGoogleDetails({ full_name: result.full_name || '', age: '', gender: '', phone: '' });
+      } else {
+        await finishGoogleSignIn(result);
+      }
+    } catch (e) {
+      setError(e.message || 'Google authentication failed.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function finishGoogleSignIn(result) {
+    localStorage.setItem('ctos-token', result.access_token);
+    setToken(result.access_token);
+    const current = await api('/auth/me', { token: result.access_token });
+    setUser(current);
+    setGoogleProfile(null);
+    setPage(current.role);
+  }
+
+  async function completeGoogleRegistration() {
+    setError('');
+    setBusy(true);
+    try {
+      const result = await api('/auth/google', {
+        method: 'POST',
+        body: JSON.stringify({
+          credential: googleCredentialRef.current,
+          role: 'patient',
+          full_name: googleDetails.full_name,
+          age: Number(googleDetails.age),
+          gender: googleDetails.gender || null,
+          phone: googleDetails.phone
+        })
+      });
+      if (result.needs_profile) {
+        setError('Please provide your age and phone number to finish registration.');
+        return;
+      }
+      await finishGoogleSignIn(result);
+    } catch (e) {
+      setError(e.message || 'Google registration failed.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function navigateLandingSection(sectionId) {
+    setPage('home');
+    if (sectionId) {
+      window.setTimeout(() => {
+        document.getElementById(sectionId)?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }, 60);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
 
   async function refresh() {
     if (!user) return;
@@ -210,6 +479,8 @@ function logout() {
   setToken('');
   setUser(null);
   setData({});
+  setNotificationItems([]);
+  setShowPatientId(false);
   setConv(null);
   setMessages([]);
   setMessage('');
@@ -344,8 +615,8 @@ if (user.role === 'patient' && trial === 'GENERAL') {
   }
 }
 
-async function send() {
-  const text = message.trim();
+async function send(messageOverride) {
+  const text = (messageOverride ?? message).trim();
 
   if (!text || sending || chatLoading) return;
 
@@ -489,41 +760,68 @@ async function synchronizeScreening() {
   // Landing page and authentication
   if (!user && ['home', 'login', 'register'].includes(page)) {
     return (
-      <main className="landing">
-        <header className="landing-nav">
-          <a className="brand">
-            <span className="brand-mark">
-              <FlaskConical />
-            </span>
-            <b>Clinical-Trial-OS</b>
-          </a>
+      <main className={`landing${page === 'home' ? ' landing-home' : ' auth-page'}`}>
+        {page === 'home' ? (
+          <header className="landing-nav">
+            <a className="brand">
+              <span className="brand-mark project-logo">
+                <img src="/assets/clinical-trial-os-logo.jpg" alt="" />
+              </span>
+              <b>Clinical-Trial-OS</b>
+            </a>
+            <div>
+              <button
+                className="link-button"
+                onClick={() => {
+                  setRole('patient');
+                  setPage('login');
+                }}
+              >
+                Patient login
+              </button>
 
-          <div>
-            <button
-              className="link-button"
-              onClick={() => {
-                setRole('patient');
-                setPage('login');
-              }}
-            >
-              Patient login
+              <button
+                className="outline-button"
+                onClick={() => {
+                  setRole('admin');
+                  setPage('login');
+                }}
+              >
+                Administrator login
+              </button>
+            </div>
+          </header>
+        ) : (
+          <header className="auth-topbar">
+            <a className="brand" href="#home" onClick={event => { event.preventDefault(); setPage('home'); }}>
+              <span className="brand-mark project-logo">
+                <img src="/assets/clinical-trial-os-logo.jpg" alt="" />
+              </span>
+              <b>Clinical-Trial-OS</b>
+            </a>
+            <button type="button" className="auth-back-home" onClick={() => setPage('home')}>
+              <ArrowLeft size={17} /> Back to Home
             </button>
-
-            <button
-              className="outline-button"
-              onClick={() => {
-                setRole('admin');
-                setPage('login');
-              }}
-            >
-              Administrator login
-            </button>
-          </div>
-        </header>
+          </header>
+        )}
 
         {page === 'home' ? (
           <>
-            <section className="hero">
+            <section className="hero hero-video-background">
+              <video
+                className="hero-video"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-hidden="true"
+                tabIndex={-1}
+              >
+                <source src="/landing-background.mp4" type="video/mp4" />
+              </video>
+              <div className="hero-video-overlay" aria-hidden="true" />
+
               <div className="hero-copy">
                 <span className="badge">
                   A clearer path to clinical research
@@ -568,30 +866,9 @@ async function synchronizeScreening() {
                 </small>
               </div>
 
-              <div className="hero-art">
-                <div className="orbit orbit-one" />
-                <div className="orbit orbit-two" />
-
-                <div className="assistant">
-                  <MessageCircle size={54} />
-                  <i />
-                </div>
-
-                <div className="float-card card-a">
-                  <FlaskConical /> Trial discovery <b>Agent 1</b>
-                </div>
-
-                <div className="float-card card-b">
-                  <CheckCircle /> Human-led review
-                </div>
-
-                <div className="art-caption">
-                  Your research journey, supported at every step.
-                </div>
-              </div>
             </section>
 
-            <section className="feature-section">
+            <section className="feature-section" id="about">
               <div className="section-intro">
                 <span className="eyebrow">ONE CONNECTED WORKFLOW</span>
                 <h2>Four agents. One thoughtful experience.</h2>
@@ -601,7 +878,7 @@ async function synchronizeScreening() {
                 </p>
               </div>
 
-              <div className="feature-grid">
+              <div className="feature-grid" id="services">
                 {[
                   [
                     FlaskConical,
@@ -636,7 +913,7 @@ async function synchronizeScreening() {
               </div>
             </section>
 
-            <footer className="landing-footer">
+            <footer className="landing-footer" id="contact">
               <b>Clinical-Trial-OS</b>
               <span>
                 Built to connect patients and research teams with clarity.
@@ -645,21 +922,23 @@ async function synchronizeScreening() {
             </footer>
           </>
         ) : (
-          <section className="auth-layout">
-            <div className="auth-aside">
-              <span className="badge">SECURE WORKSPACE</span>
-
-              <h1>
-                {page === 'register'
-                  ? 'Start your account'
-                  : 'Welcome back'}
-              </h1>
-
-              <p>
-                {role === 'patient'
-                  ? 'Manage your trial applications and communicate with your research team.'
-                  : 'Access your authorized trial workspace. Administrator accounts require authorization.'}
-              </p>
+          <section className="auth-layout auth-split auth-model">
+            <div className="auth-aside auth-visual">
+              <div className="auth-brand-copy">
+                <span className="auth-eyebrow">PATIENT-CENTERED RESEARCH</span>
+                <h1>A clearer path to clinical research.</h1>
+                <p>Explore studies, understand your next steps, and stay connected with your care team.</p>
+              </div>
+              <img
+                className="auth-illustration"
+                src="/assets/login-illustration.jpg"
+                alt="Human and robotic hands working together around a digital heart"
+              />
+              <div className="auth-feature-list" aria-label="Platform features">
+                <span><Search size={17} /> Find Trials</span>
+                <span><ClipboardCheck size={17} /> Check Eligibility</span>
+                <span><MessageCircle size={17} /> Stay Connected</span>
+              </div>
             </div>
 
             <form className="auth-card" onSubmit={submitAuth}>
@@ -681,9 +960,11 @@ async function synchronizeScreening() {
                 </button>
               </div>
 
-              <h2>
-                {page === 'register' ? 'Create an account' : 'Sign in'}
-              </h2>
+              <div className="auth-card-heading">
+                <span className="auth-eyebrow">CLINICAL-TRIAL-OS</span>
+                <h2>{page === 'register' ? 'Create your account' : 'Welcome Back'}</h2>
+                <p>{page === 'register' ? 'Create your secure account to get started.' : 'Sign in to your Clinical-Trial-OS account.'}</p>
+              </div>
 
               {page === 'register' ? (
                 <>
@@ -741,27 +1022,42 @@ async function synchronizeScreening() {
 
               <label>
                 Email
-                <input
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  required
-                />
+                <span className="auth-email-wrap">
+                  <input
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    required
+                  />
+                  <Mail className="auth-field-icon" size={18} aria-hidden="true" />
+                </span>
               </label>
 
               <label>
                 Password
-                <input
-                  name="password"
-                  type="password"
-                  minLength="10"
-                  autoComplete={
-                    page === 'login'
-                      ? 'current-password'
-                      : 'new-password'
-                  }
-                  required
-                />
+                <span className="auth-password-wrap">
+                  <input
+                    name="password"
+                    type={showPassword ? 'text' : 'password'}
+                    minLength="10"
+                    autoComplete={
+                      page === 'login'
+                        ? 'current-password'
+                        : 'new-password'
+                    }
+                    required
+                  />
+                  <LockKeyhole className="auth-field-icon auth-lock-icon" size={18} aria-hidden="true" />
+                  <button
+                    className="password-visibility"
+                    type="button"
+                    onClick={() => setShowPassword(value => !value)}
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    aria-pressed={showPassword}
+                  >
+                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                  </button>
+                </span>
               </label>
 
               <button className="primary-button" disabled={busy}>
@@ -772,6 +1068,29 @@ async function synchronizeScreening() {
                     : 'Sign in'}
               </button>
 
+              {role === 'patient' && ['login', 'register'].includes(page) && (
+                <>
+                  <div className="auth-divider" aria-hidden="true"><span>OR</span></div>
+                  {googleProfile ? (
+                    <div className="google-profile">
+                      <p>Complete your patient profile for {googleProfile.email}.</p>
+                      <label>Full name<input required minLength="2" value={googleDetails.full_name} onChange={e => setGoogleDetails({ ...googleDetails, full_name: e.target.value })} /></label>
+                      <label>Age<input type="number" min="1" max="120" required value={googleDetails.age} onChange={e => setGoogleDetails({ ...googleDetails, age: e.target.value })} /></label>
+                      <label>Gender <span>(optional)</span><input value={googleDetails.gender} onChange={e => setGoogleDetails({ ...googleDetails, gender: e.target.value })} /></label>
+                      <label>Phone<input type="tel" minLength="5" required value={googleDetails.phone} onChange={e => setGoogleDetails({ ...googleDetails, phone: e.target.value })} /></label>
+                      <button type="button" className="google-complete-button" disabled={busy || googleDetails.full_name.trim().length < 2 || !googleDetails.age || googleDetails.phone.trim().length < 5} onClick={completeGoogleRegistration}>{busy ? 'Please wait…' : 'Complete patient registration'}</button>
+                    </div>
+                  ) : (
+                    <div className="google-signin-wrap">
+                      <GoogleIdentityButton
+                        onCredential={handleGoogleCredential}
+                        onUnavailable={setError}
+                      />
+                    </div>
+                  )}
+                </>
+              )}
+
               <button
                 className="link-button"
                 type="button"
@@ -780,7 +1099,7 @@ async function synchronizeScreening() {
                 }
               >
                 {page === 'login'
-                  ? 'New here? Create an account'
+                  ? "Don't have an account? Register"
                   : 'Already registered? Sign in'}
               </button>
             </form>
@@ -805,21 +1124,116 @@ async function synchronizeScreening() {
   }
 
   const isPatient = user.role === 'patient';
+  const patientRecord = data.patient || null;
+  const patientApplications = Array.isArray(data.applications)
+    ? data.applications
+    : [];
+  const hasCompleteProfile = Boolean(
+    patientRecord?.full_name &&
+    patientRecord?.email &&
+    patientRecord?.age &&
+    patientRecord?.phone
+  );
+  const screenedApplications = patientApplications.filter(application =>
+    application.screening_status &&
+    !['not_started', 'screening_error'].includes(
+      String(application.screening_status).toLowerCase()
+    )
+  );
+  const screeningNeedsRetry = patientApplications.some(application =>
+    String(application.screening_status || '').toLowerCase() === 'screening_error'
+  );
+  const patientActivity = [
+    ...patientApplications.flatMap(application => {
+      const applicationActivity = application.created_at
+        ? [{
+            kind: 'application',
+            title: 'Application submitted',
+            detail: `Trial ${application.trial_id} · ${String(application.status || 'submitted').replaceAll('_', ' ')}`,
+            at: application.created_at
+          }]
+        : [];
+      const screeningStatus = String(application.screening_status || '').toLowerCase();
+      const screeningActivity =
+        screeningStatus && screeningStatus !== 'not_started'
+          ? [{
+              kind: 'screening',
+              title: 'Preliminary screening updated',
+              detail: `Trial ${application.trial_id} · ${screeningStatus.replaceAll('_', ' ')}`,
+              at: application.screened_at || application.updated_at || application.created_at
+            }]
+          : [];
+      return [...applicationActivity, ...screeningActivity];
+    }),
+    ...notificationItems.map(notification => ({
+      kind: 'notification',
+      title: notification.title || 'Notification',
+      detail: notification.message || '',
+      at: notification.created_at
+    }))
+  ]
+    .sort((left, right) => {
+      const leftTime = Date.parse(left.at || '') || 0;
+      const rightTime = Date.parse(right.at || '') || 0;
+      return rightTime - leftTime;
+    })
+    .slice(0, showAllActivity ? 999 : 4);
+
+  const patientJourney = [
+    {
+      title: 'Complete Profile',
+      detail: 'Keep your contact and basic profile information current.',
+      status: patientRecord
+        ? hasCompleteProfile ? 'Complete' : 'Needs details'
+        : 'Loading',
+      complete: hasCompleteProfile,
+      onClick: () => setPage('Profile')
+    },
+    {
+      title: 'Discover Clinical Trials',
+      detail: 'Search trial listings relevant to your interests.',
+      status: patientApplications.length ? 'Started' : patientRecord ? 'Not started' : 'Loading',
+      complete: patientApplications.length > 0,
+      onClick: () => setPage('discover')
+    },
+    {
+      title: 'Preliminary Screening',
+      detail: 'Review preliminary results with your trial applications.',
+      status: screenedApplications.length
+        ? 'Results available'
+        : screeningNeedsRetry
+          ? 'Needs retry'
+          : patientApplications.length ? 'Awaiting results' : patientRecord ? 'Not started' : 'Loading',
+      complete: screenedApplications.length > 0,
+      onClick: () => setPage('discover')
+    },
+    {
+      title: 'Track Applications',
+      detail: 'Follow submitted applications and review status updates.',
+      status: patientApplications.length
+        ? `${patientApplications.length} tracked`
+        : patientRecord ? 'Not started' : 'Loading',
+      complete: patientApplications.length > 0,
+      onClick: () => setPage('My applications')
+    }
+  ];
+  const completedJourneySteps = patientJourney.filter(step => step.complete).length;
 
   const nav = isPatient
     ? [
         'Overview',
+        'Clinical trials',
+        'AI Discovery',
         'Profile',
         'Medical records',
         'Scans & reports',
         'Medications',
+        'My applications',
         'Appointments',
-        'Clinical trials',
-'My applications',
-'Documents',
-'Care team messages',
-'AI assistant',
-'Settings'
+        'AI assistant',
+        'Care team messages',
+        'Documents',
+        'Settings'
       ]
     : [
         'Overview',
@@ -835,16 +1249,81 @@ async function synchronizeScreening() {
         'Settings'
       ];
 
-  // Patient-specific and administrator conversation screen
-  if (page === 'chat') {
+  // Patient AI research assistant workspace
+  if (page === 'chat' && isPatient) {
+    const suggestions = [
+      { title: 'Find Clinical Trials', description: 'Discover trials for your health condition.', prompt: 'Find clinical trials for my health condition.', Icon: Search },
+      { title: 'Check Eligibility', description: 'Understand your preliminary eligibility.', prompt: 'Help me understand my preliminary eligibility for clinical trials.', Icon: ClipboardCheck },
+      { title: 'Ongoing Research', description: 'Explore currently recruiting clinical studies.', prompt: 'Tell me about ongoing clinical trials.', Icon: FlaskConical },
+      { title: 'Learn About Trials', description: 'Understand how clinical trials work.', prompt: 'What are clinical trials?', Icon: MessageCircle }
+    ];
+    const hasMessages = visibleMessages.length > 0;
+
+    return (
+      <div className="patient-chat-page">
+        <main className="assistant-main">
+         <section className="assistant-shell">
+          <header className="portal-top assistant-top">
+            <div className="assistant-brand"><span className="brand-mark project-logo"><img src="/assets/clinical-trial-os-logo.jpg" alt=""/></span><b>Clinical-Trial-OS</b></div>
+            <div className="assistant-header-actions"><button className="assistant-back-button" onClick={() => { setPage('patient'); setError(''); }}><ArrowLeft size={16}/> Back to Dashboard</button><span className="assistant-profile-avatar"><User size={17}/></span></div>
+          </header>
+
+          <section className={`assistant-workspace${!hasMessages && !chatLoading && !sending ? ' is-empty' : ''}`}>
+            {error && <div className="assistant-error" role="alert">{error}<button onClick={() => setError('')} aria-label="Dismiss error">×</button></div>}
+
+            {!hasMessages && !chatLoading && !sending ? (
+              <div className="assistant-empty-content">
+                <div className="assistant-welcome">
+                  <h1>Hello! Welcome to Your <span>Clinical Research Assistant</span></h1>
+                  <h2>How can I help you today?</h2>
+                  <p>Explore clinical trials, understand eligibility criteria and discover research opportunities with intelligent AI assistance.</p>
+                </div>
+                <div className="assistant-suggestions" aria-label="Suggested questions">
+                  {suggestions.map(({title, description, prompt, Icon}) => <button key={title} onClick={() => send(prompt)} disabled={sending || !conv}><span className="assistant-suggestion-icon"><Icon size={17}/></span><span className="assistant-suggestion-copy"><strong>{title}</strong><small>{description}</small></span></button>)}
+                </div>
+                {isGeneralChat && sessionStart > 0 && <button className="assistant-history-empty-link" onClick={() => setShowHistory(true)}>View saved conversation history</button>}
+                {isGeneralChat && <button className="assistant-sync-button assistant-empty-sync" onClick={synchronizeScreening} disabled={screeningSyncing || sending || !conv?.conversation_id}>{screeningSyncing ? 'Sharing...' : 'Share screening information'}</button>}
+              </div>
+            ) : (
+              <>
+                <div className="assistant-thread-toolbar">
+                  <span>{showHistory ? 'Conversation history' : 'Your conversation'}</span>
+                  <div>
+                    {isGeneralChat && sessionStart > 0 && <button className="assistant-history-button" onClick={() => setShowHistory(value => !value)}>{showHistory ? 'Current conversation' : 'View chat history'}</button>}
+                    {isGeneralChat && <button className="assistant-sync-button" onClick={synchronizeScreening} disabled={screeningSyncing || sending || chatLoading || !conv?.conversation_id}>{screeningSyncing ? 'Sharing...' : 'Share screening information'}</button>}
+                  </div>
+                </div>
+                <div className="assistant-messages" ref={chatBoxRef} aria-live="polite">
+                  {chatLoading ? <div className="assistant-connecting">Opening your conversation...</div> : visibleMessages.map(m => <article key={m.message_id} className={`assistant-message${m.sender_role === 'patient' ? ' patient-message' : ''}`}>
+                    {m.sender_role !== 'patient' && <span className="assistant-message-avatar"><FlaskConical size={16}/></span>}
+                    <div className="assistant-message-body"><small>{m.sender_role === 'patient' ? 'You' : m.sender_role === 'agent3' ? 'Clinical AI Assistant' : 'Research Coordinator'}</small><p>{m.text}</p>{m.created_at && <time>{new Date(m.created_at).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:true})}</time>}</div>
+                  </article>)}
+                  {sending && <div className="assistant-typing"><span/><span/><span/>Clinical AI Assistant is responding...</div>}
+                </div>
+              </>
+            )}
+            <form className="assistant-composer" onSubmit={event => {event.preventDefault(); send();}}>
+              <textarea value={message} onChange={event => setMessage(event.target.value)} placeholder="Ask anything about clinical trials..." disabled={chatLoading || sending || !conv} rows={1} onKeyDown={event => {if (event.key === 'Enter' && !event.shiftKey) {event.preventDefault(); send();}}}/>
+              <button type="submit" aria-label="Send message" disabled={chatLoading || sending || !conv || !message.trim()}><Send size={18}/></button>
+            </form>
+            <div className="assistant-privacy"><span>Your health information is handled securely.</span><span>Powered by Gemini</span></div>
+          </section>
+         </section>
+        </main>
+      </div>
+    );
+  }
+
+  // Administrator patient-specific conversation screen
+  if (page === 'chat' && !isPatient) {
     return (
       <div className="portal">
         <aside className="sidebar">
           <div className="side-brand">
-            <span className="brand-mark">
-              <FlaskConical />
+            <span className="brand-mark project-logo">
+              <img src="/assets/clinical-trial-os-logo.jpg" alt="" />
             </span>
-            <b>TrialOS</b>
+            <b>Clinical-Trial-OS</b>
           </div>
 
           <button
@@ -1170,14 +1649,14 @@ async function synchronizeScreening() {
   // Separate Clinical Trials discovery screen
   if (page === 'discover') {
     return (
-      <div className="portal">
+      <div className={`portal${isPatient ? ' patient-portal' : ''}`}>
         <aside className="sidebar">
           <div className="side-brand">
-            <span className="brand-mark">
-              <FlaskConical />
+            <span className="brand-mark project-logo">
+              <img src="/assets/clinical-trial-os-logo.jpg" alt="" />
             </span>
             <div>
-              <b>TrialOS</b>
+              <b>Clinical-Trial-OS</b>
               <small>PATIENT PORTAL</small>
             </div>
           </div>
@@ -1186,12 +1665,12 @@ async function synchronizeScreening() {
 
           <nav>
             {nav.map((label, i) => {
-              const Icon = icons[i % icons.length];
+              const Icon = isPatient ? patientNavIcons[label] || Activity : icons[i % icons.length];
 
               return (
                 <button
                   className={`side-link ${
-                    label === 'Clinical trials' ? 'active' : ''
+                    (label === 'Clinical trials' || label === 'AI Discovery') ? 'active' : ''
                   }`}
                   key={label}
                   onClick={() => {
@@ -1201,7 +1680,7 @@ async function synchronizeScreening() {
     setError('');
     setSuccess('');
     setPage(isPatient ? 'patient' : 'admin');
-} else if (label === 'Clinical trials') {
+                } else if (label === 'Clinical trials' || label === 'AI Discovery') {
                       setPage('discover');
                     } else {
                       setPage(
@@ -1211,7 +1690,7 @@ async function synchronizeScreening() {
                   }}
                 >
                   <Icon size={17} />
-                  {label}
+                  {isPatient ? patientNavLabels[label] || label : label}
                 </button>
               );
             })}
@@ -1225,7 +1704,9 @@ async function synchronizeScreening() {
             <div>
               <b>{user.full_name || user.email}</b>
               <small>
-                {data.patient?.patient_id || user.role}
+                {(isPatient && data.patient?.patient_id
+                  ? maskPatientId(data.patient.patient_id)
+                  : data.patient?.patient_id) || user.role}
               </small>
             </div>
 
@@ -1445,34 +1926,37 @@ async function synchronizeScreening() {
 
   // Patient and administrator dashboards
   return (
-    <div className="portal">
+    <div className={`portal${isPatient ? ' patient-portal' : ''}${sidebarCollapsed ? ' sidebar-collapsed' : ''}${mobileNavOpen ? ' nav-open' : ''}`}>
       <aside className="sidebar">
         <div className="side-brand">
-          <span className="brand-mark">
-            <FlaskConical />
+          <span className="brand-mark project-logo">
+            <img src="/assets/clinical-trial-os-logo.jpg" alt="" />
           </span>
 
           <div>
-            <b>TrialOS</b>
+            <b>Clinical-Trial-OS</b>
             <small>
               {isPatient ? 'PATIENT PORTAL' : 'CRC WORKSPACE'}
             </small>
           </div>
         </div>
 
-        <div className="workspace">WORKSPACE</div>
+        <div className="workspace">OVERVIEW</div>
 
         <nav>
           {nav.map((label, i) => {
-            const Icon = icons[i % icons.length];
+            const Icon = isPatient ? patientNavIcons[label] || Activity : icons[i % icons.length];
+            const sectionTitle = isPatient ? patientSectionHeadings[label] : '';
 
             return (
+              <React.Fragment key={label}>
+              {sectionTitle && <div className="patient-sidebar-section">{sectionTitle}</div>}
               <button
                 className={`side-link ${
                   (page === 'patient' || page === 'admin'
                     ? i === 0
                     : page === 'discover'
-                      ? label === 'Clinical trials'
+                      ? label === 'Clinical trials' || label === 'AI Discovery'
                       : page === 'chat'
                         ? label === 'AI assistant'
                   
@@ -1480,8 +1964,8 @@ async function synchronizeScreening() {
                     ? 'active'
                     : ''
                 }`}
-                key={label}
                 onClick={() => {
+                  setMobileNavOpen(false);
                   if (
   label === 'AI assistant' 
 ) {
@@ -1493,20 +1977,23 @@ async function synchronizeScreening() {
       'Select a patient from Applications for review and click Message.'
     );
   }
-} else if (label === 'Clinical trials') {
+                } else if (label === 'Clinical trials' || label === 'AI Discovery') {
                     setError('');
                     setSuccess('');
                     setTrials([]);
                     setHasSearched(false);
                     setPage('discover');
+                  } else if (label === 'Overview') {
+                    setPage(isPatient ? 'patient' : 'admin');
                   } else {
                     setPage(label);
                   }
                 }}
               >
                 <Icon size={17} />
-                {label}
+                {isPatient ? patientNavLabels[label] || label : label}
               </button>
+              </React.Fragment>
             );
           })}
         </nav>
@@ -1519,7 +2006,9 @@ async function synchronizeScreening() {
           <div>
             <b>{user.full_name || user.email}</b>
             <small>
-              {data.patient?.patient_id ||
+              {(isPatient && data.patient?.patient_id
+                ? maskPatientId(data.patient.patient_id)
+                : data.patient?.patient_id) ||
                 user.organization ||
                 user.role}
             </small>
@@ -1529,10 +2018,12 @@ async function synchronizeScreening() {
             <LogOut size={17} />
           </button>
         </div>
+        {isPatient && <button className="patient-sidebar-toggle" onClick={() => setSidebarCollapsed(value => !value)} aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}><ArrowRight size={17}/></button>}
       </aside>
 
       <main className="portal-main">
         <header className="portal-top">
+          {isPatient && <button className="patient-mobile-menu" onClick={() => setMobileNavOpen(value => !value)} aria-label="Toggle navigation"><Menu size={19} /></button>}
           <div className="crumb">
             Workspace <span>/</span>{' '}
             <b>
@@ -1545,9 +2036,11 @@ async function synchronizeScreening() {
           </div>
 
           <div className="portal-header-actions">
+            {isPatient && <button className="patient-chat-shortcut" onClick={() => openChat(null, 'GENERAL')} aria-label="Open AI Chat"><MessageCircle size={18} /><span>AI Chat</span></button>}
             <NotificationBell
               token={token}
               api={api}
+              onNotificationsChange={setNotificationItems}
             />
 
             <button className="outline-button" onClick={refresh}>
@@ -1559,25 +2052,55 @@ async function synchronizeScreening() {
         <div className="portal-content">
           <div className="welcome">
             <div>
-              <span className="eyebrow">CLINICAL-TRIAL-OS</span>
+              <span className="eyebrow">PATIENT WORKSPACE</span>
 
               <h1>
                 {isPatient
-                  ? `Welcome, ${user.full_name || 'there'}`
+                  ? 'Welcome back!'
                   : 'Trial workspace overview'}
               </h1>
 
               <p>
                 {isPatient
-                  ? 'Your research journey and next steps, all in one place.'
+                  ? 'Your journey to finding relevant clinical research opportunities starts here.'
                   : 'Applications and coordination within your authorized trial scope.'}
               </p>
+
+              {isPatient && (
+                <div className="welcome-actions">
+                  <button className="patient-primary-action" onClick={() => setPage('discover')}>
+                    <Search size={17} /> Explore Clinical Trials
+                  </button>
+                  <button className="patient-secondary-action" onClick={() => setPage('Profile')}>
+                    <UserRound size={17} /> Complete Profile
+                  </button>
+                </div>
+              )}
             </div>
 
             {isPatient && (
               <div className="patient-id">
-                <small>PATIENT ID</small>
-                <b>{data.patient?.patient_id || '—'}</b>
+                <div>
+                  <small>YOUR PATIENT ID</small>
+                  <b>
+                    {patientRecord?.patient_id
+                      ? showPatientId
+                        ? patientRecord.patient_id
+                        : maskPatientId(patientRecord.patient_id)
+                      : 'Loading'}
+                  </b>
+                </div>
+                {patientRecord?.patient_id && (
+                  <button
+                    type="button"
+                    className="patient-id-toggle"
+                    onClick={() => setShowPatientId(value => !value)}
+                    aria-label={showPatientId ? 'Hide patient ID' : 'Show patient ID'}
+                    aria-pressed={showPatientId}
+                  >
+                    {showPatientId ? <EyeOff size={17} /> : <Eye size={17} />}
+                  </button>
+                )}
               </div>
             )}
           </div>
@@ -1592,188 +2115,142 @@ async function synchronizeScreening() {
 
           {isPatient && page === 'patient' ? (
             <>
-              <div className="metric-grid">
+              <section className="patient-overview-grid" aria-label="Patient dashboard shortcuts">
                 {[
-                  [
-                    'Applications',
-                    data.applications?.length || 0,
-                    FlaskConical
-                  ],
-                  [
-                    'Documents',
-                    data.documents?.length || 0,
-                    FileText
-                  ],
-                  [
-                    'Appointments',
-                    data.appointments?.length || 0,
-                    Activity
-                  ]
-                ].map(([label, value, Icon]) => (
-                  <article className="metric-card" key={label}>
-                    <span>
-                      <Icon size={19} />
+                  {
+                    title: 'Trial Discovery',
+                    description: 'Explore research opportunities.',
+                    Icon: Search,
+                    action: () => setPage('discover'),
+                    label: 'Open trial discovery'
+                  },
+                  {
+                    title: 'Eligibility Screening',
+                    description: 'Understand your preliminary eligibility.',
+                    Icon: ClipboardCheck,
+                    action: () => setPage('discover'),
+                    label: 'Open preliminary screening workflow'
+                  },
+                  {
+                    title: 'My Applications',
+                    description: 'Track your application progress.',
+                    Icon: FolderKanban,
+                    action: () => setPage('My applications'),
+                    label: 'View my applications'
+                  },
+                  {
+                    title: 'Research Assistant',
+                    description: 'Get AI-powered help.',
+                    Icon: Bot,
+                    action: () => openChat(null, 'GENERAL'),
+                    label: 'Open research assistant',
+                    disabled: chatLoading
+                  }
+                ].map(({ title, description, Icon, action, label, disabled }) => (
+                  <button
+                    type="button"
+                    className="patient-overview-card"
+                    key={title}
+                    onClick={action}
+                    aria-label={label}
+                    disabled={disabled}
+                  >
+                    <span className="patient-overview-icon"><Icon size={21} /></span>
+                    <span className="patient-overview-copy">
+                      <strong>{title}</strong>
+                      <small>{description}</small>
                     </span>
-                    <small>{label}</small>
-                    <b>{value}</b>
-                  </article>
+                    <ArrowRight className="patient-overview-arrow" size={18} />
+                  </button>
                 ))}
-              </div>
+              </section>
 
-              <section className="assist-banner">
-                <span className="assistant">
-                  <MessageCircle size={30} />
-                </span>
-
-                <div>
-                  <small>YOUR AI ASSISTANT</small>
-                  <h2>Questions about your trial journey?</h2>
+              <section className="patient-discovery-feature">
+                <div className="patient-discovery-copy">
+                  <h2>Find Clinical Trials Relevant to You</h2>
                   <p>
-                    Agent 3 can help collect information and explain
-                    preliminary results.
+                    Tell our AI assistant about your diagnosed condition and explore potentially relevant clinical trials.
                   </p>
                 </div>
-
-                <button
-  onClick={() => openChat(null, 'GENERAL')}
-  disabled={chatLoading}
->
-  Open AI Assistant <ArrowRight size={16} />
-</button>
-<button
-  onClick={() => setShowPatientRequests(true)}
->
-  <FileText size={17} />
-  Care Requests
-</button>
+                <button className="patient-primary-action" onClick={() => setPage('discover')}>
+                  Start Trial Discovery <ArrowRight size={17} />
+                </button>
               </section>
 
-              <section className="content-card">
-                <div className="card-heading">
-                  <div>
-                    <h2>My applications</h2>
-                    <p>
-                      Final clinical decisions remain with an authorized
-                      investigator or CRC.
-                    </p>
-                  </div>
-
-                  <button
-                    className="link-button"
-                    onClick={() => setPage('discover')}
-                  >
-                    Find a trial <ArrowRight size={15} />
-                  </button>
-                </div>
-
-                {data.applications?.length ? (
-                  data.applications.map(a => (
-                    <article
-                      className="record-row"
-                      key={a.application_id}
-                    >
-                      <span className="record-icon">
-                        <FlaskConical />
-                      </span>
-
-                      <div className="record-main">
-                        <b>{a.trial_id}</b>
-                        <small>
-                          Application submitted · {a.status}
-                        </small>
-                      </div>
-
-                      <span className="status-pill">
-                        {a.status.replaceAll('_', ' ')}
-                      </span>
-
-                      <button
-                        className="icon-action"
-                        onClick={() =>
-                          openChat(data.patient.patient_id, a.trial_id)
-                        }
-                      >
-                        <MessageCircle size={17} /> Chat
-                      </button>
-
-                      <form
-                        className="upload-inline"
-                        onSubmit={e => upload(e, a.trial_id)}
-                      >
-                        <input
-                          name="document_name"
-                          placeholder="Document name"
-                          required
-                        />
-
-                        <input
-                          type="file"
-                          name="file"
-                          accept=".pdf,.png,.jpg,.jpeg"
-                          required
-                        />
-
-                        <button>
-                          <Upload size={15} /> Upload
-                        </button>
-                      </form>
-                    </article>
-                  ))
-                ) : (
-                  <div className="empty-state">
-                    <span className="empty-symbol">
-                      <FlaskConical />
-                    </span>
-                    <b>No applications yet</b>
-                    <p>
-                      Search synthetic trial listings to find a potential
-                      match.
-                    </p>
-                    <button onClick={() => setPage('discover')}>
-                      Explore trials
-                    </button>
-                  </div>
-                )}
-              </section>
-
-              <section className="content-card">
-                <div className="card-heading">
-                  <h2>Documents & reports</h2>
-                </div>
-
-                {data.documents?.length ? (
-                  data.documents.map(d => (
-                    <div
-                      className="record-row"
-                      key={d.document_id}
-                    >
-                      <span className="record-icon mint">
-                        <FileText />
-                      </span>
-
-                      <div className="record-main">
-                        <b>{d.document_name}</b>
-                        <small>
-                          {d.filename || 'Document'} · {d.status}
-                        </small>
-                      </div>
-
-                      <span className="status-pill">
-                        {d.status.replaceAll('_', ' ')}
-                      </span>
+              <section className="patient-lower-grid">
+                <section className="patient-panel patient-journey">
+                  <div className="patient-panel-heading">
+                    <div>
+                      <h2>Your Clinical Research Journey</h2>
                     </div>
-                  ))
-                ) : (
-                  <div className="empty-inline">
-                    <FileText />
-                    <span>
-                      <b>No documents uploaded yet</b>
-                      <small>
-                        Your document requests and uploads will show here.
-                      </small>
+                    <span className="journey-progress-label">
+                      {patientRecord
+                        ? `${completedJourneySteps} of ${patientJourney.length} steps supported by your record`
+                        : 'Loading your progress'}
                     </span>
                   </div>
-                )}
+
+                  <ol className="journey-list">
+                    {patientJourney.map((step, index) => (
+                      <li className={step.complete ? 'journey-step complete' : 'journey-step'} key={step.title}>
+                        <span className="journey-step-marker" aria-hidden="true">
+                          {index + 1}
+                        </span>
+                        <button type="button" className="journey-step-content" onClick={step.onClick}>
+                          <span className="journey-step-topline">
+                            <strong>{step.title}</strong>
+                            <small>{step.status}</small>
+                          </span>
+                          <span>{step.detail}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+
+                <section className="patient-panel patient-activity">
+                  <div className="patient-panel-heading">
+                    <div>
+                      <h2>Recent Activity</h2>
+                    </div>
+                    <button className="patient-activity-view-all" onClick={() => setShowAllActivity(value => !value)}>{showAllActivity ? 'Show less' : 'View All'} <ArrowRight size={15}/></button>
+                  </div>
+
+                  {patientActivity.length ? (
+                    <ul className="activity-list">
+                      {patientActivity.map((item, index) => {
+                        const ActivityIcon = item.kind === 'notification'
+                          ? Bell
+                          : item.kind === 'screening' ? ClipboardCheck : FlaskConical;
+                        const timestamp = Date.parse(item.at || '');
+                        return (
+                          <li className="activity-item" key={`${item.kind}-${item.title}-${item.at || index}`}>
+                            <span className="activity-icon"><ActivityIcon size={16} /></span>
+                            <div>
+                              <strong>{item.title}</strong>
+                              <p>{item.detail}</p>
+                              {Number.isFinite(timestamp) && timestamp > 0 && (
+                                <time dateTime={new Date(timestamp).toISOString()}>
+                                  {new Date(timestamp).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}
+                                </time>
+                              )}
+                            </div>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  ) : (
+                    <div className="patient-activity-empty">
+                      <span><Activity size={19} /></span>
+                      <strong>No recent activity yet</strong>
+                      <p>Applications, screening updates, and notifications will appear here when available.</p>
+                    </div>
+                  )}
+
+                  <button className="patient-care-requests" onClick={() => setShowPatientRequests(true)}>
+                    <MessageCircle size={16} /> Open care requests
+                  </button>
+                </section>
               </section>
             </>
           ) : !isPatient && page === 'admin' ? (

@@ -9,7 +9,8 @@ import './notifications.css';
 
 export default function NotificationBell({
   token,
-  api
+  api,
+  onNotificationsChange
 }) {
 
   const [open, setOpen] = useState(false);
@@ -24,7 +25,9 @@ export default function NotificationBell({
         token
       });
 
-      setNotifications(result.notifications || []);
+      const items = result.notifications || [];
+      setNotifications(items);
+      onNotificationsChange?.(items);
       setUnread(result.unread_count || 0);
       setError('');
 

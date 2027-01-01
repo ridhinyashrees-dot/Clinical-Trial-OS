@@ -1,0 +1,222 @@
+/* Authenticated dashboard palette. Keep these overrides separate from the
+   landing and authentication pages, whose existing themes are independent. */
+.portal {
+  --navy: #17383D;
+  --blue: #075B5B;
+  --teal: #529D98;
+  --muted: #607477;
+  --line: #DDE7E4;
+  --shadow: 0 14px 38px rgba(23, 56, 61, .08);
+  color: #17383D;
+  background: #FFF8EF;
+}
+
+.portal .sidebar {
+  color: #fff;
+  background: #064B4F;
+  box-shadow: 8px 0 28px rgba(6, 75, 79, .12);
+}
+.portal .side-brand b,
+.portal .side-account b { color: #fff; }
+.portal .side-brand small,
+.portal .workspace,
+.portal .patient-sidebar-section { color: #C5DEDA; }
+.portal .side-link { color: #E4F0EE; }
+.portal .side-link:hover,
+.portal .side-link.active { color: #fff; background: #176B6B; }
+.portal .side-link.active { box-shadow: inset 3px 0 #DCEFEB; }
+.portal .side-link.active svg { color: #fff; }
+.portal .side-account { border-top-color: rgba(255,255,255,.22); }
+.portal .side-account small,
+.portal .side-account button { color: #C5DEDA; }
+.portal .patient-sidebar-toggle { color: #fff; background: #176B6B; }
+
+.portal .portal-main { color: #17383D; background: #FFF8EF; }
+.portal .portal-top { border-bottom-color: #DDE7E4; background: rgba(255,255,255,.88); }
+.portal .crumb { color: #607477; }
+.portal .crumb b { color: #17383D; }
+.portal .portal-top > button,
+.portal .portal-header-actions > .outline-button {
+  border-color: #DDE7E4;
+  color: #075B5B;
+  background: #fff;
+}
+.portal .portal-top > button:hover,
+.portal .portal-header-actions > .outline-button:hover { border-color: #529D98; color: #043D40; background: #DCEFEB; }
+.portal h1,
+.portal h2,
+.portal h3,
+.portal .patient-overview-copy strong,
+.portal .patient-panel-heading h2,
+.portal .journey-step-topline strong,
+.portal .card-heading h2 { color: #17383D; }
+.portal p,
+.portal .patient-overview-copy small,
+.portal .patient-discovery-copy p,
+.portal .journey-step-content > span:last-child,
+.portal .record-main small { color: #607477; }
+
+.portal .welcome {
+  border-color: #DDE7E4;
+  background-color: #E8D6BE;
+  background-image: linear-gradient(120deg, #FFF8EF 0%, #E8D6BE 100%);
+  box-shadow: 0 8px 26px rgba(23,56,61,.06);
+}
+.portal.patient-portal .welcome {
+  background-image: linear-gradient(90deg, rgba(255,248,239,.97) 0%, rgba(255,248,239,.91) 36%, rgba(232,214,190,.76) 57%, rgba(232,214,190,.2) 100%), url('/assets/medical-stethoscope.jpg');
+}
+.portal .welcome .eyebrow { color: #075B5B; background: #DCEFEB; }
+.portal .welcome h1 { color: #17383D; }
+.portal .welcome p { color: #425D60; }
+.portal .patient-id { border-color: #DDE7E4; background: rgba(255,255,255,.88); }
+.portal .patient-id small { color: #607477; }
+.portal .patient-id b { color: #075B5B; }
+.portal .patient-id-toggle { color: #075B5B; }
+
+.portal .patient-primary-action,
+.portal .primary-button,
+.portal .empty-state button,
+.portal .trial-card button,
+.portal .discover-form button {
+  border-color: #075B5B;
+  color: #fff;
+  background: #075B5B;
+  box-shadow: 0 7px 17px rgba(7,91,91,.18);
+}
+.portal .patient-primary-action:hover,
+.portal .primary-button:hover,
+.portal .empty-state button:hover,
+.portal .trial-card button:hover,
+.portal .discover-form button:hover { border-color: #043D40; background: #043D40; }
+.portal .patient-secondary-action,
+.portal .quiet-action,
+.portal .upload-inline button { border-color: #B9D4CF; color: #075B5B; background: #fff; }
+.portal .patient-secondary-action:hover,
+.portal .quiet-action:hover,
+.portal .upload-inline button:hover { border-color: #529D98; background: #DCEFEB; }
+.portal .patient-chat-shortcut,
+.portal .patient-activity-view-all { border-color: #B9D4CF; color: #075B5B; background: #fff; }
+.portal .patient-chat-shortcut:hover,
+.portal .patient-activity-view-all:hover { color: #043D40; background: #DCEFEB; }
+
+.portal .metric-card,
+.portal .patient-overview-card,
+.portal .patient-panel,
+.portal .content-card,
+.portal .trial-card,
+.portal .chat-panel {
+  border-color: #DDE7E4;
+  color: #17383D;
+  background: #fff;
+  box-shadow: 0 14px 38px rgba(23,56,61,.06);
+}
+.portal .metric-card > span,
+.portal .patient-overview-icon,
+.portal .patient-overview-arrow,
+.portal .record-icon,
+.portal .record-icon.mint,
+.portal .empty-symbol,
+.portal .patient-panel-heading > svg {
+  color: #075B5B;
+  background: #DCEFEB;
+}
+.portal .patient-overview-card:hover:not(:disabled) { border-color: #9DC7C1; box-shadow: 0 12px 28px rgba(23,56,61,.1); }
+.portal .patient-overview-card:focus-visible,
+.portal .journey-step-content:focus-visible,
+.portal .patient-care-requests:focus-visible,
+.portal .patient-id-toggle:focus-visible { outline-color: #529D98; }
+.portal .patient-discovery-feature {
+  border-color: #DDE7E4;
+  background-color: #E8D6BE;
+  background-image: linear-gradient(90deg, rgba(255,248,239,.96) 0%, rgba(255,248,239,.88) 52%, rgba(232,214,190,.68) 75%, rgba(232,214,190,.18) 100%), url('/assets/dna-helix.jpg');
+}
+.portal .patient-discovery-icon { color: #075B5B; background: #DCEFEB; }
+.portal .patient-discovery-copy h2 { color: #17383D; }
+.portal .journey-step:not(:last-child)::before { background: #B9D4CF; }
+.portal .journey-step-marker,
+.portal .journey-step.complete .journey-step-marker {
+  border-color: #075B5B;
+  color: #fff;
+  background: #075B5B;
+  box-shadow: 0 0 0 4px #DCEFEB;
+}
+
+.portal .assist-banner {
+  border-color: #DDE7E4;
+  background: linear-gradient(105deg, #E8D6BE 0%, #FFF8EF 72%, #DCEFEB 100%);
+}
+.portal .assist-banner small { color: #075B5B; }
+.portal .assist-banner .assistant { color: #075B5B; background: #DCEFEB; }
+.portal .assist-banner button,
+.portal .icon-action { color: #075B5B; background: #DCEFEB; }
+.portal .assist-banner button:hover,
+.portal .icon-action:hover { color: #fff; background: #075B5B; }
+.portal .record-row { border-top-color: #DDE7E4; }
+.portal .record-main b,
+.portal .empty-state b,
+.portal .empty-inline b { color: #17383D; }
+.portal .empty-state { border-color: #B9D4CF; background: #FFF8EF; }
+.portal input,
+.portal textarea,
+.portal select { border-color: #DDE7E4; color: #17383D; background: #fff; }
+.portal input:focus,
+.portal textarea:focus,
+.portal select:focus { border-color: #529D98; box-shadow: 0 0 0 4px #DCEFEB; }
+.portal input::placeholder,
+.portal textarea::placeholder { color: #607477; }
+
+/* AI chat is a standalone authenticated page and does not use .portal. */
+.patient-chat-page {
+  --chat-navy: #17383D;
+  --chat-deep: #075B5B;
+  --chat-blue: #075B5B;
+  --chat-medium: #529D98;
+  --chat-light: #DCEFEB;
+  --chat-pale: #FFF8EF;
+  --chat-ice: #FFF8EF;
+  --chat-text: #17383D;
+  --chat-muted: #607477;
+  background: #FFF8EF;
+}
+.patient-chat-page .assistant-shell { border-color: #DDE7E4; background: linear-gradient(135deg, #FFF8EF 0%, #F8F3EA 47%, #E8D6BE 100%); }
+.patient-chat-page .assistant-top { border-bottom-color: #DDE7E4; background: rgba(255,255,255,.9); }
+.patient-chat-page .assistant-brand,
+.patient-chat-page .assistant-brand b { color: #17383D; }
+.patient-chat-page .assistant-brand .brand-mark { border-color: #DDE7E4; color: #075B5B; background: #fff; }
+.patient-chat-page .assistant-profile-avatar { border-color: #B9D4CF; color: #075B5B; background: #DCEFEB; }
+.patient-chat-page .assistant-back-button { border-color: #B9D4CF; color: #075B5B; background: #fff; }
+.patient-chat-page .assistant-back-button:hover { border-color: #529D98; color: #043D40; background: #DCEFEB; }
+.patient-chat-page .assistant-workspace,
+.patient-chat-page .assistant-thread-toolbar > span { color: #17383D; }
+.patient-chat-page .assistant-welcome-mark { border-color: #075B5B; color: #fff; background: #075B5B; box-shadow: 0 7px 16px rgba(7,91,91,.14); }
+.patient-chat-page .assistant-welcome h1 { color: #17383D; }
+.patient-chat-page .assistant-welcome h1 span,
+.patient-chat-page .assistant-welcome h2 { color: #075B5B; }
+.patient-chat-page .assistant-welcome p,
+.patient-chat-page .assistant-suggestion-copy small,
+.patient-chat-page .assistant-message-body time,
+.patient-chat-page .assistant-privacy,
+.patient-chat-page .assistant-typing { color: #607477; }
+.patient-chat-page .assistant-suggestions button { border-color: #DDE7E4; color: #17383D; background: rgba(255,255,255,.94); box-shadow: 0 4px 12px rgba(23,56,61,.05); }
+.patient-chat-page .assistant-suggestions button:hover:not(:disabled) { border-color: #529D98; background: #fff; box-shadow: 0 9px 20px rgba(7,91,91,.1); }
+.patient-chat-page .assistant-suggestion-icon { color: #075B5B; background: #DCEFEB; }
+.patient-chat-page .assistant-suggestion-copy strong { color: #17383D; }
+.patient-chat-page .assistant-empty-sync,
+.patient-chat-page .assistant-history-empty-link { color: #075B5B; }
+.patient-chat-page .assistant-thread-toolbar { border-bottom-color: #DDE7E4; }
+.patient-chat-page .assistant-history-button { border-color: #B9D4CF; color: #075B5B; background: #fff; }
+.patient-chat-page .assistant-sync-button { border-color: #075B5B; color: #fff; background: #075B5B; }
+.patient-chat-page .assistant-sync-button:hover:not(:disabled) { border-color: #043D40; background: #043D40; }
+.patient-chat-page .assistant-messages { scrollbar-color: #9DC7C1 transparent; }
+.patient-chat-page .assistant-message-avatar { border-color: #075B5B; color: #fff; background: #075B5B; }
+.patient-chat-page .assistant-message-body { border-color: #DDE7E4; color: #17383D; background: #fff; box-shadow: 0 3px 10px rgba(23,56,61,.05); }
+.patient-chat-page .assistant-message.patient-message .assistant-message-body { border-color: #B9D4CF; background: #DCEFEB; }
+.patient-chat-page .assistant-message-body small { color: #075B5B; }
+.patient-chat-page .assistant-message-body p { color: #17383D; }
+.patient-chat-page .assistant-typing span { background: #529D98; }
+.patient-chat-page .assistant-composer { border-color: #B9D4CF; background: #fff; box-shadow: 0 6px 18px rgba(23,56,61,.08); }
+.patient-chat-page .assistant-composer:focus-within { border-color: #529D98; box-shadow: 0 0 0 3px #DCEFEB, 0 6px 18px rgba(23,56,61,.08); }
+.patient-chat-page .assistant-composer textarea { color: #17383D; }
+.patient-chat-page .assistant-composer textarea::placeholder { color: #607477; }
+.patient-chat-page .assistant-composer > button { color: #fff; background: #075B5B; }
+.patient-chat-page .assistant-composer > button:hover:not(:disabled) { background: #043D40; }

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="shield" x1="113" y1="81" x2="407" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2878B8"/><stop offset=".52" stop-color="#075397"/><stop offset="1" stop-color="#12345A"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="112" y1="54" x2="369" y2="441" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#67F0E5"/><stop offset=".52" stop-color="#12C9C1"/><stop offset="1" stop-color="#008D9E"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="125" y1="96" x2="402" y2="414" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/><stop offset=".5" stop-color="#DCE8F4"/><stop offset="1" stop-color="#8FA5BC"/>
+    </linearGradient>
+  </defs>
+  <!-- shield -->
+  <path d="M256 61 415 121v132c0 102-63 164-159 212-96-48-159-110-159-212V121L256 61Z" fill="url(#silver)"/>
+  <path d="M256 82 394 134v117c0 87-51 141-138 186-87-45-138-99-138-186V134l138-52Z" fill="url(#shield)" stroke="#F5FAFF" stroke-width="9"/>
+  <!-- DNA backbone -->
+  <path d="M176 116c-49 38-49 77 0 115 48 38 48 76 0 114-48 38-48 76 0 115" stroke="url(#teal)" stroke-width="22" stroke-linecap="round"/>
+  <path d="M236 111c48 39 48 77 0 115-48 38-48 76 0 114 48 38 48 76 0 115" stroke="#42D8ED" stroke-width="18" stroke-linecap="round"/>
+  <g stroke="#E8F8FF" stroke-width="11" stroke-linecap="round">
+    <path d="m184 136 46 18M165 183l78 8M169 233l68-12M196 274l41 29M232 327l-63 19M240 373l-71 10M184 418l46 18"/>
+  </g>
+  <!-- medical cross -->
+  <path d="M280 169h42v55h55v42h-55v55h-42v-55h-55v-42h55v-55Z" fill="url(#silver)" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/>
+  <!-- verified mark -->
+  <circle cx="333" cy="353" r="75" fill="url(#silver)" stroke="#8398AD" stroke-width="11"/>
+  <circle cx="333" cy="353" r="60" fill="#EAF4FC"/>
+  <path d="m294 352 27 28 55-61" stroke="url(#teal)" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- small laboratory flask -->
+  <path d="M91 301h42v64l41 72c9 16-2 35-20 35H69c-18 0-29-19-20-35l42-72v-64Z" fill="url(#silver)" stroke="#567A9B" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M71 412h82l18 31c6 11-2 24-15 24H68c-13 0-21-13-15-24l18-31Z" fill="#19C6DF"/>
+  <path d="M84 301h56" stroke="#12345A" stroke-width="12" stroke-linecap="round"/>
+  <!-- molecular nodes -->
+  <g fill="url(#teal)" stroke="#E9FFFF" stroke-width="5">
+    <circle cx="435" cy="260" r="18"/><circle cx="456" cy="316" r="15"/><circle cx="431" cy="371" r="18"/>
+  </g>
+  <g stroke="#2AB9D0" stroke-width="9" stroke-linecap="round"><path d="m440 277 12 24m-12 29-12 24"/></g>
+</svg>

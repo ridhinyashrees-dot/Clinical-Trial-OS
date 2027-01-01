@@ -1,11 +1,13 @@
 from datetime import datetime, timezone
 import os
+from pathlib import Path
 from typing import Literal
 from fastapi.responses import Response
 from urllib.parse import quote
 from fastapi import Depends, FastAPI, Header, HTTPException, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, EmailStr, Field
+from dotenv import load_dotenv
 from agent1.repository import TrialRepository
 from agent2.schemas import PatientInfo
 from integration.pipeline import discover_and_screen
@@ -27,6 +29,9 @@ from .security import hash_password, read_token, sign_token, verify_password
 from .agent3_state import encode_state, decode_state
 from agent3.schemas import Language
 
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+load_dotenv(dotenv_path=PROJECT_ROOT / '.env')
+
 from .screening_sync import (
     save_screening_profile,
     screen_application,
@@ -42,6 +47,13 @@ class PatientRegistration(BaseModel):
 class AdminRegistration(BaseModel):
     full_name:str=Field(min_length=2,max_length=120); email:EmailStr; password:str=Field(min_length=10); organization:str=Field(min_length=2); designation:str=Field(min_length=2)
 class Login(BaseModel): email:EmailStr; password:str; role:Literal['patient','admin']
+class GoogleLogin(BaseModel):
+    credential: str = Field(min_length=20, max_length=8192)
+    role: Literal['patient', 'admin'] = 'patient'
+    full_name: str | None = Field(default=None, min_length=2, max_length=120)
+    age: int | None = Field(default=None, gt=0, le=120)
+    gender: str | None = Field(default=None, max_length=80)
+    phone: str | None = Field(default=None, min_length=5, max_length=30)
 class GrantAccess(BaseModel): user_id:str; trials:list[str]=Field(min_length=1)
 class ApplicationIn(BaseModel): trial_id:str=Field(min_length=1)
 class ConversationIn(BaseModel): trial_id:str=Field(min_length=1)
@@ -104,6 +116,64 @@ def login(body:Login):
     if not user or user.get('role')!=body.role or not verify_password(body.password,user.get('password_hash','')): raise HTTPException(401,'Email, password, or role is incorrect.')
     if body.role=='admin' and user.get('authorization_status')!='authorized': raise HTTPException(403,'Administrator access is pending authorization.')
     return {'access_token':sign_token(user['user_id'],user['role']),'token_type':'bearer','role':user['role'],'user_id':user['user_id']}
+
+@app.post('/auth/google')
+def google_login(body: GoogleLogin):
+    """Verify a Google ID token and sign in or register a patient."""
+    from google.auth.exceptions import GoogleAuthError
+    from google.auth.transport.requests import Request
+    from google.oauth2 import id_token
+
+    client_id = os.getenv('GOOGLE_CLIENT_ID', '').strip()
+    if not client_id:
+        raise HTTPException(503, 'Backend Google sign-in is not configured: GOOGLE_CLIENT_ID is missing from the project .env file.')
+    try:
+        claims = id_token.verify_oauth2_token(body.credential, Request(), client_id)
+    except (ValueError, GoogleAuthError):
+        raise HTTPException(401, 'Invalid Google credentials. Please try again.')
+    except Exception:
+        raise HTTPException(503, 'Google authentication could not be verified. Please try again.')
+
+    email = str(claims.get('email', '')).strip().lower()
+    subject = claims.get('sub')
+    if not email or not subject or claims.get('email_verified') is not True:
+        raise HTTPException(401, 'Google did not provide a verified email address.')
+
+    store = store_factory()
+    user = store.get('users', 'email', email)
+    if body.role == 'admin':
+        if not user or user.get('role') != 'admin':
+            raise HTTPException(403, 'No registered administrator account was found for this Google email. Register or sign in with an administrator account using email and password.')
+        if user.get('authorization_status') != 'authorized':
+            raise HTTPException(403, 'Administrator account is not authorized yet. Google sign-in cannot approve administrators.')
+        raise HTTPException(403, 'Role mismatch. Administrators must use the existing email and password sign-in.')
+    if user:
+        if user.get('role') != 'patient':
+            raise HTTPException(403, 'Role mismatch. Google sign-in is available for patient accounts only.')
+        return {'access_token': sign_token(user['user_id'], user['role']), 'token_type': 'bearer', 'role': user['role'], 'user_id': user['user_id']}
+
+    age = body.age
+    phone = (body.phone or '').strip()
+    if age is None or len(phone) < 5 or len(str(claims.get('name') or '').strip()) < 2:
+        return {'needs_profile': True, 'email': email, 'full_name': str(claims.get('name') or '').strip()}
+
+    patient_id = store.new_id('PAT')
+    user_id = store.new_id('USR')
+    full_name = (body.full_name or str(claims.get('name') or '')).strip()
+    if len(full_name) < 2:
+        raise HTTPException(422, 'Please provide your full name to complete patient registration.')
+    user_record = {'user_id': user_id, 'email': email, 'password_hash': '', 'role': 'patient', 'auth_provider': 'google', 'google_sub': subject, 'created_at': store.now()}
+    patient_record = {'patient_id': patient_id, 'user_id': user_id, 'full_name': full_name, 'email': email, 'age': age, 'gender': body.gender, 'phone': phone, 'synthetic': False, 'created_at': store.now()}
+    try:
+        store.insert('users', user_record)
+        store.insert('patients', patient_record)
+    except ValueError:
+        # Concurrent requests can race on the unique email index. Never create a duplicate.
+        existing = store.get('users', 'email', email)
+        if existing and existing.get('role') == 'patient':
+            return {'access_token': sign_token(existing['user_id'], existing['role']), 'token_type': 'bearer', 'role': existing['role'], 'user_id': existing['user_id']}
+        raise HTTPException(409, 'An account with this email already exists. Please sign in.')
+    return {'access_token': sign_token(user_id, 'patient'), 'token_type': 'bearer', 'role': 'patient', 'user_id': user_id}
 
 @app.get('/auth/me')
 def me(user=Depends(current_user)):
