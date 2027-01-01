@@ -885,7 +885,10 @@ def post_message(conversation_id:str,body:MessageIn,user=Depends(current_user)):
 
     backend = (
         GeminiBackend()
-        if os.getenv("AGENT3_USE_GEMINI", "0") == "1"
+        if (
+            os.getenv("AGENT3_USE_GEMINI", "0") == "1"
+            and os.getenv("AGENT3_SYNTHETIC_DEMO", "0") == "1"
+        )
         else None
     )
 
@@ -917,7 +920,6 @@ def post_message(conversation_id:str,body:MessageIn,user=Depends(current_user)):
 
     agent.state = state
     reply = agent.handle(body.message)
-    reply=agent.handle(body.message)
     timestamp=store.now(); user_message={'message_id':store.new_id('MSG'),'sender_role':'patient','sender_id':user['user_id'],'patient_id':conv['patient_id'],'trial_id':conv['trial_id'],'conversation_id':conversation_id,'text':body.message,'created_at':timestamp,'kind':'patient_message'}
     agent_message={'message_id':store.new_id('MSG'),'sender_role':'agent3','sender_id':'agent3','patient_id':conv['patient_id'],'trial_id':conv['trial_id'],'conversation_id':conversation_id,'text':reply.message,'created_at':timestamp,'kind':'agent_response','status':reply.status}
     store.append('conversations',{'conversation_id':conversation_id},'messages',user_message); store.append('conversations',{'conversation_id':conversation_id},'messages',agent_message)

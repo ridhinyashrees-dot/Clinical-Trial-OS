@@ -201,29 +201,35 @@ def _status_check_note(label: str, checked_date) -> str:
     return f"{label} check date: {checked_date.isoformat()}."
 
 
-def search_trials(repo: TrialRepository, request: SearchTrialsInput) -> SearchTrialsOutput:
-    """Find exact disease matches, optionally including the configured related disease."""
+def search_trials(
+    repo: TrialRepository,
+    request: SearchTrialsInput,
+) -> SearchTrialsOutput:
+    """Search validated trial records without rebuilding a DataFrame."""
+
     params = SearchTrialsInput.model_validate(request)
+
     disease = _canonical_disease(params.disease)
+
     allowed = {disease}
+
     if params.include_related:
-        allowed.update(RELATED_DISEASES.get(disease, set()))
-    frame = _trial_frame(repo.all_trials())
-    if frame.empty:
-        records = []
-    else:
-        records = frame.loc[frame["disease"].astype(str).isin(allowed)].to_dict("records")
+        allowed.update(
+            RELATED_DISEASES.get(disease, set())
+        )
+
     trials = [
-    Trial.model_validate(normalize_missing_values(row))
-    for row in records
-]
+        trial
+        for trial in repo.all_trials()
+        if trial.disease.value in allowed
+    ]
+
     return SearchTrialsOutput(
         requested_disease=params.disease,
         matched_disease=disease,
         trials=trials,
         total=len(trials),
     )
-
 
 def filter_trials(
     repo: TrialRepository,

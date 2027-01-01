@@ -1,6 +1,27 @@
-"""Read-only responses grounded in saved patient information."""
-
 from __future__ import annotations
+import re
+import hashlib
+import json
+
+
+def medication_snapshot(context, patient_id):
+    """Bind confirmation to the exact current, displayed medication records."""
+    if not context or context.get("patient_id") != patient_id:
+        return None
+    rows = context.get("current_medications", [])
+    if not rows or len(rows) > 20:
+        return None
+    if any(r.get("status") != "current" or not isinstance(r.get("medicine_name"), str) or not r["medicine_name"].strip() for r in rows):
+        return None
+    payload = json.dumps([patient_id, rows], sort_keys=True, ensure_ascii=False, default=str)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest(), list(dict.fromkeys(r["medicine_name"].strip() for r in rows))
+
+
+def requests_current_medications(text):
+    query = text.casefold()
+    return (any(x in query for x in ("saved", "medications page", "already entered", "in my records"))
+            and any(x in query for x in ("medication", "medicine", "dosage", "frequency"))
+            and not any(x in query for x in ("history", "all medications", "previous", "past", "report", "scan", "uploaded", "document")))
 
 
 def answer_saved_medical_context(
@@ -50,6 +71,7 @@ def answer_saved_medical_context(
             "diagnosis",
             "medical history",
             "disease",
+            "allerg",
         )
     )
 
@@ -63,14 +85,7 @@ def answer_saved_medical_context(
         )
     )
 
-    wants_profile = any(
-        word in query
-        for word in (
-            "age",
-            "gender",
-            "profile",
-        )
-    )
+    wants_profile = bool(re.search(r"\b(?:age|gender|profile)\b", query))
 
     if not any((
         wants_medications,
@@ -79,6 +94,9 @@ def answer_saved_medical_context(
         wants_profile,
     )):
         return None
+
+    if wants_reports and re.search(r"\b(?:values?|contents?|inside|read|extract)\b", query):
+        return "I can see saved report metadata, but I have not read the uploaded file contents and cannot provide test values from them."
 
     parts = [
         "Here is the information currently saved "
@@ -100,6 +118,13 @@ def answer_saved_medical_context(
     if wants_records:
         records = context.get("medical_records", [])
 
+        categories = set()
+        if re.search(r"\b(?:conditions?|diagnos(?:is|es)|diseases?)\b", query):
+            categories.add("condition")
+        if "allerg" in query:
+            categories.add("allergy")
+        if categories and "medical history" not in query and "all medical records" not in query:
+            records = [record for record in records if record.get("category") in categories]
         lines = ["\nSaved medical records:"]
 
         if not records:
@@ -210,9 +235,6 @@ def answer_saved_medical_context(
         "It is not a clinical verification or treatment recommendation."
     )
 
-    parts.append(
-        "Please confirm that these details are accurate and "
-        "up to date before using them for preliminary trial screening."
-    )
+    parts.append("These records are not automatically used for screening.")
 
     return "\n".join(parts)

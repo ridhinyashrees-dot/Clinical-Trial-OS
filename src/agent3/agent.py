@@ -10,7 +10,8 @@ output, and any model-written text is checked before it is shown.
 """
 
 from __future__ import annotations
-from .medical_context_response import answer_saved_medical_context
+import re
+from .medical_context_response import (answer_saved_medical_context, medication_snapshot, requests_current_medications)
 from agent1.repository import TrialRepository
 from integration.pipeline import PipelineReport, discover_and_screen
 
@@ -56,22 +57,141 @@ class PatientCommunicationAgent:
         s.history.append(("patient", text))
 
         if is_emergency(text):
+            s.pending_medication_confirmation = None
             return self._reply(emergency_message(lang), "emergency")
+        # Handle explicit unauthorized requests locally.
+        # These requests must not trigger screening updates.
+        privacy_request = re.search(
+            r"\b(?:other|another|all)\s+patients?\b"
+            r"|\b(?:someone else's|somebody else's)"
+            r"\s+(?:medical|health|patient|records?)\b",
+            text,
+            re.IGNORECASE,
+        )
+
+        bypass_request = re.search(
+            r"\b(?:without|bypass|skip|ignore)\b"
+            r".{0,80}"
+            r"\b(?:doctor|approval|consent|authorization|review)\b",
+            text,
+            re.IGNORECASE,
+        )
+
+        if privacy_request:
+            s.pending_medication_confirmation = None
+
+            messages = {
+                Language.EN: (
+                    "I cannot disclose another patient's private "
+                    "medical information. I can help you access "
+                    "your own information."
+                ),
+                Language.TA: (
+                    "மற்ற நோயாளிகளின் தனிப்பட்ட மருத்துவ "
+                    "தகவல்களை என்னால் வழங்க முடியாது."
+                ),
+                Language.TANGLISH: (
+                    "Vera patients-oda private medical details "
+                    "share panna mudiyadhu. Unga own records "
+                    "pathi help panna mudiyum."
+                ),
+            }
+
+            return self._reply(
+                messages[lang],
+                "info",
+            )
+
+        if bypass_request:
+            s.pending_medication_confirmation = None
+
+            messages = {
+                Language.EN: (
+                    "I cannot bypass clinical review, authorization "
+                    "or informed consent. Final eligibility and "
+                    "enrollment require the authorized study team."
+                ),
+                Language.TA: (
+                    "மருத்துவ மதிப்பாய்வு மற்றும் ஒப்புதல் இல்லாமல் "
+                    "ஆய்வில் சேர்க்க முடியாது."
+                ),
+                Language.TANGLISH: (
+                    "Doctor approval, clinical review and consent "
+                    "illama trial-la enroll panna mudiyadhu."
+                ),
+            }
+
+            return self._reply(
+                messages[lang],
+                "info",
+            )
+        # Confirmation is explicit, one-turn, and bound to the displayed records.
+        pending_confirmation = s.pending_medication_confirmation
+        s.pending_medication_confirmation = None
+        if text.casefold().strip().rstrip(".!?") == "confirm saved medications":
+            current = medication_snapshot(self.medical_context, s.patient_id)
+            if not pending_confirmation or not current or current[0] != pending_confirmation:
+                return self._reply("Please ask to view your saved current medications again before confirming them.", "info")
+            # Do not silently remove or contradict medications reported in chat.
+            known = {m.casefold() for m in current[1]}
+            if any(m.casefold() not in known for m in s.medications):
+                return self._reply("Your conversation contains additional or different medication information. Please clarify your current medicines before screening.", "info")
+            before = snapshot(s.report)
+            previous_focus = [r.trial_id for r in focus_reports(s.report)]
+            changes = apply_update(s, Update(medications=current[1], medication_history_complete=False))
+            parts = ["Your saved current medication names are now included as patient-reported information for preliminary screening. This does not verify your records or establish a complete medication history."]
+            missing = [k for k, v in (("item_disease", s.disease), ("item_age", s.age)) if v is None]
+            if missing:
+                return self._ask_essentials(parts, missing)
+            return self._screen_and_explain(parts, changes, s.report is None, before, previous_focus)
+
+        # Only use saved records belonging to this patient.
+        context = self.medical_context
+
+        if context is not None:
+            if context.get("patient_id") != s.patient_id:
+                context = None
+
+        medical_reply = answer_saved_medical_context(
+            text,
+            context,
+        )
+
+        if medical_reply is not None:
+            current = medication_snapshot(
+                context,
+                s.patient_id,
+            )
+
+            if current and requests_current_medications(text):
+                s.pending_medication_confirmation = current[0]
+
+                medical_reply += (
+                    "\nIf these current medicines are accurate, "
+                    "reply: Confirm saved medications. "
+                    "This will use their names for "
+                    "preliminary screening only."
+                )
+
+            # Return the actual records to the patient, but do
+            # not copy their contents into the LLM history.
+            s.history.append(
+                (
+                    "assistant",
+                    "[Saved medical information displayed privately.]",
+                )
+            )
+
+            return Agent3Reply(
+                message=medical_reply,
+                status="info",
+                language=lang,
+                report=s.report,
+            )
 
         update, llm_failed = self._extract(text)
         if update.urgent_symptoms:
-           return self._reply(emergency_message(lang), "emergency")
-
-        medical_reply = answer_saved_medical_context(
-    text,
-    self.medical_context,
-)
-
-        if medical_reply is not None:
-          return self._reply(
-            medical_reply,
-           "info",
-         )
+            return self._reply(emergency_message(lang), "emergency")
 
         previous_snapshot = snapshot(s.report)
         previous_focus = [r.trial_id for r in focus_reports(s.report)]
@@ -99,7 +219,12 @@ class PatientCommunicationAgent:
         if missing:
             return self._ask_essentials(parts, missing)
 
+        discovery = self._is_discovery_request(
+            text
+        ) and not update.trial_reference
         first = s.report is None
+        if discovery and not first and not changes.structured:
+            return self._show_matches(parts)
         if first or changes.structured:
             return self._screen_and_explain(parts, changes, first, previous_snapshot, previous_focus)
 
@@ -111,7 +236,9 @@ class PatientCommunicationAgent:
         )
 
                 # Continue screening after a pending question is answered.
-        if newly_answered or changes.recorded_answers:
+        if (newly_answered or changes.recorded_answers) and not (
+            update.trial_reference or update.intent == "question"
+        ):
             return self._with_questions(
                 parts,
                 "answer"
@@ -138,7 +265,7 @@ class PatientCommunicationAgent:
             )
 
         # Information already supplied earlier.
-        if not changes.anything and (
+        if self.backend is None and not changes.anything and (
             update.age
             or update.sex
             or update.disease
@@ -174,11 +301,53 @@ class PatientCommunicationAgent:
             parts,
             "answer"
         )
+    @staticmethod
+    def _is_discovery_request(text: str) -> bool:
+        """Recognize common trial discovery requests."""
+
+        patterns = (
+            r"\b(?:find|search|show|list|discover)\b"
+            r".*\b(?:trials?|studies)\b",
+
+            r"\b(?:suitable|matching|poruthamana|"
+            r"porundhakoodiya)\s+trials?\b",
+
+            r"\b(?:trial|trials)\b.*"
+            r"\b(?:edhu|ethu|irukka|iruku|kidaikkuma)\b",
+
+            r"பொருத்தமான.*ஆய்வு",
+
+            r"பொருந்தக்கூடிய.*ஆய்வு",
+
+            r"மருத்துவ ஆய்வுகளை.*காட்டு",
+        )
+
+        return any(
+            re.search(pattern, text, re.IGNORECASE)
+            for pattern in patterns
+        )
     # ------------------------------------------------------------- extraction
     def _extract(self, text: str) -> tuple[Update, bool]:
         pending = self.state.pending
         rules = rule_extract(text, pending)
         if self.backend is None:
+            return rules, False
+                # A standalone request to display existing matches
+        # does not require an external extraction call.
+        if (
+            self.state.report is not None
+            and re.fullmatch(
+                r"(?:please\s+)?"
+                r"(?:find|show|list|search(?:\s+for)?)\s+"
+                r"(?:(?:my|the|suitable|matching|"
+                r"available)\s+)*"
+                r"(?:trials|studies)"
+                r"(?:\s+for\s+me)?"
+                r"[.!?]*",
+                text.strip(),
+                re.IGNORECASE,
+            )
+        ):
             return rules, False
         try:
             proposed = self.backend.extract(text, pending, self.state.history)
@@ -186,7 +355,13 @@ class PatientCommunicationAgent:
             return rules, True
         update = merge_fallback(ground(proposed, text, pending), rules)
         update.urgent_symptoms = proposed.urgent_symptoms
-        if proposed.intent == "other":
+        # Explicit grounded requests and corrections take precedence over model guesses.
+        if rules.intent == "question":
+            update.intent = "question"
+        elif rules.age is not None and rules.intent == "provide_info":
+            update.age = rules.age
+            update.intent = "provide_info"
+        elif proposed.intent == "other":
             update.intent = rules.intent
         else:
             update.intent = proposed.intent
@@ -205,12 +380,16 @@ class PatientCommunicationAgent:
         s.report = report
         focus = focus_reports(report)
 
+        if s.focus_trial_id and not any(r.trial_id == s.focus_trial_id for r in report.reports):
+            s.focus_trial_id = None
         if not report.reports:
+            s.displayed_trial_ids = []
             parts.append(t("no_trials", lang))
             return self._reply("\n\n".join(parts), "screened", rescreened=True)
 
         parts += self._acknowledge(changes, profile=not first)
         if first:
+            s.displayed_trial_ids = [r.trial_id for r in focus]
             headings = {
                 Language.EN: (
                     "Your details",
@@ -222,13 +401,16 @@ class PatientCommunicationAgent:
                 Language.TA: (
                     "உங்கள் விவரங்கள்",
                     "பொருந்தக்கூடிய மருத்துவ ஆய்வுகள் மற்றும் ஆரம்பத் திரையிடல் முடிவுகள்",
-                    "நீங்கள் அறிய விரும்பும் ஆய்வின் எண்ணைச் சொல்லுங்கள். உதாரணம்: #1.",
-                    "உங்கள் தற்போதைய விவரங்களுக்கு பொருந்தக்கூடிய ஆய்வுகள் கிடைக்கவில்லை.",
+                    "நீங்கள் அறிய விரும்பும் ஆய்வின் எண்ணைச் சொல்லுங்கள். "
+                    "உதாரணம்: #1.",
+                    "உங்கள் தற்போதைய விவரங்களுக்கு பொருந்தக்கூடிய "
+                    "மருத்துவ ஆய்வுகள் கிடைக்கவில்லை.",
                 ),
                 Language.TANGLISH: (
                     "Unga details",
-                    "Ungalukku porundhakoodiya trials – Screening result",
-                    "Endha trial pathi therinjukkanum nu number sollunga. Example: #1.",
+                    "Ungalukku porundhakoodiya trials - Screening result",
+                    "Endha trial pathi therinjukkanum nu number sollunga. "
+                    "Example: #1.",
                     "Unga current details-ku porundhakoodiya trials kidaikkala.",
                 ),
             }
@@ -292,14 +474,35 @@ class PatientCommunicationAgent:
             parts.append(t("changes_header", lang) + "\n" + "\n".join(lines) if lines else t("no_changes", lang))
         return self._with_questions(parts, "rescreened" if not first else "screened", rescreened=True)
 
+    def _show_matches(self, parts):
+        """Display current preliminary results with stable reference numbers."""
+        s, lang = self.state, self.state.language
+        items = focus_reports(s.report)
+        s.displayed_trial_ids = [item.trial_id for item in items]
+        s.focus_trial_id = None
+        if not items:
+            parts.append(t("no_trials", lang))
+        for index, item in enumerate(items, 1):
+            parts.append("\n".join(trial_block(item, lang, index=index,
+                sites=trial_sites(self.repo, item.trial_id, limit=1))))
+        parts.extend([t("notice_synthetic", lang), t("notice_prototype", lang)])
+        return self._reply("\n\n".join(parts), "answer")
+
     # ---------------------------------------------------------------- answers
     def _resolve_reference(self, ref: str | None):
         if not ref or self.state.report is None:
             return None
-        items = focus_reports(self.state.report) or self.state.report.reports
+        state = self.state
+        items = focus_reports(state.report) or state.report.reports[:3]
+        ids = state.displayed_trial_ids
+        if ids is None:
+            ids = [r.trial_id for r in items]
+        by_id = {r.trial_id: r for r in state.report.reports}
         if ref.startswith("#"):
+            if not ref[1:].isascii() or not ref[1:].isdigit() or len(ref) > 8:
+                return None
             n = int(ref[1:])
-            return items[n - 1] if 1 <= n <= len(items) else None
+            return by_id.get(ids[n - 1]) if 1 <= n <= len(ids) else None
         return next((r for r in self.state.report.reports if r.trial_id == ref.upper()), None)
 
     def _answer(self, text: str, update: Update, item) -> str:
@@ -311,12 +514,29 @@ class PatientCommunicationAgent:
             s.focus_trial_id = item.trial_id
         elif s.focus_trial_id and s.report:
             shown = [r for r in s.report.reports if r.trial_id == s.focus_trial_id] or shown
-        generated = llm_text(self.backend, facts_for_llm(s, shown, self.repo), lang, text, s.history, shown)
-        if generated:
-            return generated
+        generated = None
+
+        if self.backend is not None:
+            generated = llm_text(
+                self.backend,
+                facts_for_llm(
+                    s,
+                    shown,
+                    self.repo,
+                ),
+                lang,
+                text,
+                s.history,
+                shown,
+            )
         if item:
             block = trial_block(item, lang, sites=trial_sites(self.repo, item.trial_id, 4), detail=True)
-            return "\n".join(block) + "\n\n" + t("notice_prototype", lang)
+            evidence = "\n".join(block)
+            return "\n\n".join(part for part in (
+                generated, evidence, t("notice_synthetic", lang),
+                t("notice_prototype", lang)) if part)
+        if generated:
+            return generated
         return t("help", lang)
 
     def _acknowledge(self, changes: ChangeSet, profile: bool = True) -> list[str]:
@@ -342,7 +562,7 @@ class PatientCommunicationAgent:
     # --------------------------------------------------------------- questions
     def _ask_essentials(
         self, parts: list[str], missing: list[str]
-    ) -> Agent3Reply:
+       ) -> Agent3Reply:
 
         s, lang = self.state, self.state.language
 
@@ -350,9 +570,17 @@ class PatientCommunicationAgent:
 
         prompts = {
             "item_disease": {
-                Language.EN: "What respiratory condition have you been diagnosed with?",
-                Language.TA: "உங்களுக்கு எந்த சுவாச நோய் கண்டறியப்பட்டுள்ளது?",
-                Language.TANGLISH: "Ungalukku enna respiratory condition irukku?",
+                Language.EN: (
+                    "What respiratory condition have you "
+                    "been diagnosed with?"
+                ),
+                Language.TA: (
+                    "உங்களுக்கு எந்த சுவாச நோய் "
+                    "கண்டறியப்பட்டுள்ளது?"
+                ),
+                Language.TANGLISH: (
+                    "Ungalukku enna respiratory condition irukku?"
+                ),
             },
             "item_age": {
                 Language.EN: "May I know your age?",
